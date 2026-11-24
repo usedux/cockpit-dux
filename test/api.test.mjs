@@ -180,7 +180,7 @@ test("build: HTML de produção sem referências ao claude.ai, histórico zerado
   // o Artifact (fonte) continua apontando para o artifact do Product Library
   assert.match(src, /https:\/\/claude\.ai\/artifact\/8qicoqcWa8FuthABHjohgE/);
   assert.match(html, /<script id="weekHistoryData" type="application\/json">\[\]<\/script>/);
-  assert.equal(liveMarkerNames(html).length, 17);
+  assert.equal(liveMarkerNames(html).length, 25); // 4 projetos × 6 seções (status, milestones, blockers, update, areas, next-milestones) + carimbo
   const filled = applyLiveBlocks(html, { "anti-sacado:update": "<span>TESTE</span>" });
   assert.match(filled, /LIVE:anti-sacado:update:start -->\n<span>TESTE<\/span>\n<!-- LIVE:anti-sacado:update:end/);
 });

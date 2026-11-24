@@ -913,6 +913,61 @@
   .check-grid label{font-weight:500; display:inline-flex; gap:6px; align-items:center; margin:0; font-size:12.5px;}
   .tools-action-btn:disabled{opacity:.6; cursor:not-allowed;}
 
+  /* ---------- Painel: hierarquia do card (status → milestones → blockers → agenda → áreas) ---------- */
+  .cs-grid{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); grid-template-areas:"status status" "ms blk" "upd areas"; gap:18px 28px; align-items:start;}
+  .cs-status{grid-area:status;} .cs-ms{grid-area:ms;} .cs-blk{grid-area:blk;} .cs-upd{grid-area:upd;} .cs-areas{grid-area:areas;}
+  @media (max-width:900px){ .cs-grid{grid-template-columns:minmax(0,1fr); grid-template-areas:"status" "ms" "blk" "upd" "areas";} }
+  .cs{min-width:0; display:flex; flex-direction:column; gap:9px;}
+  .cs-h{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-faint);}
+  .cs-status{background:var(--surface-muted); border-radius:12px; padding:12px 16px; flex-direction:row; flex-wrap:wrap; align-items:center; gap:8px 24px;}
+  .cs-status .cs-h{flex:0 0 100%;}
+  .pst{display:flex; flex-direction:column; gap:8px; flex:1 1 420px; min-width:0;}
+  .pst-health{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .pst-health .upd-health{font-size:11.5px; padding:3px 10px;}
+  .upd-health.none{background:var(--surface); color:var(--ink-faint); border:1px solid var(--line);}
+  .pst-when{font-size:12px; color:var(--ink-soft);}
+  .pst-nums{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; font-size:12px; color:var(--ink-soft);}
+  .pst-nums span{display:inline-flex; align-items:baseline; gap:5px;}
+  .pst-nums i{width:8px; height:8px; border-radius:50%; display:inline-block; align-self:center;}
+  .pst-nums b{font-family:"Roboto Mono",monospace; font-size:17px; font-weight:600; color:var(--ink);}
+  .pst-nums .pst-of{color:var(--ink-faint);}
+  .people-inline{flex-direction:row; gap:20px; margin:0; border:0; padding-block:0;}
+  .cs-ms .ms-wrap{padding-top:0; border-top:0; gap:10px;}
+  details.ms{padding:0; gap:0;}
+  details.ms > summary.ms-sum{list-style:none; cursor:pointer; padding:14px 16px 12px; display:flex; flex-direction:column; gap:9px; border-radius:12px;}
+  details.ms > summary.ms-sum::-webkit-details-marker{display:none;}
+  details.ms > summary.ms-sum:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+  details.ms .ms-top{align-items:flex-start;}
+  details.ms .ms-meta{margin-top:3px; justify-content:flex-start; gap:12px; flex-wrap:wrap;}
+  details.ms .ms-pct{font-size:28px;}
+  .ms-mini{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:11.5px; color:var(--ink-soft); align-items:baseline;}
+  .ms-mini span{display:inline-flex; align-items:baseline; gap:5px;}
+  .ms-mini i{width:7px; height:7px; border-radius:50%; display:inline-block; align-self:center;}
+  .ms-mini b{font-family:"Roboto Mono",monospace; font-size:13px; color:var(--ink);}
+  .ms-mini .ms-open{margin-left:auto; font-weight:700; color:var(--accent-strong);}
+  .ms-mini .ms-open::after{content:" ▾";}
+  details.ms[open] .ms-mini .ms-open::after{content:" ▴";}
+  details.ms[open] .ms-mini .ms-open{font-size:0;} details.ms[open] .ms-mini .ms-open::before{content:"Recolher"; font-size:11.5px;}
+  .ms-body{padding:0 16px 14px; display:flex; flex-direction:column; gap:10px;}
+  .cs-blk .blockers{border-top:0; padding-top:0; margin-top:0;}
+  .cs-blk .blockers.hl{padding:11px 13px;}
+  .upd-k{font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-faint); margin-top:2px;}
+  .upd-sum{margin:0; padding-left:17px; display:flex; flex-direction:column; gap:3px; font-size:12.5px; line-height:1.45; color:var(--ink);}
+  .upd-evo{background:var(--surface-muted); border-radius:10px; padding:9px 12px; display:flex; flex-direction:column; gap:5px;}
+  .upd-evo ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; font-size:12px; color:var(--ink);}
+  .upd-evo li b{font-weight:600;} .upd-evo .mono{font-family:"Roboto Mono",monospace; font-size:11.5px; color:var(--ink-soft);}
+  .upd-evo em{font-style:normal; font-size:10px;}
+  .upd-evo .evo-up em{color:var(--st-done);} .upd-evo .evo-down em, .upd-evo .evo-down span{color:var(--blk-ext);}
+  .upd-evo .evo-new span{color:var(--st-progress); font-size:11.5px;}
+  details.upd-full > summary{cursor:pointer; font-size:12px; font-weight:600; color:var(--ink-soft); padding:2px 0;}
+  details.upd-full[open] > summary{margin-bottom:6px;}
+  .area-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .area-none{font-size:12px; color:var(--ink-faint);}
+  .area-note{font-size:11.5px; color:var(--ink-faint);}
+  details.cs-extra{border-top:1px solid var(--line); padding-top:10px;}
+  details.cs-extra > summary{cursor:pointer; font-size:12px; font-weight:600; color:var(--ink-soft);}
+  .cs-extra-in{display:flex; flex-direction:column; gap:12px; padding-top:10px;}
+
   /* ---------- Calendário de Produtos ---------- */
   .cal-h-on{--hc:var(--st-done); --hcs:var(--st-done-soft);}
   .cal-h-risk{--hc:var(--st-qa); --hcs:var(--st-qa-soft);}
@@ -1193,7 +1248,7 @@
     <div class="sync-stamp" id="syncStamp" title="Última vez que o cockpit recebeu dados do Linear">
       <span class="sync-dot"></span><span id="syncStampText">Linear · última atualização: —</span>
       <span id="syncSrc" hidden><!-- LIVE:meta:synced:start -->
-<time datetime="2026-10-26T14:11:39.776Z"></time>
+<time datetime="2026-11-24T21:00:00.000Z"></time>
 <!-- LIVE:meta:synced:end --></span>
     </div>
     <button type="button" class="update-btn" data-update hidden title="Forçar agora a sincronização com o Linear"><span class="ic" aria-hidden="true">↻</span><span class="lbl">Update</span></button>
@@ -1237,7 +1292,7 @@
   <div class="grid-group blocked"><span class="gg-dot"></span><span class="gg-name">Bloqueado</span><span class="gg-count">1</span><span class="gg-line"></span></div>
 
   <!-- ANTI BANKING / APP -->
-  <div class="card blocked">
+  <div data-project="anti-banking" class="card blocked">
     <div class="card-head">
       <div class="card-title">
         <h2>Anti Banking</h2>
@@ -1246,20 +1301,48 @@
       <span class="pill blocked">Bloqueado</span>
     </div>
 
-    <div class="blockers hl">
-      <div class="blockers-head">⛔ O que está travando o avanço</div>
-      <!-- LIVE:anti-banking:blockers:start -->
-<div class="blocker"><span class="blocker-tag externo">Externo</span><p>Aguardando resposta da Hiperbanco — testando a API de feedback de abertura de conta.<span class="blocker-ref"><span class="mono">DUX-523</span> · Abertura da Primeira Conta</span></p></div>
-<!-- LIVE:anti-banking:blockers:end -->
-    </div>
-
-    <div class="card-top">
-      <div class="card-top-l">
-    <div class="people">
+    <div class="cs-grid">
+      <section class="cs cs-status">
+        <div class="cs-h">Status do projeto</div>
+        <!-- LIVE:anti-banking:status:start -->
+<div class="pst"><div class="pst-health"><span class="upd-health off">Off track</span><span class="pst-when">última atualização no Linear em 28/10 · Lucas H.</span></div><div class="pst-nums"><span class="pst-of">Nenhum milestone em andamento no momento</span></div></div>
+<!-- LIVE:anti-banking:status:end -->
+        <div class="people people-inline">
       <div><span class="k">Tech Lead</span><b>André</b></div>
       <div><span class="k">Business Owner</span><b>Lucas H.</b></div>
+        </div>
+      </section>
+      <section class="cs cs-ms">
+        <div class="cs-h">Milestones em andamento</div>
+        <!-- LIVE:anti-banking:milestones:start -->
+<div class="ms-wrap"><div class="ms-empty">Nenhum milestone em execução no momento — veja os próximos mais abaixo.</div><div class="ms-outside-note">Fora de milestone · 21 tasks · 0 em execução · 0 em teste · 2 em produção · 19 no backlog/refino</div></div>
+<!-- LIVE:anti-banking:milestones:end -->
+      </section>
+      <section class="cs cs-blk">
+        <div class="blockers hl">
+          <div class="blockers-head">⛔ Principais blockers</div>
+          <!-- LIVE:anti-banking:blockers:start -->
+<div class="blocker"><span class="blocker-tag externo">Externo</span><p>Aguardando resposta da Hiperbanco — testando a API de feedback de abertura de conta.<span class="blocker-ref"><span class="mono">DUX-523</span> · Abertura da Primeira Conta</span></p></div>
+<!-- LIVE:anti-banking:blockers:end -->
+        </div>
+      </section>
+      <section class="cs cs-upd">
+        <div class="cs-h">Resumo da última agenda</div>
+        <!-- LIVE:anti-banking:update:start -->
+<div class="upd"><div class="upd-top"><span class="upd-title">Atualização de 28/10</span><span class="upd-meta"><span class="upd-health off">Off track</span><time datetime="2026-10-28T19:11:27.733Z">28/10</time> · Lucas H.</span></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li>Congelado temporariamente por conta do Banco Liquidante. Precisamos buscar um novo parceiro , e vamos aproveitar o período para repensar os próximos objetivos do APP</li></ul><a class="upd-link" href="https://linear.app/wearedux/project/anti-app-186d98074f2d/activity#project-update-091e3559" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
+<!-- LIVE:anti-banking:update:end -->
+      </section>
+      <section class="cs cs-areas">
+        <div class="cs-h">Áreas envolvidas</div>
+        <!-- LIVE:anti-banking:areas:start -->
+<div class="chips area-chips"><span class="area-none">Nenhuma área marcada nas tasks</span></div><div class="area-note">1 de 1 tasks sem label de área</div>
+<!-- LIVE:anti-banking:areas:end -->
+      </section>
     </div>
 
+    <details class="cs-extra">
+      <summary>Objetivo e próximos milestones</summary>
+      <div class="cs-extra-in">
     <div class="goals">
       <div class="goal-row"><span class="k">Objetivo</span><ol class="goal-list">
         <li><span class="rank">1</span><p>Através do app, viabilizar a primeira abertura de conta.</p></li>
@@ -1267,32 +1350,20 @@
       </ol></div>
       <div class="goal-row"><span class="k">Próximo goal</span><p>Realizar a abertura de conta.</p></div>
     </div>
-      </div>
-      <div class="card-top-r">
-        <div class="upd-head">Última atualização do projeto</div>
-        <!-- LIVE:anti-banking:update:start -->
-<div class="upd"><div class="upd-top"><span class="upd-title">Update 26/Outubro</span><span class="upd-meta"><span class="upd-health ok">No prazo</span><time datetime="2026-10-26T13:28:51.721Z">26/10</time> · Lucas H.</span></div><div class="upd-body"><ul><li>A abertura de conta segue bloqueada, nos foi informado na semana passada que o banco liquidante que opera junto com o Hiperbanco não vai seguir com eles , então teriamos que buscar um novo parceiro</li><li>Aproveitamos o momento para repensar a idéia do aplicativo e separar a abertura de conta de um novo canal , estratégicamente</li></ul></div><a class="upd-link" href="https://linear.app/wearedux/project/anti-app-186d98074f2d/activity#project-update-434f1b1a" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
-<!-- LIVE:anti-banking:update:end -->
-      </div>
-    </div>
-
-    <!-- LIVE:anti-banking:milestones:start -->
-<div class="ms-wrap"><div class="ms-wrap-head">Milestones do projeto</div><div class="ms-empty">Nenhum milestone em execução no momento — veja os próximos mais abaixo.</div><div class="ms-outside-note">Fora de milestone · 21 tasks · 0 em execução · 0 em teste · 2 em produção · 19 no backlog/refino</div></div>
-<!-- LIVE:anti-banking:milestones:end -->
-
-
-    <div class="next-ms">
-      <div class="next-ms-head">Próximos milestones</div>
-      <!-- LIVE:anti-banking:next-milestones:start -->
+        <div class="next-ms">
+          <div class="next-ms-head">Próximos milestones</div>
+          <!-- LIVE:anti-banking:next-milestones:start -->
 <div class="next-ms-item"><div class="next-ms-name">Abertura da Primeira Conta</div><div class="next-ms-meta"><span>1 task mapeada · nenhuma pronta p/ dev ainda</span><span class="date">Sem meta definida</span></div><div class="next-ms-state">Aguardando início — nenhuma task em execução</div></div>
 <!-- LIVE:anti-banking:next-milestones:end -->
-    </div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <div class="grid-group progress"><span class="gg-dot"></span><span class="gg-name">Em execução</span><span class="gg-count">2</span><span class="gg-line"></span></div>
 
   <!-- ANTI SACADO / WEB SACADO -->
-  <div class="card">
+  <div data-project="anti-sacado" class="card">
     <div class="card-head">
       <div class="card-title">
         <h2>Anti Sacado</h2>
@@ -1301,13 +1372,51 @@
       <span class="pill progress">Em execução</span>
     </div>
 
-    <div class="card-top">
-      <div class="card-top-l">
-    <div class="people">
+    <div class="cs-grid">
+      <section class="cs cs-status">
+        <div class="cs-h">Status do projeto</div>
+        <!-- LIVE:anti-sacado:status:start -->
+<div class="pst"><div class="pst-health"><span class="upd-health ok">On track</span><span class="pst-when">última atualização no Linear em 16/11 · Lucas H.</span></div><div class="pst-nums"><span><i style="background:var(--st-progress)"></i><b>3</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>2</b> faltam</span><span><i style="background:var(--st-done)"></i><b>17</b> em produção</span><span class="pst-of">de 22 tasks em 1 milestone em andamento</span></div></div>
+<!-- LIVE:anti-sacado:status:end -->
+        <div class="people people-inline">
       <div><span class="k">Tech Lead</span><b>Zaidan</b></div>
       <div><span class="k">Business Owner</span><b>— —</b></div>
+        </div>
+      </section>
+      <section class="cs cs-ms">
+        <div class="cs-h">Milestones em andamento</div>
+        <!-- LIVE:anti-sacado:milestones:start -->
+<div class="ms-wrap"><details class="ms"><summary class="ms-sum"><div class="ms-top"><div><div class="ms-name">Piloto Risco Sacado- Cliente 1</div><div class="ms-meta"><span>17 de 22 tasks em produção · 1 cancelada fora da conta</span><span class="date">Meta 28/09</span></div></div><div class="ms-pct">81<small>%</small></div></div><div class="ms-bar"><div style="width:81%"></div></div><div class="ms-mini"><span><i style="background:var(--st-progress)"></i><b>3</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>2</b> faltam</span><span><i style="background:var(--st-done)"></i><b>17</b> em produção</span><span class="ms-open">Ver tasks</span></div></summary><div class="ms-body"><div class="ms-metrics"><div class="distro" title="Distribuição das tasks do milestone por etapa"><div style="width:4.3%; background:var(--ink-faint)"></div><div style="width:4.3%; background:var(--st-progress-soft);outline:1px solid var(--ink-faint)"></div><div style="width:4.3%; background:var(--st-progress)"></div><div style="width:8.7%; background:var(--blk-int)"></div><div style="width:73.9%; background:var(--st-done)"></div><div style="width:4.3%; background:var(--st-build)"></div></div><div class="ms-stats"><span class="ms-stat"><i style="background:var(--ink-faint)"></i><b>1</b>Backlog</span><span class="ms-stat"><i style="background:var(--st-progress-soft);outline:1px solid var(--ink-faint)"></i><b>1</b>Pronto p/ dev</span><span class="ms-stat"><i style="background:var(--st-progress)"></i><b>1</b>Em execução</span><span class="ms-stat"><i style="background:var(--blk-int)"></i><b>2</b>Em revisão</span><span class="ms-stat"><i style="background:var(--st-done)"></i><b>17</b>Produção</span><span class="ms-stat"><i style="background:var(--st-build)"></i><b>1</b>Cancelado</span></div><div class="ms-chiprow"><span class="k">Tipo</span><div class="chips"><span class="tchip bug">Bug · 0</span>
+<span class="tchip melhoria">Melhoria · 9</span>
+<span class="tchip feature">Nova Funcionalidade · 13</span>
+<span class="tchip outros">Outros · 1</span></div></div></div><div class="ms-hot"><div class="col progress"><div class="col-head"><span class="dot" style="background:var(--st-progress)"></span>Em execução / revisão<span class="n">3</span></div><div class="task"><span class="id mono">DUX-572</span><span class="title">Mapear fluxo operacional do Risco Sacado (cadastro de fornecedor até operação no dia a dia)</span><span class="who">Lucas A. · em andamento</span></div><div class="task"><span class="id mono">DUX-465</span><span class="title">Separar ambientes de produção e QA/desenvolvimento</span><span class="who">Zaidan · em review</span></div><div class="task"><span class="id mono">DUX-555</span><span class="title">Adicionar ícone de inbox/notificação de mudança de etapa para o fornecedor</span><span class="who">Zaidan · em review</span></div></div><div class="col qa"><div class="col-head"><span class="dot" style="background:var(--st-qa)"></span>Em teste<span class="n">0</span></div><div class="empty">Nada em teste</div></div></div><div class="ms-cold"><details class="cold todo"><summary><span class="dot" style="background:var(--ink-faint)"></span>Faltam entregar<span class="n">2</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-607</span><span class="title">Definir plano de expansão gradual do Risco Sacado</span><span class="who">Lucas H. · Pronto p/ dev</span></div><div class="task"><span class="id mono">DUX-608</span><span class="title">Revisar as regras de negócio do produto Risco Sacado</span><span class="who">Lucas H. · Backlog</span></div></div></details><details class="cold done"><summary><span class="dot" style="background:var(--st-done)"></span>Em produção<span class="n">17</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-606</span><span class="title">Validar a atualização no ambiente de teste e o Portal DUX no ambiente de teste</span><span class="who">Lucas H. · 16/11</span></div><div class="task"><span class="id mono">DUX-605</span><span class="title">Agendar demo da plataforma com o Walter (Mynd) e pedir indicação de fornecedor</span><span class="who">Luiz · 16/11</span></div><div class="task"><span class="id mono">DUX-527</span><span class="title">Revisar remetente das réguas de comunicação</span><span class="who">Lucas H. · 16/11</span></div><div class="task"><span class="id mono">DUX-603</span><span class="title">Estabelecer ponto de contato com a Base e o parceiro (Mynd) e pedir checklist de documentos e pagamento</span><span class="who">Luiz · 16/11</span></div><div class="task"><span class="id mono">DUX-570</span><span class="title">Estrutura de política de privacidade, termos de uso e cookies validada</span><span class="who">Thiago · 29/10</span></div><div class="task"><span class="id mono">DUX-604</span><span class="title">Encaminhar minuta de contrato entre DUX e parceiros (Mynd)</span><span class="who">Thiago · 28/10</span></div><div class="task"><span class="id mono">DUX-503</span><span class="title">Revisão do manual do produto (HTML) para o cliente</span><span class="who">Felipe · 08/10</span></div><div class="task"><span class="id mono">DUX-500</span><span class="title">Configurar suporte comercial via WhatsApp - Risco Sacado</span><span class="who">Luma · 08/10</span></div><div class="task"><span class="id mono">DUX-558</span><span class="title">Permitir que fornecedor edite cadastro de e-mail</span><span class="who">Zaidan · 05/10</span></div><div class="task"><span class="id mono">DUX-554</span><span class="title">Dar visibilidade ao fornecedor sobre pendências</span><span class="who">Zaidan · 05/10</span></div><div class="task"><span class="id mono">DUX-499</span><span class="title">Atualização do Figma com a jornada mais recente</span><span class="who">Lucas H. · 01/10</span></div><div class="task"><span class="id mono">DUX-556</span><span class="title">Melhorar visão do parceiro para gestão de operações</span><span class="who">Zaidan · 28/09</span></div><div class="task"><span class="id mono">DUX-559</span><span class="title">Criar visão do parceiro controle</span><span class="who">Zaidan · 28/09</span></div><div class="task"><span class="id mono">DUX-463</span><span class="title">Implementação da régua de comunicação transacional - Email (Risco Sacado)</span><span class="who">Zaidan · 25/09</span></div><div class="task"><span class="id mono">DUX-505</span><span class="title">Definir prazo de assinatura do contrato - D4Sign</span><span class="who">Lucas H. · 23/09</span></div><div class="task"><span class="id mono">DUX-501</span><span class="title">Liberar suporte@sejaanti.com.br para Luma</span><span class="who">Zaidan · 23/09</span></div><div class="task"><span class="id mono">DUX-462</span><span class="title">Concepção da régua de comunicação transacional - Email (Risco Sacado)</span><span class="who">Lucas H. · 23/09</span></div></div></details></div></div></details><details class="ms-outside"><summary>Fora de milestone · 26 tasks · 1 em execução · 1 em teste · 4 em produção · 20 no backlog/refino</summary><div class="task"><span class="id mono">DUX-571</span><span class="title">Ata 01/ Outubro</span><span class="who">sem responsável · em review</span></div><div class="task"><span class="id mono">DUX-464</span><span class="title">Ajustar o fluxo de cadastro para ser feito em duas etapas</span><span class="who">Zaidan · em teste</span></div></details></div>
+<!-- LIVE:anti-sacado:milestones:end -->
+      </section>
+      <section class="cs cs-blk">
+        <div class="blockers">
+          <div class="blockers-head">Principais blockers</div>
+          <!-- LIVE:anti-sacado:blockers:start -->
+<div class="empty">Nenhum blocker nos milestones no momento</div>
+<!-- LIVE:anti-sacado:blockers:end -->
+        </div>
+      </section>
+      <section class="cs cs-upd">
+        <div class="cs-h">Resumo da última agenda</div>
+        <!-- LIVE:anti-sacado:update:start -->
+<div class="upd"><div class="upd-top"><span class="upd-title">Atualização — 16/11/2026 — tasks e checkpoints da reunião com a Mynd para iniciar o piloto</span><span class="upd-meta"><span class="upd-health ok">On track</span><time datetime="2026-11-16T13:56:20.533Z">16/11</time> · Lucas H.</span></div><div class="upd-evo"><div class="upd-k">Pontos de evolução desde 28/10</div><ul><li class="evo-up"><b>Piloto Risco Sacado- Cliente 1</b> <span class="mono">64% → 81%</span> <em>▲</em></li><li class="evo-new"><b>Validar as primeiras 20 operações na plataforma</b> <span>novo marco · meta 30/11</span></li><li class="evo-new"><b>Plano de expansão</b> <span>novo marco · meta 01/12</span></li></ul></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li><b>Validar as primeiras 20 operações na plataforma</b> — 30/11/2026 (15 dias, até o fim de novembro).</li><li><b>Plano de expansão</b> — a partir de dezembro/2026: expansão gradual dentro da Mynd e embarque de outros parceiros.</li><li>DUX-729 Campos obrigatórios no cadastro de fornecedores (Nome Comercial, Nome Fantasia e @ do Instagram) — Lucas Henning (temporário)</li><li>DUX-730 Camadas de aprovação internas da Mynd, invisíveis ao talento — Lucas Henning (temporário)</li><li>DUX-731 Integração por API com o controle da Mynd e tela de elegibilidade (pós-piloto) — Lucas Henning (temporário)</li></ul><details class="upd-full"><summary>Ver a ata completa (16 itens)</summary><div class="upd-body"><p>Origem: reunião com a Mynd (Walter) para iniciar o piloto do Risco Sacado. Todas as tasks entraram em Backlog, sem milestone, para triagem das mais urgentes.</p><p><b>Checkpoints (milestones) criados</b></p><ul><li><b>Validar as primeiras 20 operações na plataforma</b> — 30/11/2026 (15 dias, até o fim de novembro).</li><li><b>Plano de expansão</b> — a partir de dezembro/2026: expansão gradual dentro da Mynd e embarque de outros parceiros.</li></ul><p><b>Tasks criadas: pedidos do Walter</b></p><ul><li>DUX-729 Campos obrigatórios no cadastro de fornecedores (Nome Comercial, Nome Fantasia e @ do Instagram) — Lucas Henning (temporário)</li><li>DUX-730 Camadas de aprovação internas da Mynd, invisíveis ao talento — Lucas Henning (temporário)</li><li>DUX-731 Integração por API com o controle da Mynd e tela de elegibilidade (pós-piloto) — Lucas Henning (temporário)</li><li>DUX-732 Taxa fixa mensal de 4,99% para a Mynd — Lucas Henning (temporário)</li></ul><p><b>Tasks criadas: próximos passos</b></p><ul><li>DUX-733 Enviar os convites para Walter, Cirilo e Kimberly testarem — Lucas Henning (temporário)</li><li>DUX-734 Refazer o vídeo da demo com os campos novos — Guilherme Zaidan</li><li>DUX-735 Marcar a reunião técnica da API e levar os pedidos do Walter ao time — Luma Americano</li><li>DUX-736 [Mynd] Desenhar o fluxo de aprovação interno e revisar a jornada — Lucas Henning (acompanha a Mynd)</li><li>DUX-737 [Mynd] Enviar ao Luiz a planilha de contas a receber — Lucas Henning (acompanha a Mynd)</li><li>DUX-738 [BASE] Alinhar o texto dos contratos entre a Mynd e o talento prevendo a antecipação — Lucas Henning (acompanha a Base)</li><li>DUX-739 [Mynd] Indicar os primeiros talentos e as 2 unidades e validar a nota com o job em andamento — Lucas Henning (acompanha a Mynd)</li></ul><p><b>Pendências</b></p><ul><li>Reatribuir as tasks temporárias aos responsáveis certos na triagem.</li><li>Definir em quais milestones entram as tasks (incluindo o DUX-607, plano de expansão gradual, que já existe e está no milestone do piloto).</li><li>Hierarquia de aprovação a ser definida pela Mynd (DUX-736).</li></ul></div></details><a class="upd-link" href="https://linear.app/wearedux/project/portal-anti-web-sacado-e8791924463f/activity#project-update-93440473" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
+<!-- LIVE:anti-sacado:update:end -->
+      </section>
+      <section class="cs cs-areas">
+        <div class="cs-h">Áreas envolvidas</div>
+        <!-- LIVE:anti-sacado:areas:start -->
+<div class="chips area-chips"><span class="chip ops">Operações · 13</span><span class="chip other">Comercial · 4</span><span class="chip other">Jurídico · 2</span></div><div class="area-note">8 de 23 tasks sem label de área</div>
+<!-- LIVE:anti-sacado:areas:end -->
+      </section>
     </div>
 
+    <details class="cs-extra">
+      <summary>Objetivo e próximos milestones</summary>
+      <div class="cs-extra-in">
     <div class="goals">
       <div class="goal-row"><span class="k">Objetivo</span><ol class="goal-list">
         <li><span class="rank">1</span><p>Viabilizar o piloto do fluxo self-service do sacado para o parceiro escolhido.</p></li>
@@ -1315,41 +1424,18 @@
       </ol></div>
       <div class="goal-row"><span class="k">Próximo goal</span><p>Finalizar a implementação e iniciar os testes locais.</p></div>
     </div>
-      </div>
-      <div class="card-top-r">
-        <div class="upd-head">Última atualização do projeto</div>
-        <!-- LIVE:anti-sacado:update:start -->
-<div class="upd"><div class="upd-top"><span class="upd-title">Reunião 5 de Outubro</span><span class="upd-meta"><span class="upd-health ok">No prazo</span><time datetime="2026-10-05T14:48:37.202Z">05/10</time> · Lucas H.</span></div><div class="upd-body"><ul><li>Aguardar assinatura com a Base (Pós Eleição) - Semana de 5 de Outubro (Thiago)<ul><li>Expectativa de fechar até sexta feira (09/10)</li><li>Validar se vai ser segundo turno </li></ul></li><li>Agendar apresentação do Produto com Fornecedor - Luma</li><li>Agendar apresentação do Produto com Parceiro  - Luma</li><li>Selecionar o fornecedor que vai ser utilizado com a Print  </li><li>Ainda sem definição de data de disponibilização e uso de produto</li><li><b>Próxima Agenda</b> <ul><li>Aguardar assinatura do parceiro para próxima reunião do Projeto (Thiago)</li><li>Ajustes finais da experiência</li><li>Aguardar o Miro compartilhado, e o Lucas Albino fica no aguardo das atualizaçoes das areas envolvidas</li></ul></li></ul></div><a class="upd-link" href="https://linear.app/wearedux/project/anti-web-sacado-e8791924463f/activity#project-update-303a8375" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
-<!-- LIVE:anti-sacado:update:end -->
-      </div>
-    </div>
-
-    <!-- LIVE:anti-sacado:milestones:start -->
-<div class="ms-wrap"><div class="ms-wrap-head">Milestones do projeto</div><div class="ms"><div class="ms-top"><div><div class="ms-label">🎯 Milestone</div><div class="ms-name">Piloto Risco Sacado- Cliente 1</div></div><div class="ms-pct">77<small>%</small></div></div><div class="ms-bar"><div style="width:77%"></div></div><div class="ms-meta"><span>11 de 16 tasks em produção · 1 cancelada fora da conta</span><span class="date">Meta 28/09</span></div><div class="ms-metrics"><div class="distro" title="Distribuição das tasks do milestone por etapa"><div style="width:23.5%; background:var(--st-progress)"></div><div style="width:5.9%; background:var(--blk-int)"></div><div style="width:64.7%; background:var(--st-done)"></div><div style="width:5.9%; background:var(--st-build)"></div></div><div class="ms-stats"><span class="ms-stat"><i style="background:var(--st-progress)"></i><b>4</b>Em execução</span><span class="ms-stat"><i style="background:var(--blk-int)"></i><b>1</b>Em revisão</span><span class="ms-stat"><i style="background:var(--st-done)"></i><b>11</b>Produção</span><span class="ms-stat"><i style="background:var(--st-build)"></i><b>1</b>Cancelado</span></div><div class="ms-chiprow"><span class="k">Área</span><div class="chips"><span class="chip mkt">Marketing · 0</span>
-<span class="chip fin">Financeiro · 0</span>
-<span class="chip ops">Operações · 8</span>
-<span class="chip other" title="Tasks sem label de área">Sem área · 9</span></div></div><div class="ms-chiprow"><span class="k">Tipo</span><div class="chips"><span class="tchip bug">Bug · 0</span>
-<span class="tchip melhoria">Melhoria · 3</span>
-<span class="tchip feature">Nova Funcionalidade · 13</span>
-<span class="tchip outros">Outros · 1</span></div></div></div><div class="ms-hot"><div class="col progress"><div class="col-head"><span class="dot" style="background:var(--st-progress)"></span>Em execução / revisão<span class="n">5</span></div><div class="task"><span class="id mono">DUX-572</span><span class="title">Mapear fluxo operacional do Risco Sacado (cadastro de fornecedor até operação no dia a dia)</span><span class="who">Lucas A. · em andamento</span></div><div class="task"><span class="id mono">DUX-570</span><span class="title">Estrutura de política de privacidade, termos de uso e cookies validada</span><span class="who">Thiago · em andamento</span></div><div class="task"><span class="id mono">DUX-555</span><span class="title">Adicionar ícone de inbox/notificação de mudança de etapa para o fornecedor</span><span class="who">Zaidan · em review</span></div><div class="task"><span class="id mono">DUX-527</span><span class="title">Revisar remetente das réguas de comunicação</span><span class="who">Lucas H. · em andamento</span></div><details class="more"><summary>+1 mais</summary><div class="task"><span class="id mono">DUX-465</span><span class="title">Separar ambientes de produção e QA/desenvolvimento</span><span class="who">Zaidan · em andamento</span></div></details></div><div class="col qa"><div class="col-head"><span class="dot" style="background:var(--st-qa)"></span>Em teste<span class="n">0</span></div><div class="empty">Nada em teste</div></div></div><div class="ms-cold"><div class="cold todo is-empty"><div class="cold-sum"><span class="dot" style="background:var(--ink-faint)"></span>Faltam entregar<span class="n">0</span></div><div class="empty">Nada pendente</div></div><details class="cold done"><summary><span class="dot" style="background:var(--st-done)"></span>Em produção<span class="n">11</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-503</span><span class="title">Revisão do manual do produto (HTML) para o cliente</span><span class="who">Felipe · 07/10</span></div><div class="task"><span class="id mono">DUX-500</span><span class="title">Configurar suporte comercial via WhatsApp - Risco Sacado</span><span class="who">Luma · 07/10</span></div><div class="task"><span class="id mono">DUX-558</span><span class="title">Permitir que fornecedor edite cadastro de e-mail</span><span class="who">Zaidan · 05/10</span></div><div class="task"><span class="id mono">DUX-554</span><span class="title">Dar visibilidade ao fornecedor sobre pendências</span><span class="who">Zaidan · 05/10</span></div><div class="task"><span class="id mono">DUX-499</span><span class="title">Atualização do Figma com a jornada mais recente</span><span class="who">Lucas H. · 01/10</span></div><div class="task"><span class="id mono">DUX-559</span><span class="title">Criar visão do parceiro controle</span><span class="who">Zaidan · 28/09</span></div><div class="task"><span class="id mono">DUX-556</span><span class="title">Melhorar visão do parceiro para gestão de operações</span><span class="who">Zaidan · 28/09</span></div><div class="task"><span class="id mono">DUX-463</span><span class="title">Implementação da régua de comunicação transacional - Email (Risco Sacado)</span><span class="who">Zaidan · 25/09</span></div><div class="task"><span class="id mono">DUX-505</span><span class="title">Definir prazo de assinatura do contrato - D4Sign</span><span class="who">Lucas H. · 23/09</span></div><div class="task"><span class="id mono">DUX-501</span><span class="title">Liberar suporte@sejaanti.com.br para Luma</span><span class="who">Zaidan · 23/09</span></div><div class="task"><span class="id mono">DUX-462</span><span class="title">Concepção da régua de comunicação transacional - Email (Risco Sacado)</span><span class="who">Lucas H. · 23/09</span></div></div></details></div></div><details class="ms-outside"><summary>Fora de milestone · 16 tasks · 1 em execução · 1 em teste · 0 em produção · 14 no backlog/refino</summary><div class="task"><span class="id mono">DUX-571</span><span class="title">Ata 01/ Outubro</span><span class="who">sem responsável · em review</span></div><div class="task"><span class="id mono">DUX-464</span><span class="title">Ajustar o fluxo de cadastro para ser feito em duas etapas</span><span class="who">Zaidan · em teste</span></div></details></div>
-<!-- LIVE:anti-sacado:milestones:end -->
-
-    <div class="blockers">
-      <div class="blockers-head">Blockers</div>
-      <!-- LIVE:anti-sacado:blockers:start -->
-<div class="empty">Nenhum blocker nos milestones no momento</div>
-<!-- LIVE:anti-sacado:blockers:end -->
-    </div>
-
-    <div class="next-ms">
-      <div class="next-ms-head">Próximos milestones</div>
-      <!-- LIVE:anti-sacado:next-milestones:start -->
-<div class="next-ms-empty">Nenhum milestone mapeado além dos que já estão em execução. Quando um novo milestone for criado no Linear, ele aparece aqui.</div>
+        <div class="next-ms">
+          <div class="next-ms-head">Próximos milestones</div>
+          <!-- LIVE:anti-sacado:next-milestones:start -->
+<div class="next-ms-item"><div class="next-ms-name">Validar as primeiras 20 operações na plataforma</div><div class="next-ms-meta"><span>ainda sem tasks vinculadas</span><span class="date">Meta 30/11</span></div><div class="next-ms-state">Aguardando início — nenhuma task em execução</div></div><div class="next-ms-item"><div class="next-ms-name">Plano de expansão</div><div class="next-ms-meta"><span>1 task mapeada · nenhuma pronta p/ dev ainda</span><span class="date">Meta 01/12</span></div><div class="next-ms-state">Aguardando início — nenhuma task em execução</div></div>
 <!-- LIVE:anti-sacado:next-milestones:end -->
-    </div>
+        </div>
+      </div>
+    </details>
   </div>
+
   <!-- DECENTRAL NEW -->
-  <div class="card">
+  <div data-project="decentral" class="card">
     <div class="card-head">
       <div class="card-title">
         <h2>Decentral</h2>
@@ -1358,13 +1444,54 @@
       <span class="pill progress">Em execução</span>
     </div>
 
-    <div class="card-top">
-      <div class="card-top-l">
-    <div class="people">
+    <div class="cs-grid">
+      <section class="cs cs-status">
+        <div class="cs-h">Status do projeto</div>
+        <!-- LIVE:decentral:status:start -->
+<div class="pst"><div class="pst-health"><span class="upd-health ok">On track</span><span class="pst-when">última atualização no Linear em 18/11 · Lucas H.</span></div><div class="pst-nums"><span><i style="background:var(--st-progress)"></i><b>2</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>5</b> faltam</span><span><i style="background:var(--st-done)"></i><b>33</b> em produção</span><span class="pst-of">de 40 tasks em 2 milestones em andamento</span></div></div>
+<!-- LIVE:decentral:status:end -->
+        <div class="people people-inline">
       <div><span class="k">Tech Lead</span><b>Hyago</b></div>
       <div><span class="k">Business Owner</span><b>Lucas A.</b></div>
+        </div>
+      </section>
+      <section class="cs cs-ms">
+        <div class="cs-h">Milestones em andamento</div>
+        <!-- LIVE:decentral:milestones:start -->
+<div class="ms-wrap"><details class="ms"><summary class="ms-sum"><div class="ms-top"><div><div class="ms-name">Liberação V3 - Decentral</div><div class="ms-meta"><span>28 de 30 tasks em produção · 1 cancelada fora da conta</span><span class="date">Sem meta definida</span></div></div><div class="ms-pct">93<small>%</small></div></div><div class="ms-bar"><div style="width:93%"></div></div><div class="ms-mini"><span><i style="background:var(--st-progress)"></i><b>0</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>2</b> faltam</span><span><i style="background:var(--st-done)"></i><b>28</b> em produção</span><span class="ms-open">Ver tasks</span></div></summary><div class="ms-body"><div class="ms-metrics"><div class="distro" title="Distribuição das tasks do milestone por etapa"><div style="width:3.2%; background:var(--ink-faint)"></div><div style="width:3.2%; background:var(--st-progress-soft);outline:1px solid var(--ink-faint)"></div><div style="width:90.3%; background:var(--st-done)"></div><div style="width:3.2%; background:var(--st-build)"></div></div><div class="ms-stats"><span class="ms-stat"><i style="background:var(--ink-faint)"></i><b>1</b>Backlog</span><span class="ms-stat"><i style="background:var(--st-progress-soft);outline:1px solid var(--ink-faint)"></i><b>1</b>Pronto p/ dev</span><span class="ms-stat"><i style="background:var(--st-done)"></i><b>28</b>Produção</span><span class="ms-stat"><i style="background:var(--st-build)"></i><b>1</b>Cancelado</span></div><div class="ms-chiprow"><span class="k">Tipo</span><div class="chips"><span class="tchip bug">Bug · 2</span>
+<span class="tchip melhoria">Melhoria · 6</span>
+<span class="tchip feature">Nova Funcionalidade · 11</span>
+<span class="tchip outros">Outros · 12</span></div></div></div><div class="ms-hot"><div class="col progress"><div class="col-head"><span class="dot" style="background:var(--st-progress)"></span>Em execução / revisão<span class="n">0</span></div><div class="empty">Nada em execução</div></div><div class="col qa"><div class="col-head"><span class="dot" style="background:var(--st-qa)"></span>Em teste<span class="n">0</span></div><div class="empty">Nada em teste</div></div></div><div class="ms-cold"><details class="cold todo"><summary><span class="dot" style="background:var(--ink-faint)"></span>Faltam entregar<span class="n">2</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-617</span><span class="title">Definir a previsibilidade de novas ofertas para dezembro e o planejamento trimestral</span><span class="who">fredmorais · Pronto p/ dev</span></div><div class="task"><span class="id mono">DUX-507</span><span class="title">Contrato novo Hydration</span><span class="who">Lucas A. · Backlog</span></div></div></details><details class="cold done"><summary><span class="dot" style="background:var(--st-done)"></span>Em produção<span class="n">28</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-508</span><span class="title">Revisão geral de UI/UX da aplicação</span><span class="who">Lucas H. · 23/11</span></div><div class="task"><span class="id mono">DUX-529</span><span class="title">Revisão dos termos de uso de aportes</span><span class="who">Lucas A. · 23/11</span></div><div class="task"><span class="id mono">DUX-611</span><span class="title">Ajustar os termos de uso para funcionarem por oferta</span><span class="who">Lucas A. · 17/11</span></div><div class="task"><span class="id mono">DUX-586</span><span class="title">Go-live Produção: Banco de dados (migrations, chains, pools e admin)</span><span class="who">Hyago · 13/11</span></div><div class="task"><span class="id mono">DUX-587</span><span class="title">Go-live Produção: Infra (environments, domínio prod, lockscreen e variáveis de ambiente)</span><span class="who">Hyago · 13/11</span></div><div class="task"><span class="id mono">DUX-589</span><span class="title">Go-live Produção: Deploy dos contratos Deposit + Payout (Base, Polygon, ETH)</span><span class="who">Hyago · 13/11</span></div><div class="task"><span class="id mono">DUX-585</span><span class="title">Go-live Produção: Safes multisig por chain (Deposit, Yield, Payout, Guardian)</span><span class="who">João · 13/11</span></div><div class="task"><span class="id mono">DUX-614</span><span class="title">Atualizar as duas pools, a para novas posições e para posições migradas</span><span class="who">Hyago · 13/11</span></div><div class="task"><span class="id mono">DUX-579</span><span class="title">Contratação Sumsub</span><span class="who">Lucas A. · 11/11</span></div><div class="task"><span class="id mono">DUX-612</span><span class="title">Exibir nas pools o valor total disponível e o valor já ocupado</span><span class="who">Hyago · 09/11</span></div><div class="task"><span class="id mono">DUX-613</span><span class="title">Exibir a data de fechamento e o período das janelas de novas pools</span><span class="who">Hyago · 09/11</span></div><div class="task"><span class="id mono">DUX-615</span><span class="title">Auto-renovação por padrão na assinatura do contrato, com pagamento automático dos yields</span><span class="who">Hyago · 09/11</span></div><div class="task"><span class="id mono">DUX-610</span><span class="title">Enviar documento do jurídico à equipe Sumsub para assinatura do contrato e liberação do ambiente de produção</span><span class="who">Thiago · 04/11</span></div><div class="task"><span class="id mono">DUX-524</span><span class="title">Criar painel de controle financeiro do Decentral / Hydration</span><span class="who">fredmorais · 29/10</span></div><div class="task"><span class="id mono">DUX-590</span><span class="title">Exibir data/hora da última atualização e da próxima execução nos dados financeiros atualizados por rotina (cron)</span><span class="who">Hyago · 23/10</span></div><div class="task"><span class="id mono">DUX-517</span><span class="title">Benchmark de Melhoria de Design e Experiência</span><span class="who">Lucas A. · 19/10</span></div><div class="task"><span class="id mono">DUX-525</span><span class="title">Criar documentação/tutorial de como funciona a movimentação financeira</span><span class="who">Hyago · 16/10</span></div><div class="task"><span class="id mono">DUX-512</span><span class="title">Dados de controle financeiro da V3 por chain e consolidado</span><span class="who">Hyago · 16/10</span></div><div class="task"><span class="id mono">DUX-513</span><span class="title">Relatório Fact Finance atualizado para o modelo V3</span><span class="who">Hyago · 16/10</span></div><div class="task"><span class="id mono">DUX-514</span><span class="title">Bloquear código de indicação próprio ou inválido</span><span class="who">Hyago · 16/10</span></div><div class="task"><span class="id mono">DUX-515</span><span class="title">Corrigir falhas intermitentes na aprovação do depósito</span><span class="who">Hyago · 16/10</span></div><div class="task"><span class="id mono">DUX-528</span><span class="title">Rever experiência tela de transações para adicionar status, e botão retry de cada linha</span><span class="who">Hyago · 16/10</span></div><div class="task"><span class="id mono">DUX-551</span><span class="title">Criação de Board de Migração de V2 para V3</span><span class="who">Hyago · 09/10</span></div><div class="task"><span class="id mono">DUX-509</span><span class="title">Script de migração legada + ajustes na aplicação</span><span class="who">Hyago · 09/10</span></div><div class="task"><span class="id mono">DUX-510</span><span class="title">Preço definido para a saída via suporte</span><span class="who">Lucas A. · 05/10</span></div><div class="task"><span class="id mono">DUX-518</span><span class="title">Issues Financeiro</span><span class="who">Lucas A. · 05/10</span></div><div class="task"><span class="id mono">DUX-516</span><span class="title">Issues MKT</span><span class="who">Hyago · 05/10</span></div><div class="task"><span class="id mono">DUX-506</span><span class="title">Estimativa de esforço da migração legada (v2 → v3)</span><span class="who">Hyago · 05/10</span></div></div></details></div></div></details><details class="ms"><summary class="ms-sum"><div class="ms-top"><div><div class="ms-name">Lançamento privado</div><div class="ms-meta"><span>5 de 10 tasks em produção · 2 canceladas fora da conta</span><span class="date">Meta 15/11</span></div></div><div class="ms-pct">55<small>%</small></div></div><div class="ms-bar"><div style="width:55%"></div></div><div class="ms-mini"><span><i style="background:var(--st-progress)"></i><b>2</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>3</b> faltam</span><span><i style="background:var(--st-done)"></i><b>5</b> em produção</span><span class="ms-open">Ver tasks</span></div></summary><div class="ms-body"><div class="ms-metrics"><div class="distro" title="Distribuição das tasks do milestone por etapa"><div style="width:25.0%; background:var(--ink-faint)"></div><div style="width:8.3%; background:var(--st-progress)"></div><div style="width:8.3%; background:var(--blk-int)"></div><div style="width:41.7%; background:var(--st-done)"></div><div style="width:16.7%; background:var(--st-build)"></div></div><div class="ms-stats"><span class="ms-stat"><i style="background:var(--ink-faint)"></i><b>3</b>Backlog</span><span class="ms-stat"><i style="background:var(--st-progress)"></i><b>1</b>Em execução</span><span class="ms-stat"><i style="background:var(--blk-int)"></i><b>1</b>Em revisão</span><span class="ms-stat"><i style="background:var(--st-done)"></i><b>5</b>Produção</span><span class="ms-stat"><i style="background:var(--st-build)"></i><b>2</b>Cancelado</span></div><div class="ms-chiprow"><span class="k">Tipo</span><div class="chips"><span class="tchip bug">Bug · 0</span>
+<span class="tchip melhoria">Melhoria · 4</span>
+<span class="tchip feature">Nova Funcionalidade · 6</span>
+<span class="tchip outros">Outros · 2</span></div></div></div><div class="ms-hot"><div class="col progress"><div class="col-head"><span class="dot" style="background:var(--st-progress)"></span>Em execução / revisão<span class="n">2</span></div><div class="task"><span class="id mono">DUX-686</span><span class="title">Definir linhas editoriais e calendário de conteúdo (X e LinkedIn)</span><span class="who">João · em review</span></div><div class="task"><span class="id mono">DUX-681</span><span class="title">Realizar as reuniões 1:1 com os maiores investidores</span><span class="who">Lucas A. · em andamento</span></div></div><div class="col qa"><div class="col-head"><span class="dot" style="background:var(--st-qa)"></span>Em teste<span class="n">0</span></div><div class="empty">Nada em teste</div></div></div><div class="ms-cold"><details class="cold todo"><summary><span class="dot" style="background:var(--ink-faint)"></span>Faltam entregar<span class="n">3</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-521</span><span class="title">Idealizar reuniões (AMA/Live) para grupos e indicações</span><span class="who">Lucas A. · Backlog</span></div><div class="task"><span class="id mono">DUX-685</span><span class="title">Definir o comissionamento e apresentar a V3 aos indicadores</span><span class="who">Lucas A. · Backlog</span></div><div class="task"><span class="id mono">DUX-695</span><span class="title">[Mura] Levantar na pesquisa dos LPs o canal preferido de comunicação</span><span class="who">Lucas A. · Backlog</span></div></div></details><details class="cold done"><summary><span class="dot" style="background:var(--st-done)"></span>Em produção<span class="n">5</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-682</span><span class="title">Montar o pacote do investidor (apresentação, wiki, simulador e vídeo)</span><span class="who">Lucas A. · 23/11</span></div><div class="task"><span class="id mono">DUX-520</span><span class="title">Estruturar a estratégia comunicação para clientes da plataforma legacy (V2 → V3)</span><span class="who">João · 13/11</span></div><div class="task"><span class="id mono">DUX-683</span><span class="title">Montar o bot e a operação de suporte da V3</span><span class="who">Lucas A. · 13/11</span></div><div class="task"><span class="id mono">DUX-618</span><span class="title">Atualizar a wiki externa do Decentral com as novas regras de ofertas e datas</span><span class="who">João · 11/11</span></div><div class="task"><span class="id mono">DUX-626</span><span class="title">Atualizar a wiki interna do Decentral com o plano de migração V2 → V3</span><span class="who">Lucas A. · 04/11</span></div></div></details></div></div></details><details class="ms-outside"><summary>Fora de milestone · 39 tasks · 2 em execução · 1 em teste · 24 em produção · 12 no backlog/refino</summary><div class="task"><span class="id mono">DUX-767</span><span class="title">Tornar o link de indicação mais discreto, com palavra-chave no lugar de &quot;ref&quot;</span><span class="who">Lucas H. · em andamento</span></div><div class="task"><span class="id mono">DUX-742</span><span class="title">Aplicar as novas regras do KYB na Sumsub e validar o fluxo</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-741</span><span class="title">Definir as regras do KYB</span><span class="who">Lucas A. · em review</span></div></details></div>
+<!-- LIVE:decentral:milestones:end -->
+      </section>
+      <section class="cs cs-blk">
+        <div class="blockers">
+          <div class="blockers-head">Principais blockers</div>
+          <!-- LIVE:decentral:blockers:start -->
+<div class="blocker"><span class="blocker-tag interno">Interno</span><p>Contrato da pool Hydration (ciclo de 60 dias com votação) — decisão pendente com o Lucas.<span class="blocker-ref"><span class="mono">DUX-507</span> · Liberação V3 - Decentral</span></p></div>
+<!-- LIVE:decentral:blockers:end -->
+        </div>
+      </section>
+      <section class="cs cs-upd">
+        <div class="cs-h">Resumo da última agenda</div>
+        <!-- LIVE:decentral:update:start -->
+<div class="upd"><div class="upd-top"><span class="upd-title">Atualização — 18/11/2026 — melhorias da revisão de UX da V3</span><span class="upd-meta"><span class="upd-health ok">On track</span><time datetime="2026-11-18T18:58:15.134Z">18/11</time> · Lucas H.</span></div><div class="upd-evo"><div class="upd-k">Pontos de evolução desde 17/11</div><ul><li class="evo-down"><b>Projeto</b> <span class="mono">65% → 55%</span> <em>▼</em></li></ul></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li>DUX-765 Corrigir o campo de pergunta do chat &quot;Pergunte à wiki&quot;, que quebra a caixa de texto (Bug)</li><li>DUX-766 Ajustar o destaque do item &quot;Audit&quot; no menu lateral</li><li>DUX-767 Tornar o link de indicação mais discreto, com palavra-chave no lugar de &quot;ref&quot;</li><li>DUX-768 Remover a área de gestão da carteira conectada no canto superior direito</li><li>DUX-769 Melhorar a responsividade da V3 no mobile: menu, tabelas e tela de depósito</li></ul><details class="upd-full"><summary>Ver a ata completa (14 itens)</summary><div class="upd-body"><p>Origem: reunião de 17/11 com um especialista em UX, que revisou a V3. As sugestões viraram tasks para priorização, sem milestone, com o Lucas Henning como responsável temporário.</p><p><b>Tasks criadas</b></p><ul><li>DUX-765 Corrigir o campo de pergunta do chat &quot;Pergunte à wiki&quot;, que quebra a caixa de texto (Bug)</li><li>DUX-766 Ajustar o destaque do item &quot;Audit&quot; no menu lateral</li><li>DUX-767 Tornar o link de indicação mais discreto, com palavra-chave no lugar de &quot;ref&quot;</li><li>DUX-768 Remover a área de gestão da carteira conectada no canto superior direito</li><li>DUX-769 Melhorar a responsividade da V3 no mobile: menu, tabelas e tela de depósito</li><li>DUX-770 Corrigir o rótulo do bloco &quot;Próximo rendimento&quot; no portfólio para refletir a data de depósito</li><li>DUX-771 Somar ao saldo só depois que o depósito for confirmado (Bug)</li><li>DUX-772 Criar suporte integrado na plataforma, com o chat da Wiki antes de enviar ao Telegram</li><li>DUX-773 Avaliar um NFT soulbound para os investidores das primeiras rodadas (V1 e V2)</li><li>DUX-774 Corrigir a falha na confirmação de depósito na V3 e detalhar a mensagem de erro (Bug, já em In Review)</li></ul><p><b>Tasks atualizadas</b></p><ul><li>DUX-616 (auto-compound): comentário com a sugestão de incluir o rendimento no principal da próxima renovação. Não criei task nova para não duplicar.</li></ul><p><b>Pendências</b></p><ul><li>Anexar os prints às tasks: o upload automático foi bloqueado, então cada task tem um comentário com o nome do arquivo compatível.</li><li>Priorizar as tasks em Backlog e reatribuir aos responsáveis.</li><li>Confirmar o texto final do rótulo do bloco &quot;Próximo rendimento&quot; (DUX-770).</li></ul></div></details><a class="upd-link" href="https://linear.app/wearedux/project/web-decentral-e321451152df/activity#project-update-cbd74f4b" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
+<!-- LIVE:decentral:update:end -->
+      </section>
+      <section class="cs cs-areas">
+        <div class="cs-h">Áreas envolvidas</div>
+        <!-- LIVE:decentral:areas:start -->
+<div class="chips area-chips"><span class="chip ops">Operações · 10</span><span class="chip mkt">Marketing · 10</span><span class="chip fin">Financeiro · 5</span><span class="chip other">Jurídico · 3</span><span class="chip other">Comercial · 1</span></div><div class="area-note">14 de 43 tasks sem label de área</div>
+<!-- LIVE:decentral:areas:end -->
+      </section>
     </div>
 
+    <details class="cs-extra">
+      <summary>Objetivo e próximos milestones</summary>
+      <div class="cs-extra-in">
     <div class="goals">
       <div class="goal-row"><span class="k">Objetivo</span><ol class="goal-list">
         <li><span class="rank">1</span><p class="draft">Rascunho — migrar as posições legadas (v1/v2) para o ledger da V3, com um calendário de pagamento por pool.</p></li>
@@ -1372,38 +1499,14 @@
       </ol></div>
       <div class="goal-row"><span class="k">Próximo goal</span><p class="draft">Rascunho — concluir o milestone "Liberação V3".</p></div>
     </div>
-      </div>
-      <div class="card-top-r">
-        <div class="upd-head">Última atualização do projeto</div>
-        <!-- LIVE:decentral:update:start -->
-<div class="upd"><div class="upd-top"><span class="upd-title">23 / Outubro - Checkpoint e Apresentação V3 para Financeiro</span><span class="upd-meta"><span class="upd-health ok">No prazo</span><time datetime="2026-10-23T14:54:40.453Z">23/10</time> · Lucas H.</span></div><div class="upd-body"><ul><li>Foi feita a apresentação da Wiki do Decentral montado pelo Lucas para o time financeiro, juntamente com o Yield </li><li>Foi levantada a possibilidade de abrir uma janela mensal para novos aportes, e normalizar os pagamentos em um dia só por mês - Vamos discutir isso na agenda de terça feira (27/10)</li><li>Desenhamos novas datas para o lançamento, por conta da disponibilidade do ambiente de produção de KYC e KYB - Por conta disso temos que atualizar a wiki e também as informações do nosso site  <ul><li>Lançamento V3: <b>3 de Novembro</b></li><li>Janelas de Adequação<b>: 3 a 26 de Novembro</b></li><li>Inicio do Desembolso : <b>27 de Novembro</b></li></ul></li><li>Foram levantados também pontos a respeito da transparência, aonde o valor está alocado na economia criativa</li></ul></div><a class="upd-link" href="https://linear.app/wearedux/project/web-decentral-e321451152df/activity#project-update-4a59f715" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
-<!-- LIVE:decentral:update:end -->
-      </div>
-    </div>
-
-    <!-- LIVE:decentral:milestones:start -->
-<div class="ms-wrap"><div class="ms-wrap-head">Milestones do projeto</div><div class="ms"><div class="ms-top"><div><div class="ms-label">🎯 Milestone</div><div class="ms-name">Liberação V3 - Decentral</div></div><div class="ms-pct">60<small>%</small></div></div><div class="ms-bar"><div style="width:60%"></div></div><div class="ms-meta"><span>5 de 26 tasks em produção · 1 cancelada fora da conta</span><span class="date">Sem meta definida</span></div><div class="ms-metrics"><div class="distro" title="Distribuição das tasks do milestone por etapa"><div style="width:3.7%; background:var(--ink-faint)"></div><div style="width:3.7%; background:var(--ink-soft)"></div><div style="width:14.8%; background:var(--st-progress-soft);outline:1px solid var(--ink-faint)"></div><div style="width:14.8%; background:var(--st-progress)"></div><div style="width:7.4%; background:var(--blk-int)"></div><div style="width:33.3%; background:var(--st-qa)"></div><div style="width:18.5%; background:var(--st-done)"></div><div style="width:3.7%; background:var(--st-build)"></div></div><div class="ms-stats"><span class="ms-stat"><i style="background:var(--ink-faint)"></i><b>1</b>Backlog</span><span class="ms-stat"><i style="background:var(--ink-soft)"></i><b>1</b>Refinamento</span><span class="ms-stat"><i style="background:var(--st-progress-soft);outline:1px solid var(--ink-faint)"></i><b>4</b>Pronto p/ dev</span><span class="ms-stat"><i style="background:var(--st-progress)"></i><b>4</b>Em execução</span><span class="ms-stat"><i style="background:var(--blk-int)"></i><b>2</b>Em revisão</span><span class="ms-stat"><i style="background:var(--st-qa)"></i><b>9</b>Em teste</span><span class="ms-stat"><i style="background:var(--st-done)"></i><b>5</b>Produção</span><span class="ms-stat"><i style="background:var(--st-build)"></i><b>1</b>Cancelado</span></div><div class="ms-chiprow"><span class="k">Área</span><div class="chips"><span class="chip mkt">Marketing · 3</span>
-<span class="chip fin">Financeiro · 4</span>
-<span class="chip ops">Operações · 5</span>
-<span class="chip other" title="Tasks sem label de área">Sem área · 15</span></div></div><div class="ms-chiprow"><span class="k">Tipo</span><div class="chips"><span class="tchip bug">Bug · 2</span>
-<span class="tchip melhoria">Melhoria · 3</span>
-<span class="tchip feature">Nova Funcionalidade · 7</span>
-<span class="tchip outros">Outros · 15</span></div></div></div><div class="ms-hot"><div class="col progress"><div class="col-head"><span class="dot" style="background:var(--st-progress)"></span>Em execução / revisão<span class="n">6</span></div><div class="task"><span class="id mono">DUX-579</span><span class="title">Contratação Sumsub</span><span class="who">Lucas A. · em andamento</span></div><div class="task"><span class="id mono">DUX-529</span><span class="title">Revisão dos termos de uso de aportes</span><span class="who">Lucas A. · em andamento</span></div><div class="task"><span class="id mono">DUX-524</span><span class="title">Criar painel de controle financeiro do Decentral / Hydration</span><span class="who">Lucas A. · em andamento</span></div><div class="task"><span class="id mono">DUX-521</span><span class="title">Idealizar reuniões (AMA/Live) para grupos e indicações</span><span class="who">JP · em review</span></div><details class="more"><summary>+2 mais</summary><div class="task"><span class="id mono">DUX-520</span><span class="title">Estruturar comunicação para clientes da plataforma legacy (V2 → V3)</span><span class="who">JP · em andamento</span></div><div class="task"><span class="id mono">DUX-519</span><span class="title">Atualizar site público da Decentral (usedecentral.com)</span><span class="who">JP · em review</span></div></details></div><div class="col qa"><div class="col-head"><span class="dot" style="background:var(--st-qa)"></span>Em teste<span class="n">9</span></div><div class="task"><span class="id mono">DUX-590</span><span class="title">Exibir data/hora da última atualização e da próxima execução nos dados financeiros atualizados por rotina (cron)</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-551</span><span class="title">Criação de Board de Migração de V2 para V3</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-528</span><span class="title">Rever experiência tela de transações para adicionar status, e botão retry de cada linha</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-525</span><span class="title">Criar documentação/tutorial de como funciona a movimentação financeira</span><span class="who">Hyago · em teste</span></div><details class="more"><summary>+5 mais</summary><div class="task"><span class="id mono">DUX-515</span><span class="title">Corrigir falhas intermitentes na aprovação do depósito</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-514</span><span class="title">Bloquear código de indicação próprio ou inválido</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-513</span><span class="title">Relatório Fact Finance atualizado para o modelo V3</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-512</span><span class="title">Dados de controle financeiro da V3 por chain e consolidado</span><span class="who">Hyago · em teste</span></div><div class="task"><span class="id mono">DUX-509</span><span class="title">Script de migração legada + ajustes na aplicação</span><span class="who">Hyago · em teste</span></div></details></div></div><div class="ms-cold"><details class="cold todo"><summary><span class="dot" style="background:var(--ink-faint)"></span>Faltam entregar<span class="n">6</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-589</span><span class="title">Go-live Produção: Deploy dos contratos Deposit + Payout (Base, Polygon, ETH)</span><span class="who">Hyago · Pronto p/ dev</span></div><div class="task"><span class="id mono">DUX-587</span><span class="title">Go-live Produção: Infra (environments, domínio prod, lockscreen e variáveis de ambiente)</span><span class="who">Hyago · Pronto p/ dev</span></div><div class="task"><span class="id mono">DUX-586</span><span class="title">Go-live Produção: Banco de dados (migrations, chains, pools e admin)</span><span class="who">Hyago · Pronto p/ dev</span></div><div class="task"><span class="id mono">DUX-585</span><span class="title">Go-live Produção: Safes multisig por chain (Deposit, Yield, Payout, Guardian)</span><span class="who">Hyago · Pronto p/ dev</span></div><div class="task"><span class="id mono">DUX-508</span><span class="title">Revisão geral de UI/UX da aplicação</span><span class="who">Lucas H. · Refinamento</span></div><div class="task"><span class="id mono">DUX-507</span><span class="title">Contrato novo Hydration</span><span class="who">Lucas A. · Backlog</span></div></div></details><details class="cold done"><summary><span class="dot" style="background:var(--st-done)"></span>Em produção<span class="n">5</span></summary><div class="cold-list"><div class="task"><span class="id mono">DUX-517</span><span class="title">Benchmark de Melhoria de Design e Experiência</span><span class="who">Lucas A. · 19/10</span></div><div class="task"><span class="id mono">DUX-518</span><span class="title">Issues Financeiro</span><span class="who">Lucas A. · 05/10</span></div><div class="task"><span class="id mono">DUX-516</span><span class="title">Issues MKT</span><span class="who">Hyago · 05/10</span></div><div class="task"><span class="id mono">DUX-510</span><span class="title">Preço definido para a saída via suporte</span><span class="who">Lucas A. · 05/10</span></div><div class="task"><span class="id mono">DUX-506</span><span class="title">Estimativa de esforço da migração legada (v2 → v3)</span><span class="who">Hyago · 05/10</span></div></div></details></div></div><details class="ms-outside"><summary>Fora de milestone · 5 tasks · 1 em execução · 0 em teste · 3 em produção · 1 no backlog/refino</summary><div class="task"><span class="id mono">DUX-526</span><span class="title">Formalizar acordo com LP para recompra de Principal</span><span class="who">Lucas A. · em andamento</span></div></details></div>
-<!-- LIVE:decentral:milestones:end -->
-
-    <div class="blockers">
-      <div class="blockers-head">Blockers</div>
-      <!-- LIVE:decentral:blockers:start -->
-<div class="blocker"><span class="blocker-tag interno">Interno</span><p>Contrato da pool Hydration (ciclo de 60 dias com votação) — decisão pendente com o Lucas.<span class="blocker-ref"><span class="mono">DUX-507</span> · Liberação V3 - Decentral</span></p></div>
-<!-- LIVE:decentral:blockers:end -->
-    </div>
-
-    <div class="next-ms">
-      <div class="next-ms-head">Próximos milestones</div>
-      <!-- LIVE:decentral:next-milestones:start -->
-<div class="next-ms-empty">Nenhum milestone mapeado além dos que já estão em execução. Quando um novo milestone for criado no Linear, ele aparece aqui.</div>
+        <div class="next-ms">
+          <div class="next-ms-head">Próximos milestones</div>
+          <!-- LIVE:decentral:next-milestones:start -->
+<div class="next-ms-item"><div class="next-ms-name">Lançamento público</div><div class="next-ms-meta"><span>3 tasks mapeadas · nenhuma pronta p/ dev ainda</span><span class="date">Meta 30/11</span></div><div class="next-ms-state">Aguardando início — nenhuma task em execução</div></div>
 <!-- LIVE:decentral:next-milestones:end -->
-    </div>
+        </div>
+      </div>
+    </details>
   </div>
 
   <div class="grid-group build"><span class="gg-dot"></span><span class="gg-name">Em construção</span><span class="gg-count">2</span><span class="gg-line"></span></div>
@@ -1431,7 +1534,7 @@
     </div>
   </div>
   <!-- GESTÃO DE CONHECIMENTO (Core, MCP, CGO) -->
-  <div class="card">
+  <div data-project="gestao-conhecimento" class="card">
     <div class="card-head">
       <div class="card-title">
         <h2>Gestão de Conhecimento</h2>
@@ -1440,46 +1543,64 @@
       <span class="pill build">Em construção</span>
     </div>
 
-    <div class="card-top">
-      <div class="card-top-l">
-    <div class="people">
+    <div class="cs-grid">
+      <section class="cs cs-status">
+        <div class="cs-h">Status do projeto</div>
+        <!-- LIVE:gestao-conhecimento:status:start -->
+<div class="pst"><div class="pst-health"><span class="upd-health none">Sem atualização</span><span class="pst-when">nenhuma atualização publicada no Linear</span></div><div class="pst-nums"><span class="pst-of">Nenhum milestone em andamento no momento</span></div></div>
+<!-- LIVE:gestao-conhecimento:status:end -->
+        <div class="people people-inline">
       <div><span class="k">Tech Lead</span><b>André</b></div>
       <div><span class="k">Business Owner</span><b>— —</b></div>
+        </div>
+      </section>
+      <section class="cs cs-ms">
+        <div class="cs-h">Milestones em andamento</div>
+        <!-- LIVE:gestao-conhecimento:milestones:start -->
+<div class="ms-wrap"><div class="ms-empty">Nenhum milestone em execução no momento — veja os próximos mais abaixo.</div><div class="ms-outside-note">Fora de milestone · 1 tasks · 0 em execução · 0 em teste · 0 em produção · 1 no backlog/refino</div></div>
+<!-- LIVE:gestao-conhecimento:milestones:end -->
+      </section>
+      <section class="cs cs-blk">
+        <div class="blockers">
+          <div class="blockers-head">Principais blockers</div>
+          <!-- LIVE:gestao-conhecimento:blockers:start -->
+<div class="empty">Nenhum blocker nos milestones no momento</div>
+<!-- LIVE:gestao-conhecimento:blockers:end -->
+        </div>
+      </section>
+      <section class="cs cs-upd">
+        <div class="cs-h">Resumo da última agenda</div>
+        <!-- LIVE:gestao-conhecimento:update:start -->
+<div class="empty">Nenhuma atualização publicada no Linear ainda.</div>
+<!-- LIVE:gestao-conhecimento:update:end -->
+      </section>
+      <section class="cs cs-areas">
+        <div class="cs-h">Áreas envolvidas</div>
+        <!-- LIVE:gestao-conhecimento:areas:start -->
+<div class="empty">Sem tasks em milestones ainda</div>
+<!-- LIVE:gestao-conhecimento:areas:end -->
+      </section>
     </div>
 
+    <details class="cs-extra">
+      <summary>Objetivo e próximos milestones</summary>
+      <div class="cs-extra-in">
     <div class="goals">
       <div class="goal-row"><span class="k">Objetivo</span><ol class="goal-list">
         <li><span class="rank">1</span><p class="draft">A definir — objetivo ainda não combinado com o Lucas.</p></li>
       </ol></div>
       <div class="goal-row"><span class="k">Próximo goal</span><p class="draft">A definir.</p></div>
     </div>
-      </div>
-      <div class="card-top-r">
-        <div class="upd-head">Última atualização do projeto</div>
-        <!-- LIVE:gestao-conhecimento:update:start -->
-<div class="empty">Nenhuma atualização publicada no Linear ainda.</div>
-<!-- LIVE:gestao-conhecimento:update:end -->
-      </div>
-    </div>
-
-    <!-- LIVE:gestao-conhecimento:milestones:start -->
-<div class="ms-wrap"><div class="ms-wrap-head">Milestones do projeto</div><div class="ms-empty">Nenhum milestone em execução no momento — veja os próximos mais abaixo.</div><div class="ms-outside-note">Fora de milestone · 1 tasks · 0 em execução · 0 em teste · 0 em produção · 1 no backlog/refino</div></div>
-<!-- LIVE:gestao-conhecimento:milestones:end -->
-
-    <div class="blockers">
-      <div class="blockers-head">Blockers</div>
-      <!-- LIVE:gestao-conhecimento:blockers:start -->
-<div class="empty">Nenhum blocker nos milestones no momento</div>
-<!-- LIVE:gestao-conhecimento:blockers:end -->
-    </div>
-
-    <div class="next-ms">
-      <div class="next-ms-head">Próximos milestones</div>
-      <!-- LIVE:gestao-conhecimento:next-milestones:start -->
+        <div class="next-ms">
+          <div class="next-ms-head">Próximos milestones</div>
+          <!-- LIVE:gestao-conhecimento:next-milestones:start -->
 <div class="next-ms-item"><div class="next-ms-name">Liberação do MCP</div><div class="next-ms-meta"><span>ainda sem tasks vinculadas</span><span class="date">Sem meta definida</span></div><div class="next-ms-state">Aguardando início — nenhuma task em execução</div></div><div class="next-ms-item"><div class="next-ms-name">Sistematização do CGO</div><div class="next-ms-meta"><span>ainda sem tasks vinculadas</span><span class="date">Sem meta definida</span></div><div class="next-ms-state">Aguardando início — nenhuma task em execução</div></div>
 <!-- LIVE:gestao-conhecimento:next-milestones:end -->
-    </div>
+        </div>
+      </div>
+    </details>
   </div>
+
 </div>
 
 <div class="closing">

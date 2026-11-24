@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildMilestonesBlock, buildNextMilestones, buildBlockers, buildAreas, buildTypes, buildDistro, buildUpdate, buildProjectBlocks, mdToHtml, milestoneState, shortName, scopedIssues } from "../lib/builders.js";
+import { buildMilestonesBlock, buildNextMilestones, buildBlockers, buildAreas, buildTypes, buildDistro, buildUpdate, buildProjectBlocks, mdToHtml, milestoneState, shortName, scopedIssues, buildStatus, buildAreasInvolved, parseDiff, isCanceled } from "../lib/builders.js";
 import { BLOCKERS } from "../lib/config.js";
 import * as F from "./fixtures.mjs";
 
@@ -47,24 +47,51 @@ test("fixtures reais: Decentral esconde DUX-510 (concluída) e DUX-511 (não enc
   assert.ok(r.warnings.some((w) => w.startsWith("DUX-511")));
 });
 
-test("painel do milestone: macro em cima, execução/teste abertos, faltam entregar e produção recolhidos", () => {
+test("painel do milestone: resumo no <summary> (nome, %, barra, contadores) e as tasks por status recolhidas", () => {
   const html = buildMilestonesBlock(F.sacado.issues, F.sacado.milestones);
-  const panel = html.slice(html.indexOf('<div class="ms">'));
-  const order = ['class="ms-top"', 'class="ms-bar"', 'class="ms-meta"', 'class="ms-metrics"', 'class="ms-hot"', 'class="ms-cold"'].map((k) => panel.indexOf(k));
-  assert.ok(order.every((n) => n > -1) && order.every((n, i) => i === 0 || n > order[i - 1]), "ordem: topo → metas → métricas → em destaque → recolhidos");
-  // "execução/revisão" e "teste" ficam abertos; "faltam entregar" e "produção" são <details> fechados
+  const panel = html.slice(html.indexOf('<details class="ms">'));
+  assert.ok(panel.length > 0, "milestone em andamento vira <details>");
+  assert.doesNotMatch(html, /<details class="ms" open/);
+  const order = ['class="ms-sum"', 'class="ms-top"', 'class="ms-pct"', 'class="ms-bar"', 'class="ms-mini"', "</summary>", 'class="ms-body"', 'class="ms-metrics"', 'class="ms-hot"', 'class="ms-cold"'].map((k) => panel.indexOf(k));
+  assert.ok(order.every((n) => n > -1) && order.every((n, i) => i === 0 || n > order[i - 1]), "ordem: resumo → (abre) métricas → em destaque → recolhidos");
   assert.match(panel, /class="ms-hot">.*class="col progress".*class="col qa"/s);
   assert.match(panel, /<details class="cold done">/);
   assert.doesNotMatch(panel, /<details class="cold[^"]*" open/);
-  assert.doesNotMatch(panel, /ms-board/);
+  assert.doesNotMatch(html, /ms-wrap-head/);
   // contadores da barra de status somam as tasks do milestone
   const m = F.sacado.milestones.find((x) => milestoneState(x, F.sacado.issues).tasks.length);
   const tasks = milestoneState(m, F.sacado.issues).tasks;
   const strip = buildMilestonesBlock(F.sacado.issues, [m]);
   const sum = [...strip.matchAll(/<span class="ms-stat"><i[^>]*><\/i><b>(\d+)<\/b>/g)].reduce((a, x) => a + Number(x[1]), 0);
   assert.equal(sum, tasks.length);
-  const areas = [...strip.matchAll(/class="chip [a-z]+"[^>]*>[^<]*· (\d+)</g)].reduce((a, x) => a + Number(x[1]), 0);
-  assert.equal(areas, tasks.length);
+  // contadores do resumo (execução, teste, faltam, produção) somam as tasks que não foram canceladas
+  const mini = [...strip.matchAll(/class="ms-mini">(.*?)<span class="ms-open">/gs)][0][1];
+  const miniSum = [...mini.matchAll(/<b>(\d+)<\/b>/g)].reduce((a, x) => a + Number(x[1]), 0);
+  assert.equal(miniSum, tasks.filter((i) => !isCanceled(i)).length);
+});
+
+test("status do projeto: saúde do Linear (On track) e onde estão as tasks dos milestones em andamento", () => {
+  const html = buildStatus(F.sacado.issues, F.sacado.milestones, { health: "onTrack", createdAt: "2026-11-16T13:56:20Z", author: "Lucas Henning", body: "x" });
+  assert.match(html, /upd-health ok">On track<\/span>/);
+  assert.match(html, /16\/11 · Lucas H\./);
+  assert.match(html, /em execução.*em teste.*faltam.*em produção.*de \d+ tasks em 1 milestone em andamento/s);
+  assert.match(buildStatus([], [], null), /Sem atualização[\s\S]*Nenhum milestone em andamento/);
+});
+
+test("áreas envolvidas: só as áreas com tasks nos milestones, e quantas tasks estão sem área", () => {
+  const html = buildAreasInvolved(F.sacado.issues, F.sacado.milestones);
+  assert.match(html, /chip ops">Operações · \d+/);
+  assert.doesNotMatch(html, /· 0</);
+  assert.match(html, /tasks sem label de área|Todas as/);
+  assert.match(buildAreasInvolved([], []), /Sem tasks em milestones/);
+});
+
+test("pontos de evolução: lê o resumo de progresso que o Linear anexa à atualização", () => {
+  const d = parseDiff("*Progress since Oct 28*:\n—  **Piloto Risco Sacado- Cliente 1**:  64% → 81%\n—  **Plano de expansão** added:  0%  ·  Dec 1");
+  assert.equal(d.since, "28/10");
+  assert.deepEqual(d.items, [{ name: "Piloto Risco Sacado- Cliente 1", from: 64, to: 81 }, { name: "Plano de expansão", added: true, to: 0, target: "01/12" }]);
+  assert.deepEqual(parseDiff("*Progress since Nov 13*: 64% → 53%"), { since: "13/11", items: [{ name: "Projeto", from: 64, to: 53 }] });
+  assert.deepEqual(parseDiff(""), { since: null, items: [] });
 });
 
 test("última atualização do projeto: texto seguro, título, saúde e link; sem atualização mostra aviso", () => {
@@ -74,12 +101,17 @@ test("última atualização do projeto: texto seguro, título, saúde e link; se
     health: "atRisk", createdAt: "2026-10-26T13:28:51.721Z", url: "https://linear.app/p/activity#u", author: "Lucas Henning",
   });
   assert.match(html, /<span class="upd-title">Update 26\/Outubro<\/span>/);
-  assert.match(html, /upd-health risk">Em risco/);
+  assert.match(html, /upd-health risk">At risk/);
   assert.match(html, /<time datetime="2026-10-26T13:28:51.721Z">26\/10<\/time> · Lucas H\./);
   assert.doesNotMatch(html, /<img|onerror=alert\(1\)>|href="javascript/);
   assert.match(html, /<ul><li>item .*<ul><li>sub com <a href="https:\/\/linear\.app\/x\?a=1&amp;b=2" target="_blank" rel="noopener">link<\/a>/s);
   assert.match(html, /<b>negrito<\/b>/);
   assert.match(html, /<a class="upd-link" href="https:\/\/linear\.app\/p\/activity#u"/);
+  // resumo = itens de primeiro nível (sem subitens); a ata completa fica num <details> fechado
+  assert.match(html, /<ul class="upd-sum"><li>item &lt;img[^<]*<\/li><li><b>negrito<\/b><\/li><\/ul>/);
+  assert.match(html, /<details class="upd-full"><summary>Ver a ata completa/);
+  // com o resumo de progresso do Linear, aparecem os pontos de evolução
+  assert.match(buildUpdate({ body: "x", createdAt: "2026-11-16T12:00:00Z", diff: "*Progress since Oct 28*:\n—  **Piloto**:  64% → 81%" }), /Pontos de evolução desde 28\/10.*<b>Piloto<\/b> <span class="mono">64% → 81%<\/span>/s);
   // sem título na primeira linha (começa em lista) → "Atualização de DD/MM"
   assert.match(buildUpdate({ body: "* a\n* b", createdAt: "2026-10-05T12:00:00Z" }), /Atualização de 05\/10/);
   assert.equal(mdToHtml(""), "");
@@ -87,6 +119,6 @@ test("última atualização do projeto: texto seguro, título, saúde e link; se
 
 test("buildProjectBlocks entrega milestones, blockers, próximos milestones e a última atualização", () => {
   const b = buildProjectBlocks({ issues: F.sacado.issues, milestones: F.sacado.milestones, blockers: [], update: { body: "Reunião\n* x", createdAt: "2026-10-05T12:00:00Z" } });
-  assert.deepEqual(Object.keys(b).filter((k) => !k.startsWith("_")).sort(), ["blockers", "milestones", "next-milestones", "update"]);
+  assert.deepEqual(Object.keys(b).filter((k) => !k.startsWith("_")).sort(), ["areas", "blockers", "milestones", "next-milestones", "status", "update"]);
   assert.match(b.update, /Reunião/);
 });
