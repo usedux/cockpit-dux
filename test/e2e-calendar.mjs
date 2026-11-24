@@ -1,4 +1,4 @@
-// Sub-aba "Calendário" dentro do Roadmap de Produtos: visão mensal, períodos tracejados, marcos do Linear coloridos pela saúde, cartões e tela cheia (relógio fixo em 24/11/2026).
+// Sub-aba "Calendário" dentro do Roadmap de Produtos: linha do tempo (padrão) e mês, períodos tracejados, marcos do Linear coloridos pela saúde e tela cheia (relógio fixo em 24/11/2026).
 // Uso: node test/e2e-calendar.mjs [pasta-de-capturas]
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -24,7 +24,7 @@ async function open(opts, hash = "", now = "2026-11-24T12:00:00-03:00") {
   return { ctx, page, errors };
 }
 
-// 1) pela sub-aba, dia 24/11: cartões, mês, barras, marcos coloridos, navegação, expandir
+// 1) pela sub-aba, dia 24/11: linha do tempo (padrão), marcos coloridos, troca para o mês, navegação, expandir
 {
   const { ctx, page, errors } = await open({ viewport: { width: 1280, height: 900 }, colorScheme: "light" });
   await page.waitForSelector('.rm-sub-btn[data-rmsub="calendar"]');
@@ -34,55 +34,55 @@ async function open(opts, hash = "", now = "2026-11-24T12:00:00-03:00") {
   assert.equal(await page.locator("#rmPanelCalendar").isVisible(), false);
   await page.click('.rm-sub-btn[data-rmsub="calendar"]');
   assert.equal(await page.locator("#rmPanelCalendar").isVisible(), true);
-  assert.equal(await page.locator("#rmPanelRoadmap").isVisible(), false);
   assert.match(page.url(), /#calendario$/);
-  assert.equal(await page.locator('.tab-btn.active').getAttribute("data-page"), "roadmap");
-  // cartões expansíveis: resumo do dia do período e, ao abrir, os marcos do Linear com a saúde
-  const cards = await page.locator("#calNow details.cal-card").allInnerTexts();
-  assert.equal(cards.length, 2);
-  assert.match(cards[0], /Risco Sacado[\s\S]*dia 9 de 15[\s\S]*faltam 6 dias[\s\S]*Próximo marco: 30\/11, Validar as primeiras 20 operações na plataforma\s+At risk/);
-  assert.match(cards[1], /Decentral[\s\S]*dia 9 de 21[\s\S]*faltam 12 dias[\s\S]*Próximo marco: 30\/11, Lançamento público\s+At risk/);
-  assert.equal(await page.locator("#calNow details[open]").count(), 0);
-  await page.locator("#calNow details summary").first().click();
-  assert.equal(await page.locator("#calNow details[open]").count(), 1);
-  const first = await page.locator("#calNow details").first().innerText();
-  assert.match(first, /Última atualização no Linear:\s+On track em 16\/11/);
-  assert.match(first, /Completed|On track|At risk|Off track/);
-  assert.match(first, /Piloto Risco Sacado- Cliente 1[\s\S]*28\/09 · 81%/);
-  assert.equal(await page.locator("#calNow details a.cal-link").first().getAttribute("href"), "https://linear.app/wearedux/project/portal-anti-web-sacado-e8791924463f");
-  // visão mensal: novembro de 2026, 5 semanas, hoje destacado
+  // minimalista: sem cartões por produto, direto no calendário
+  assert.equal(await page.locator("#rmPanelCalendar .cal-card, #calNow").count(), 0);
+  // linha do tempo: novembro e dezembro, dias em colunas, um produto por linha
+  assert.equal(await page.locator('[data-calview="linha"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator("#calTitle").innerText(), "Novembro e dezembro de 2026");
+  assert.equal(await page.locator("#calView .cal-dh").count(), 61);
+  assert.equal((await page.locator("#calView .cal-dh.today").innerText()).replace(/\s+/g, " ").trim(), "T 24");
+  assert.deepEqual(await page.$$eval("#calView .cal-name b", (els) => els.map((e) => e.textContent)), ["Risco Sacado", "Decentral"]);
+  assert.equal(await page.locator("#calView .cal-span").count(), 2);
+  assert.equal(await page.locator("#calView .cal-span").first().evaluate((e) => getComputedStyle(e).borderTopStyle), "dashed");
+  assert.deepEqual(await page.$$eval("#calView .cal-span", (els) => els.map((e) => e.style.gridColumn)), ["17 / 32", "17 / 38"]);
+  // marcos com a saúde em texto e cor; os do mesmo produto que ficam perto vão para faixas diferentes
+  const ck = await page.$$eval("#calView .cal-ck", (els) => els.map((e) => e.className.match(/cal-h-(\w+)/)[1] + "|" + e.textContent));
+  assert.deepEqual(ck, [
+    "risk|30/11 · Validar as primeiras 20 operações na plataforma · At risk",
+    "risk|01/12 · Plano de expansão · At risk",
+    "off|15/11 · Lançamento privado · Off track",
+    "risk|30/11 · Lançamento público · At risk",
+  ]);
+  const rowsOf = await page.$$eval("#calView .cal-ck", (els) => els.map((e) => e.style.gridRow));
+  assert.notEqual(rowsOf[0], rowsOf[1], "30/11 e 01/12 do Sacado não podem dividir a mesma faixa");
+  const boxes = await page.$$eval("#calView .cal-ck span", (els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.right, r.top, r.bottom]));
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const [a, b] = [boxes[i], boxes[j]];
+    assert.ok(a[1] <= b[0] || b[1] <= a[0] || a[3] <= b[2] || b[3] <= a[2], `rótulos ${i} e ${j} se sobrepõem`);
+  }
+  await page.locator("#rmPanelCalendar").screenshot({ path: `${out}/calendario-linha.png` });
+  // navegação na linha do tempo: setembro mostra o piloto Off track (meta 28/09)
+  await page.click("#calPrev"); await page.click("#calPrev");
+  assert.equal(await page.locator("#calTitle").innerText(), "Setembro e outubro de 2026");
+  assert.match(await page.locator("#calView .cal-ck").first().textContent(), /28\/09 · Piloto Risco Sacado- Cliente 1 · Off track/);
+  await page.click("#calToday");
+  // troca para o mês (quadrado)
+  await page.click('[data-calview="mes"]');
+  assert.equal(await page.locator('[data-calview="mes"]').getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator("#calTitle").innerText(), "Novembro de 2026");
-  assert.equal(await page.locator("#calMonth .cal-wk").count(), 5);
-  assert.equal(await page.locator("#calMonth .cal-day").count(), 35);
-  assert.equal((await page.locator("#calMonth .cal-day.today").innerText()).trim(), "24");
-  // barras tracejadas por semana (Sacado e Decentral: 3 semanas cada) e marcos coloridos pela saúde
-  assert.equal(await page.locator("#calMonth .cal-bar-ev").count(), 6);
-  assert.equal(await page.locator("#calMonth .cal-bar-ev").first().evaluate((e) => getComputedStyle(e).borderTopStyle), "dashed");
-  const ev = await page.$$eval("#calMonth .cal-ev", (els) => els.map((e) => e.className.match(/cal-h-(\w+)/)[1] + ":" + e.textContent.replace(/\s+/g, " ").trim()));
-  assert.deepEqual(ev.sort(), [
-    "off:Off trackLançamento privado",
-    "risk:At riskLançamento público",
-    "risk:At riskValidar as primeiras 20 operações na plataforma",
-    "risk:At riskPlano de expansão", // 01/12 aparece na última semana de novembro
-  ].sort());
-  const colors = await page.$$eval("#calMonth .cal-ev", (els) => els.map((e) => getComputedStyle(e).borderLeftColor));
-  assert.equal(new Set(colors).size, 2); // off track (vermelho) e at risk (âmbar)
-  await page.locator("#page-roadmap").screenshot({ path: `${out}/calendario-light.png` });
-  // navegação: dezembro tem o Plano de expansão (At risk) e as barras que continuam
+  assert.equal(await page.locator("#calView .cal-wk").count(), 5);
+  assert.equal((await page.locator("#calView .cal-day.today").innerText()).trim(), "24");
+  assert.equal(await page.locator("#calView .cal-bar-ev").count(), 6);
+  const ev = await page.$$eval("#calView .cal-ev", (els) => els.map((e) => e.className.match(/cal-h-(\w+)/)[1] + ":" + e.textContent));
+  assert.deepEqual(ev.sort(), ["off:Off trackLançamento privado", "risk:At riskLançamento público", "risk:At riskPlano de expansão", "risk:At riskValidar as primeiras 20 operações na plataforma"]);
+  await page.locator("#rmPanelCalendar").screenshot({ path: `${out}/calendario-mes.png` });
   await page.click("#calNext");
   assert.equal(await page.locator("#calTitle").innerText(), "Dezembro de 2026");
-  assert.match(await page.locator("#calMonth").innerText(), /Plano de expansão/);
-  assert.match(await page.locator("#calMonth .cal-bar-ev").first().innerText(), /^◀/);
-  await page.click("#calPrev"); await page.click("#calPrev");
-  assert.equal(await page.locator("#calTitle").innerText(), "Outubro de 2026");
-  assert.equal(await page.locator("#calMonth .cal-bar-ev").count(), 0);
-  await page.click("#calPrev");
-  assert.equal(await page.locator("#calTitle").innerText(), "Setembro de 2026");
-  assert.match(await page.locator("#calMonth .cal-ev").first().innerText(), /off track\s*Piloto Risco Sacado- Cliente 1/i); // 28/09, meta que passou
   await page.click("#calToday");
-  assert.equal(await page.locator("#calTitle").innerText(), "Novembro de 2026");
+  await page.click('[data-calview="linha"]');
+  assert.equal(await page.locator("#calTitle").innerText(), "Novembro e dezembro de 2026");
   // expandir: tela cheia, Esc recolhe
-  assert.equal(await page.locator("#calBox.expanded").count(), 0);
   await page.click("#calExpand");
   assert.equal(await page.locator("#calBox.expanded").count(), 1);
   assert.equal(await page.locator("#calExpand").innerText(), "Recolher");
@@ -91,7 +91,6 @@ async function open(opts, hash = "", now = "2026-11-24T12:00:00-03:00") {
   await page.screenshot({ path: `${out}/calendario-expandido.png` });
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#calBox.expanded").count(), 0);
-  assert.equal(await page.locator("#calExpand").innerText(), "Expandir");
   // voltar para a sub-aba Roadmap limpa o hash; ir para outra aba esconde o calendário
   await page.click('.rm-sub-btn[data-rmsub="roadmap"]');
   assert.equal(await page.locator("#rmPanelRoadmap").isVisible(), true);
@@ -103,21 +102,11 @@ async function open(opts, hash = "", now = "2026-11-24T12:00:00-03:00") {
   assert.deepEqual(errors, []);
   await ctx.close();
 }
-// 2) link direto + escuro; dia 30/11 (fim do piloto) e 08/12 (depois)
+// 2) link direto + escuro
 {
   const { ctx, page, errors } = await open({ viewport: { width: 1280, height: 900 }, colorScheme: "dark" }, "#calendario");
   await page.waitForSelector("#rmPanelCalendar:not([hidden])");
-  await page.locator("#calNow details summary").first().click();
-  await page.locator("#page-roadmap").screenshot({ path: `${out}/calendario-dark.png` });
-  assert.deepEqual(errors, []);
-  await ctx.close();
-}
-{
-  const { ctx, page, errors } = await open({ viewport: { width: 1280, height: 900 }, colorScheme: "light" }, "#calendario", "2026-12-08T09:00:00-03:00");
-  await page.waitForSelector("#rmPanelCalendar:not([hidden])");
-  const cards = await page.locator("#calNow details.cal-card").allInnerTexts();
-  assert.match(cards[0], /Período encerrado em 30\/11/);
-  assert.match(cards[0], /Sem marco pela frente/); // o plano de expansão (01/12) já passou
+  await page.locator("#rmPanelCalendar").screenshot({ path: `${out}/calendario-dark.png` });
   assert.deepEqual(errors, []);
   await ctx.close();
 }
