@@ -70,9 +70,12 @@ test("painel do milestone: resumo no <summary> (nome, %, barra, contadores) e as
   assert.equal(miniSum, tasks.filter((i) => !isCanceled(i)).length);
 });
 
-test("status do projeto: saúde do Linear (On track) e onde estão as tasks dos milestones em andamento", () => {
+test("status do projeto: saúde do Linear em português simples (✓ No prazo) e onde estão as tasks dos milestones em andamento", () => {
   const html = buildStatus(F.sacado.issues, F.sacado.milestones, { health: "onTrack", createdAt: "2026-11-16T13:56:20Z", author: "Lucas Henning", body: "x" });
-  assert.match(html, /upd-health ok">On track<\/span>/);
+  assert.match(html, /upd-health ok">✓ No prazo<\/span>/);
+  assert.match(html, /class="pst-why">O time marcou no Linear que o projeto anda dentro do combinado/);
+  assert.match(buildStatus([], [], { health: "offTrack", createdAt: "2026-10-28T12:00:00Z", body: "x" }), /upd-health off">✕ Atrasado/);
+  assert.match(buildStatus([], [], { health: "atRisk", createdAt: "2026-10-28T12:00:00Z", body: "x" }), /upd-health risk">! Em risco/);
   assert.match(html, /16\/11 · Lucas H\./);
   assert.match(html, /em execução.*em teste.*faltam.*em produção.*de \d+ tasks em 1 milestone em andamento/s);
   assert.match(buildStatus([], [], null), /Sem atualização[\s\S]*Nenhum milestone em andamento/);
@@ -101,7 +104,7 @@ test("última atualização do projeto: texto seguro, título, saúde e link; se
     health: "atRisk", createdAt: "2026-10-26T13:28:51.721Z", url: "https://linear.app/p/activity#u", author: "Lucas Henning",
   });
   assert.match(html, /<span class="upd-title">Update 26\/Outubro<\/span>/);
-  assert.match(html, /upd-health risk">At risk/);
+  assert.match(html, /upd-health risk">! Em risco/);
   assert.match(html, /<time datetime="2026-10-26T13:28:51.721Z">26\/10<\/time> · Lucas H\./);
   assert.doesNotMatch(html, /<img|onerror=alert\(1\)>|href="javascript/);
   assert.match(html, /<ul><li>item .*<ul><li>sub com <a href="https:\/\/linear\.app\/x\?a=1&amp;b=2" target="_blank" rel="noopener">link<\/a>/s);

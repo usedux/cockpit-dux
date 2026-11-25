@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Cockpit de Projetos DUX</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 role=%22img%22 aria-label=%22Cockpit DUX%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%229%22 fill=%22%23F8AB1A%22/%3E%3Cpath d=%22M16.5 17a7.5 7.5 0 0 1 15.0 0%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.1%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M28.53 12.47L27.18 13.82M24.00 10.60L24.00 12.50M19.47 12.47L20.82 13.82%22 stroke=%22%23000%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M24 17L25.80 14.86%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M27.25 13.13L24.61 13.86L26.99 15.85z%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2224%22 cy=%2217%22 r=%222%22 fill=%22%23000%22/%3E%3Crect x=%228%22 y=%2220.5%22 width=%2232%22 height=%224%22 rx=%222%22 fill=%22%23000%22/%3E%3Cg fill=%22%23000%22%3E%3Crect x=%2211%22 y=%2230.5%22 width=%2210%22 height=%2210%22 rx=%223%22/%3E%3Crect x=%2227%22 y=%2230.5%22 width=%2210%22 height=%2210%22 rx=%223%22/%3E%3Crect x=%2213.5%22 y=%2226.7%22 width=%225%22 height=%223%22 rx=%221.2%22/%3E%3Crect x=%2229.5%22 y=%2226.7%22 width=%225%22 height=%223%22 rx=%221.2%22/%3E%3C/g%3E%3C/svg%3E">
-<script>window.__DEPLOY__ = {"builtAt":"2026-11-24T21:04:15.195Z","sha":"8021c29","message":"Calendário: volta à linha do tempo minimalista, com opção de visão mensal","env":"local"};</script>
+<script>window.__DEPLOY__ = {"builtAt":"2026-11-25T12:49:44.138Z","sha":"cb5ae9f","message":"Painel de Projetos: nova hierarquia do card","env":"local"};</script>
 <script src="/shim.js"></script>
 </head>
 <body>
@@ -50,6 +50,7 @@
     --area-jur-soft:#EFEAF6;
     --area-com:#B4533A;
     --area-com-soft:#F9E8E2;
+    --cal-ads:#B03A86; --cal-ads-soft:#F8E6F1;
     --area-dev:#2E5EDB;
     --area-dev-soft:#E3EAFB;
     --area-out:#6E6E66;
@@ -96,6 +97,7 @@
       --area-jur-soft:#2A2340;
       --area-com:#E89A82;
       --area-com-soft:#3A241D;
+      --cal-ads:#E58CC4; --cal-ads-soft:#3A1E31;
       --area-dev:#7C9CFF;
       --area-dev-soft:#1B2540;
       --area-out:#A0A096;
@@ -141,6 +143,7 @@
     --area-jur-soft:#2A2340;
     --area-com:#E89A82;
     --area-com-soft:#3A241D;
+    --cal-ads:#E58CC4; --cal-ads-soft:#3A1E31;
     --area-dev:#7C9CFF;
     --area-dev-soft:#1B2540;
     --area-out:#A0A096;
@@ -253,7 +256,7 @@
   .upd-meta{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--ink-faint); font-family:"Roboto Mono",monospace;}
   .upd-health{font-family:inherit; font-size:10px; font-weight:700; padding:1px 8px; border-radius:100px; background:var(--surface-muted); color:var(--ink-soft);}
   .upd-health.ok{background:var(--st-done-soft,var(--surface-muted)); color:var(--st-done);}
-  .upd-health.risk{background:var(--blk-int-soft); color:var(--blk-int);}
+  .upd-health.risk{background:var(--st-qa-soft); color:var(--st-qa);}
   .upd-health.off{background:var(--blk-ext-soft); color:var(--blk-ext);}
   .upd-body{
     font-size:12.5px; line-height:1.5; color:var(--ink); max-height:21em; overflow:auto; padding:2px 8px 2px 0;
@@ -936,6 +939,7 @@
   .pst-health .upd-health{font-size:11.5px; padding:3px 10px;}
   .upd-health.none{background:var(--surface); color:var(--ink-faint); border:1px solid var(--line);}
   .pst-when{font-size:12px; color:var(--ink-soft);}
+  .pst-why{flex:0 0 100%; font-size:11.5px; color:var(--ink-faint);}
   .pst-nums{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; font-size:12px; color:var(--ink-soft);}
   .pst-nums span{display:inline-flex; align-items:baseline; gap:5px;}
   .pst-nums i{width:8px; height:8px; border-radius:50%; display:inline-block; align-self:center;}
@@ -985,7 +989,9 @@
   .cal-h-done{--hc:var(--blk-int); --hcs:var(--blk-int-soft);}
   .cal-h-none{--hc:var(--st-build); --hcs:var(--st-build-soft);}
   .cal-chip{display:inline-flex; align-items:center; gap:6px; font:700 11px "Roboto Mono",ui-monospace,monospace; letter-spacing:.03em; padding:3px 8px; border-radius:99px; background:var(--hcs); color:var(--ink); border:1px solid var(--hc); white-space:nowrap;}
-  .cal-chip::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--hc);}
+  .cal-status{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:8px 18px; margin:12px 2px 0;}
+  .cal-status div{display:flex; align-items:flex-start; gap:8px; min-width:0;}
+  .cal-status dt{flex:0 0 auto;} .cal-status dd{margin:0; font-size:12px; line-height:1.4; color:var(--ink-soft); padding-top:2px;}
   .cal-box{margin-top:10px;}
   .cal-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px;}
   .cal-bar .cal-title{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; font-size:16px; font-weight:700; min-width:200px; text-align:center;}
@@ -1015,7 +1021,7 @@
   .cal-ck{align-self:center; justify-self:center; position:relative; z-index:3; width:100%; height:22px; display:flex; align-items:center; justify-content:center;}
   .cal-ck i{display:block; width:12px; height:12px; background:var(--hc); border:2px solid var(--surface); box-shadow:0 0 0 1.5px var(--hc); transform:rotate(45deg);}
   .cal-ck span{position:absolute; left:50%; top:50%; transform:translate(11px,-50%); font-size:11.5px; font-weight:600; color:var(--ink); white-space:nowrap; background:var(--surface); padding:0 4px; border-radius:4px; line-height:1.4;}
-  .cal-ck span em{font-style:normal; font-weight:700; color:var(--hc);}
+  .cal-ck span em{font-style:normal; font-weight:700; color:var(--hc); white-space:nowrap;}
   .cal-ck.left span{transform:translate(calc(-100% - 11px),-50%);}
   /* mês (quadrado) */
   .cal-month{min-width:820px;}
@@ -1035,7 +1041,7 @@
   .cal-bar-ev.cl{border-top-left-radius:0; border-bottom-left-radius:0; margin-left:0; border-left-style:solid;}
   .cal-bar-ev.cr{border-top-right-radius:0; border-bottom-right-radius:0; margin-right:0; border-right-style:solid;}
   .cal-ev{position:relative; z-index:3; margin:2px 3px; min-height:24px; box-sizing:border-box; border-radius:6px; border-left:4px solid var(--hc); background:var(--hcs); color:var(--ink); font-size:12px; font-weight:600; padding:3px 6px; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.3;}
-  .cal-ev small{display:block; font:700 10px "Roboto Mono",ui-monospace,monospace; letter-spacing:.04em; color:var(--hc); text-transform:uppercase;}
+  .cal-ev small{display:block; font:700 10.5px "Roboto Mono",ui-monospace,monospace; letter-spacing:.02em; color:var(--hc);}
   .cal-legend{display:flex; gap:8px 18px; flex-wrap:wrap; margin:12px 2px 0; font-size:12.5px; color:var(--ink-soft); align-items:center;}
   .cal-legend .lg-dash{display:inline-block; width:30px; height:12px; border:2px dashed var(--ink-soft); border-radius:5px; vertical-align:-2px; margin-right:6px;}
   .cal-legend .lg-hoje{display:inline-block; width:14px; height:14px; background:var(--accent-soft); border:2px solid var(--accent); border-radius:3px; vertical-align:-3px; margin-right:6px;}
@@ -1258,7 +1264,7 @@
     <div class="sync-stamp" id="syncStamp" title="Última vez que o cockpit recebeu dados do Linear">
       <span class="sync-dot"></span><span id="syncStampText">Linear · última atualização: —</span>
       <span id="syncSrc" hidden><!-- LIVE:meta:synced:start -->
-<time datetime="2026-11-24T21:00:00.000Z"></time>
+<time datetime="2026-11-25T12:00:00.000Z"></time>
 <!-- LIVE:meta:synced:end --></span>
     </div>
     <button type="button" class="update-btn" data-update hidden title="Forçar agora a sincronização com o Linear"><span class="ic" aria-hidden="true">↻</span><span class="lbl">Update</span></button>
@@ -1315,7 +1321,7 @@
       <section class="cs cs-status">
         <div class="cs-h">Status do projeto</div>
         <!-- LIVE:anti-banking:status:start -->
-<div class="pst"><div class="pst-health"><span class="upd-health off">Off track</span><span class="pst-when">última atualização no Linear em 28/10 · Lucas H.</span></div><div class="pst-nums"><span class="pst-of">Nenhum milestone em andamento no momento</span></div></div>
+<div class="pst"><div class="pst-health"><span class="upd-health off">✕ Atrasado</span><span class="pst-when">última atualização no Linear em 28/10 · Lucas H.</span><span class="pst-why">O time marcou no Linear que o projeto saiu do combinado (atrasado ou parado).</span></div><div class="pst-nums"><span class="pst-of">Nenhum milestone em andamento no momento</span></div></div>
 <!-- LIVE:anti-banking:status:end -->
         <div class="people people-inline">
       <div><span class="k">Tech Lead</span><b>André</b></div>
@@ -1339,7 +1345,7 @@
       <section class="cs cs-upd">
         <div class="cs-h">Resumo da última agenda</div>
         <!-- LIVE:anti-banking:update:start -->
-<div class="upd"><div class="upd-top"><span class="upd-title">Atualização de 28/10</span><span class="upd-meta"><span class="upd-health off">Off track</span><time datetime="2026-10-28T19:11:27.733Z">28/10</time> · Lucas H.</span></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li>Congelado temporariamente por conta do Banco Liquidante. Precisamos buscar um novo parceiro , e vamos aproveitar o período para repensar os próximos objetivos do APP</li></ul><a class="upd-link" href="https://linear.app/wearedux/project/anti-app-186d98074f2d/activity#project-update-091e3559" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
+<div class="upd"><div class="upd-top"><span class="upd-title">Atualização de 28/10</span><span class="upd-meta"><span class="upd-health off">✕ Atrasado</span><time datetime="2026-10-28T19:11:27.733Z">28/10</time> · Lucas H.</span></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li>Congelado temporariamente por conta do Banco Liquidante. Precisamos buscar um novo parceiro , e vamos aproveitar o período para repensar os próximos objetivos do APP</li></ul><a class="upd-link" href="https://linear.app/wearedux/project/anti-app-186d98074f2d/activity#project-update-091e3559" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
 <!-- LIVE:anti-banking:update:end -->
       </section>
       <section class="cs cs-areas">
@@ -1386,7 +1392,7 @@
       <section class="cs cs-status">
         <div class="cs-h">Status do projeto</div>
         <!-- LIVE:anti-sacado:status:start -->
-<div class="pst"><div class="pst-health"><span class="upd-health ok">On track</span><span class="pst-when">última atualização no Linear em 16/11 · Lucas H.</span></div><div class="pst-nums"><span><i style="background:var(--st-progress)"></i><b>3</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>2</b> faltam</span><span><i style="background:var(--st-done)"></i><b>17</b> em produção</span><span class="pst-of">de 22 tasks em 1 milestone em andamento</span></div></div>
+<div class="pst"><div class="pst-health"><span class="upd-health ok">✓ No prazo</span><span class="pst-when">última atualização no Linear em 16/11 · Lucas H.</span><span class="pst-why">O time marcou no Linear que o projeto anda dentro do combinado.</span></div><div class="pst-nums"><span><i style="background:var(--st-progress)"></i><b>3</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>2</b> faltam</span><span><i style="background:var(--st-done)"></i><b>17</b> em produção</span><span class="pst-of">de 22 tasks em 1 milestone em andamento</span></div></div>
 <!-- LIVE:anti-sacado:status:end -->
         <div class="people people-inline">
       <div><span class="k">Tech Lead</span><b>Zaidan</b></div>
@@ -1413,7 +1419,7 @@
       <section class="cs cs-upd">
         <div class="cs-h">Resumo da última agenda</div>
         <!-- LIVE:anti-sacado:update:start -->
-<div class="upd"><div class="upd-top"><span class="upd-title">Atualização — 16/11/2026 — tasks e checkpoints da reunião com a Mynd para iniciar o piloto</span><span class="upd-meta"><span class="upd-health ok">On track</span><time datetime="2026-11-16T13:56:20.533Z">16/11</time> · Lucas H.</span></div><div class="upd-evo"><div class="upd-k">Pontos de evolução desde 28/10</div><ul><li class="evo-up"><b>Piloto Risco Sacado- Cliente 1</b> <span class="mono">64% → 81%</span> <em>▲</em></li><li class="evo-new"><b>Validar as primeiras 20 operações na plataforma</b> <span>novo marco · meta 30/11</span></li><li class="evo-new"><b>Plano de expansão</b> <span>novo marco · meta 01/12</span></li></ul></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li><b>Validar as primeiras 20 operações na plataforma</b> — 30/11/2026 (15 dias, até o fim de novembro).</li><li><b>Plano de expansão</b> — a partir de dezembro/2026: expansão gradual dentro da Mynd e embarque de outros parceiros.</li><li>DUX-729 Campos obrigatórios no cadastro de fornecedores (Nome Comercial, Nome Fantasia e @ do Instagram) — Lucas Henning (temporário)</li><li>DUX-730 Camadas de aprovação internas da Mynd, invisíveis ao talento — Lucas Henning (temporário)</li><li>DUX-731 Integração por API com o controle da Mynd e tela de elegibilidade (pós-piloto) — Lucas Henning (temporário)</li></ul><details class="upd-full"><summary>Ver a ata completa (16 itens)</summary><div class="upd-body"><p>Origem: reunião com a Mynd (Walter) para iniciar o piloto do Risco Sacado. Todas as tasks entraram em Backlog, sem milestone, para triagem das mais urgentes.</p><p><b>Checkpoints (milestones) criados</b></p><ul><li><b>Validar as primeiras 20 operações na plataforma</b> — 30/11/2026 (15 dias, até o fim de novembro).</li><li><b>Plano de expansão</b> — a partir de dezembro/2026: expansão gradual dentro da Mynd e embarque de outros parceiros.</li></ul><p><b>Tasks criadas: pedidos do Walter</b></p><ul><li>DUX-729 Campos obrigatórios no cadastro de fornecedores (Nome Comercial, Nome Fantasia e @ do Instagram) — Lucas Henning (temporário)</li><li>DUX-730 Camadas de aprovação internas da Mynd, invisíveis ao talento — Lucas Henning (temporário)</li><li>DUX-731 Integração por API com o controle da Mynd e tela de elegibilidade (pós-piloto) — Lucas Henning (temporário)</li><li>DUX-732 Taxa fixa mensal de 4,99% para a Mynd — Lucas Henning (temporário)</li></ul><p><b>Tasks criadas: próximos passos</b></p><ul><li>DUX-733 Enviar os convites para Walter, Cirilo e Kimberly testarem — Lucas Henning (temporário)</li><li>DUX-734 Refazer o vídeo da demo com os campos novos — Guilherme Zaidan</li><li>DUX-735 Marcar a reunião técnica da API e levar os pedidos do Walter ao time — Luma Americano</li><li>DUX-736 [Mynd] Desenhar o fluxo de aprovação interno e revisar a jornada — Lucas Henning (acompanha a Mynd)</li><li>DUX-737 [Mynd] Enviar ao Luiz a planilha de contas a receber — Lucas Henning (acompanha a Mynd)</li><li>DUX-738 [BASE] Alinhar o texto dos contratos entre a Mynd e o talento prevendo a antecipação — Lucas Henning (acompanha a Base)</li><li>DUX-739 [Mynd] Indicar os primeiros talentos e as 2 unidades e validar a nota com o job em andamento — Lucas Henning (acompanha a Mynd)</li></ul><p><b>Pendências</b></p><ul><li>Reatribuir as tasks temporárias aos responsáveis certos na triagem.</li><li>Definir em quais milestones entram as tasks (incluindo o DUX-607, plano de expansão gradual, que já existe e está no milestone do piloto).</li><li>Hierarquia de aprovação a ser definida pela Mynd (DUX-736).</li></ul></div></details><a class="upd-link" href="https://linear.app/wearedux/project/portal-anti-web-sacado-e8791924463f/activity#project-update-93440473" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
+<div class="upd"><div class="upd-top"><span class="upd-title">Atualização — 16/11/2026 — tasks e checkpoints da reunião com a Mynd para iniciar o piloto</span><span class="upd-meta"><span class="upd-health ok">✓ No prazo</span><time datetime="2026-11-16T13:56:20.533Z">16/11</time> · Lucas H.</span></div><div class="upd-evo"><div class="upd-k">Pontos de evolução desde 28/10</div><ul><li class="evo-up"><b>Piloto Risco Sacado- Cliente 1</b> <span class="mono">64% → 81%</span> <em>▲</em></li><li class="evo-new"><b>Validar as primeiras 20 operações na plataforma</b> <span>novo marco · meta 30/11</span></li><li class="evo-new"><b>Plano de expansão</b> <span>novo marco · meta 01/12</span></li></ul></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li><b>Validar as primeiras 20 operações na plataforma</b> — 30/11/2026 (15 dias, até o fim de novembro).</li><li><b>Plano de expansão</b> — a partir de dezembro/2026: expansão gradual dentro da Mynd e embarque de outros parceiros.</li><li>DUX-729 Campos obrigatórios no cadastro de fornecedores (Nome Comercial, Nome Fantasia e @ do Instagram) — Lucas Henning (temporário)</li><li>DUX-730 Camadas de aprovação internas da Mynd, invisíveis ao talento — Lucas Henning (temporário)</li><li>DUX-731 Integração por API com o controle da Mynd e tela de elegibilidade (pós-piloto) — Lucas Henning (temporário)</li></ul><details class="upd-full"><summary>Ver a ata completa (16 itens)</summary><div class="upd-body"><p>Origem: reunião com a Mynd (Walter) para iniciar o piloto do Risco Sacado. Todas as tasks entraram em Backlog, sem milestone, para triagem das mais urgentes.</p><p><b>Checkpoints (milestones) criados</b></p><ul><li><b>Validar as primeiras 20 operações na plataforma</b> — 30/11/2026 (15 dias, até o fim de novembro).</li><li><b>Plano de expansão</b> — a partir de dezembro/2026: expansão gradual dentro da Mynd e embarque de outros parceiros.</li></ul><p><b>Tasks criadas: pedidos do Walter</b></p><ul><li>DUX-729 Campos obrigatórios no cadastro de fornecedores (Nome Comercial, Nome Fantasia e @ do Instagram) — Lucas Henning (temporário)</li><li>DUX-730 Camadas de aprovação internas da Mynd, invisíveis ao talento — Lucas Henning (temporário)</li><li>DUX-731 Integração por API com o controle da Mynd e tela de elegibilidade (pós-piloto) — Lucas Henning (temporário)</li><li>DUX-732 Taxa fixa mensal de 4,99% para a Mynd — Lucas Henning (temporário)</li></ul><p><b>Tasks criadas: próximos passos</b></p><ul><li>DUX-733 Enviar os convites para Walter, Cirilo e Kimberly testarem — Lucas Henning (temporário)</li><li>DUX-734 Refazer o vídeo da demo com os campos novos — Guilherme Zaidan</li><li>DUX-735 Marcar a reunião técnica da API e levar os pedidos do Walter ao time — Luma Americano</li><li>DUX-736 [Mynd] Desenhar o fluxo de aprovação interno e revisar a jornada — Lucas Henning (acompanha a Mynd)</li><li>DUX-737 [Mynd] Enviar ao Luiz a planilha de contas a receber — Lucas Henning (acompanha a Mynd)</li><li>DUX-738 [BASE] Alinhar o texto dos contratos entre a Mynd e o talento prevendo a antecipação — Lucas Henning (acompanha a Base)</li><li>DUX-739 [Mynd] Indicar os primeiros talentos e as 2 unidades e validar a nota com o job em andamento — Lucas Henning (acompanha a Mynd)</li></ul><p><b>Pendências</b></p><ul><li>Reatribuir as tasks temporárias aos responsáveis certos na triagem.</li><li>Definir em quais milestones entram as tasks (incluindo o DUX-607, plano de expansão gradual, que já existe e está no milestone do piloto).</li><li>Hierarquia de aprovação a ser definida pela Mynd (DUX-736).</li></ul></div></details><a class="upd-link" href="https://linear.app/wearedux/project/portal-anti-web-sacado-e8791924463f/activity#project-update-93440473" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
 <!-- LIVE:anti-sacado:update:end -->
       </section>
       <section class="cs cs-areas">
@@ -1458,7 +1464,7 @@
       <section class="cs cs-status">
         <div class="cs-h">Status do projeto</div>
         <!-- LIVE:decentral:status:start -->
-<div class="pst"><div class="pst-health"><span class="upd-health ok">On track</span><span class="pst-when">última atualização no Linear em 18/11 · Lucas H.</span></div><div class="pst-nums"><span><i style="background:var(--st-progress)"></i><b>2</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>5</b> faltam</span><span><i style="background:var(--st-done)"></i><b>33</b> em produção</span><span class="pst-of">de 40 tasks em 2 milestones em andamento</span></div></div>
+<div class="pst"><div class="pst-health"><span class="upd-health ok">✓ No prazo</span><span class="pst-when">última atualização no Linear em 18/11 · Lucas H.</span><span class="pst-why">O time marcou no Linear que o projeto anda dentro do combinado.</span></div><div class="pst-nums"><span><i style="background:var(--st-progress)"></i><b>2</b> em execução</span><span><i style="background:var(--st-qa)"></i><b>0</b> em teste</span><span><i style="background:var(--ink-faint)"></i><b>5</b> faltam</span><span><i style="background:var(--st-done)"></i><b>33</b> em produção</span><span class="pst-of">de 40 tasks em 2 milestones em andamento</span></div></div>
 <!-- LIVE:decentral:status:end -->
         <div class="people people-inline">
       <div><span class="k">Tech Lead</span><b>Hyago</b></div>
@@ -1488,7 +1494,7 @@
       <section class="cs cs-upd">
         <div class="cs-h">Resumo da última agenda</div>
         <!-- LIVE:decentral:update:start -->
-<div class="upd"><div class="upd-top"><span class="upd-title">Atualização — 18/11/2026 — melhorias da revisão de UX da V3</span><span class="upd-meta"><span class="upd-health ok">On track</span><time datetime="2026-11-18T18:58:15.134Z">18/11</time> · Lucas H.</span></div><div class="upd-evo"><div class="upd-k">Pontos de evolução desde 17/11</div><ul><li class="evo-down"><b>Projeto</b> <span class="mono">65% → 55%</span> <em>▼</em></li></ul></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li>DUX-765 Corrigir o campo de pergunta do chat &quot;Pergunte à wiki&quot;, que quebra a caixa de texto (Bug)</li><li>DUX-766 Ajustar o destaque do item &quot;Audit&quot; no menu lateral</li><li>DUX-767 Tornar o link de indicação mais discreto, com palavra-chave no lugar de &quot;ref&quot;</li><li>DUX-768 Remover a área de gestão da carteira conectada no canto superior direito</li><li>DUX-769 Melhorar a responsividade da V3 no mobile: menu, tabelas e tela de depósito</li></ul><details class="upd-full"><summary>Ver a ata completa (14 itens)</summary><div class="upd-body"><p>Origem: reunião de 17/11 com um especialista em UX, que revisou a V3. As sugestões viraram tasks para priorização, sem milestone, com o Lucas Henning como responsável temporário.</p><p><b>Tasks criadas</b></p><ul><li>DUX-765 Corrigir o campo de pergunta do chat &quot;Pergunte à wiki&quot;, que quebra a caixa de texto (Bug)</li><li>DUX-766 Ajustar o destaque do item &quot;Audit&quot; no menu lateral</li><li>DUX-767 Tornar o link de indicação mais discreto, com palavra-chave no lugar de &quot;ref&quot;</li><li>DUX-768 Remover a área de gestão da carteira conectada no canto superior direito</li><li>DUX-769 Melhorar a responsividade da V3 no mobile: menu, tabelas e tela de depósito</li><li>DUX-770 Corrigir o rótulo do bloco &quot;Próximo rendimento&quot; no portfólio para refletir a data de depósito</li><li>DUX-771 Somar ao saldo só depois que o depósito for confirmado (Bug)</li><li>DUX-772 Criar suporte integrado na plataforma, com o chat da Wiki antes de enviar ao Telegram</li><li>DUX-773 Avaliar um NFT soulbound para os investidores das primeiras rodadas (V1 e V2)</li><li>DUX-774 Corrigir a falha na confirmação de depósito na V3 e detalhar a mensagem de erro (Bug, já em In Review)</li></ul><p><b>Tasks atualizadas</b></p><ul><li>DUX-616 (auto-compound): comentário com a sugestão de incluir o rendimento no principal da próxima renovação. Não criei task nova para não duplicar.</li></ul><p><b>Pendências</b></p><ul><li>Anexar os prints às tasks: o upload automático foi bloqueado, então cada task tem um comentário com o nome do arquivo compatível.</li><li>Priorizar as tasks em Backlog e reatribuir aos responsáveis.</li><li>Confirmar o texto final do rótulo do bloco &quot;Próximo rendimento&quot; (DUX-770).</li></ul></div></details><a class="upd-link" href="https://linear.app/wearedux/project/web-decentral-e321451152df/activity#project-update-cbd74f4b" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
+<div class="upd"><div class="upd-top"><span class="upd-title">Atualização — 18/11/2026 — melhorias da revisão de UX da V3</span><span class="upd-meta"><span class="upd-health ok">✓ No prazo</span><time datetime="2026-11-18T18:58:15.134Z">18/11</time> · Lucas H.</span></div><div class="upd-evo"><div class="upd-k">Pontos de evolução desde 17/11</div><ul><li class="evo-down"><b>Projeto</b> <span class="mono">65% → 55%</span> <em>▼</em></li></ul></div><div class="upd-k">Resumo</div><ul class="upd-sum"><li>DUX-765 Corrigir o campo de pergunta do chat &quot;Pergunte à wiki&quot;, que quebra a caixa de texto (Bug)</li><li>DUX-766 Ajustar o destaque do item &quot;Audit&quot; no menu lateral</li><li>DUX-767 Tornar o link de indicação mais discreto, com palavra-chave no lugar de &quot;ref&quot;</li><li>DUX-768 Remover a área de gestão da carteira conectada no canto superior direito</li><li>DUX-769 Melhorar a responsividade da V3 no mobile: menu, tabelas e tela de depósito</li></ul><details class="upd-full"><summary>Ver a ata completa (14 itens)</summary><div class="upd-body"><p>Origem: reunião de 17/11 com um especialista em UX, que revisou a V3. As sugestões viraram tasks para priorização, sem milestone, com o Lucas Henning como responsável temporário.</p><p><b>Tasks criadas</b></p><ul><li>DUX-765 Corrigir o campo de pergunta do chat &quot;Pergunte à wiki&quot;, que quebra a caixa de texto (Bug)</li><li>DUX-766 Ajustar o destaque do item &quot;Audit&quot; no menu lateral</li><li>DUX-767 Tornar o link de indicação mais discreto, com palavra-chave no lugar de &quot;ref&quot;</li><li>DUX-768 Remover a área de gestão da carteira conectada no canto superior direito</li><li>DUX-769 Melhorar a responsividade da V3 no mobile: menu, tabelas e tela de depósito</li><li>DUX-770 Corrigir o rótulo do bloco &quot;Próximo rendimento&quot; no portfólio para refletir a data de depósito</li><li>DUX-771 Somar ao saldo só depois que o depósito for confirmado (Bug)</li><li>DUX-772 Criar suporte integrado na plataforma, com o chat da Wiki antes de enviar ao Telegram</li><li>DUX-773 Avaliar um NFT soulbound para os investidores das primeiras rodadas (V1 e V2)</li><li>DUX-774 Corrigir a falha na confirmação de depósito na V3 e detalhar a mensagem de erro (Bug, já em In Review)</li></ul><p><b>Tasks atualizadas</b></p><ul><li>DUX-616 (auto-compound): comentário com a sugestão de incluir o rendimento no principal da próxima renovação. Não criei task nova para não duplicar.</li></ul><p><b>Pendências</b></p><ul><li>Anexar os prints às tasks: o upload automático foi bloqueado, então cada task tem um comentário com o nome do arquivo compatível.</li><li>Priorizar as tasks em Backlog e reatribuir aos responsáveis.</li><li>Confirmar o texto final do rótulo do bloco &quot;Próximo rendimento&quot; (DUX-770).</li></ul></div></details><a class="upd-link" href="https://linear.app/wearedux/project/web-decentral-e321451152df/activity#project-update-cbd74f4b" target="_blank" rel="noopener">Abrir no Linear ↗</a></div>
 <!-- LIVE:decentral:update:end -->
       </section>
       <section class="cs cs-areas">
@@ -2061,13 +2067,15 @@
     </div>
     <div class="cal-scroll"><div id="calView" role="group" aria-label="Calendário"></div></div>
     <div class="cal-legend" aria-label="Legenda">
-      <span class="cal-chip cal-h-on">On track</span>
-      <span class="cal-chip cal-h-risk">At risk</span>
-      <span class="cal-chip cal-h-off">Off track</span>
-      <span class="cal-chip cal-h-done">Completed</span>
       <span><i class="lg-dash"></i>Período em andamento</span>
       <span><i class="lg-hoje"></i>Hoje</span>
     </div>
+    <dl class="cal-status" aria-label="O que cada status quer dizer">
+      <div><dt><span class="cal-chip cal-h-on">✓ No prazo</span></dt><dd>A data ainda não chegou e o andamento acompanha.</dd></div>
+      <div><dt><span class="cal-chip cal-h-risk">! Em risco</span></dt><dd>Faltam 7 dias ou menos e menos da metade está feita.</dd></div>
+      <div><dt><span class="cal-chip cal-h-off">✕ Atrasado</span></dt><dd>A data passou e o marco não foi concluído.</dd></div>
+      <div><dt><span class="cal-chip cal-h-done">✓ Concluído</span></dt><dd>100% feito no Linear.</dd></div>
+    </dl>
     <p class="cal-note" id="calNote"></p>
   </section>
   </div>
@@ -2476,8 +2484,9 @@
 <script>
   // Calendário de Produtos: linha do tempo (padrão) ou mês, períodos tracejados e marcos do Linear coloridos pela saúde.
   (function(){
-    // Foto do Linear em 24/11/2026 (projetos "PORTAL ANTI - WEB Sacado" e "WEB Decentral"). Datas AAAA-MM-DD, fim inclusivo.
-    var AS_OF = '2026-11-24';
+    // Foto do Linear em 25/11/2026 (projetos "PORTAL ANTI - WEB Sacado", "WEB Decentral" e "Adsense - Antecipação Baseada
+    // em Adsense"). Datas AAAA-MM-DD, fim inclusivo. O período do AdSense vai do início do projeto (28/10) ao marco (26/11).
+    var AS_OF = '2026-11-25';
     var PRODUCTS = [
       { id:'sacado', name:'Risco Sacado', sub:'Piloto na plataforma', cc:'var(--st-progress)', ccs:'var(--st-progress-soft)',
         period:{ label:'Piloto: 20 operações em 15 dias', start:'2026-11-16', end:'2026-11-30' },
@@ -2490,9 +2499,16 @@
         milestones:[
           { name:'Lançamento privado', date:'2026-11-15', progress:55 },
           { name:'Lançamento público', date:'2026-11-30', progress:0 },
-          { name:'Liberação V3 - Decentral', date:null, progress:93 } ] }
+          { name:'Liberação V3 - Decentral', date:null, progress:93 } ] },
+      { id:'adsense', name:'AdSense', sub:'Piloto manual com a NWB', cc:'var(--cal-ads)', ccs:'var(--cal-ads-soft)',
+        period:{ label:'Piloto NWB: receita do mês abate a antecipação', start:'2026-10-28', end:'2026-11-26' },
+        milestones:[
+          { name:'Usar a receita do próximo mês da NWB para abater a antecipação vigente', date:'2026-11-26', progress:0 } ] }
     ];
-    var HLABEL = { on:'On track', risk:'At risk', off:'Off track', done:'Completed', none:'Sem data' };
+    // Status em português simples (no Linear: On track, At risk, Off track, Completed), com ícone para não depender só da cor.
+    var HLABEL = { on:'No prazo', risk:'Em risco', off:'Atrasado', done:'Concluído', none:'Sem data' };
+    var HICON = { on:'✓', risk:'!', off:'✕', done:'✓', none:'–' };
+    function hl(h){ return HICON[h] + ' ' + HLABEL[h]; }
     var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
     var DIAS = ['D','S','T','Q','Q','S','S'];
     var DOW = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -2523,7 +2539,7 @@
       if ((d - today) / DAY <= 7 && m.progress < 50) return 'risk';
       return 'on';
     }
-    function tip(p, m){ var h = health(m); return p.name + ' · ' + fmt(ymd(m.date)) + ': ' + m.name + ' (' + HLABEL[h] + ', ' + m.progress + '%)'; }
+    function tip(p, m){ var h = health(m); return p.name + ' · ' + fmt(ymd(m.date)) + ': ' + m.name + ' (' + HLABEL[h] + ', ' + m.progress + '% concluído)'; }
 
     // ---- Linha do tempo: dois meses, dias em colunas, um produto por linha ----
     function renderLine(){
@@ -2570,7 +2586,7 @@
         }
         marks.forEach(function(k){
           var hh = health(k.m);
-          body += '<div class="cal-ck cal-h-' + hh + (k.left ? ' left' : '') + '" style="grid-row:' + (r0 + 1 + k.lane) + ';grid-column:' + (k.col + 2) + '" title="' + esc(tip(p, k.m)) + '"><i></i><span>' + fmt(ymd(k.m.date)) + ' · ' + esc(k.m.name) + ' · <em>' + HLABEL[hh] + '</em></span></div>';
+          body += '<div class="cal-ck cal-h-' + hh + (k.left ? ' left' : '') + '" style="grid-row:' + (r0 + 1 + k.lane) + ';grid-column:' + (k.col + 2) + '" title="' + esc(tip(p, k.m)) + '"><i></i><span>' + fmt(ymd(k.m.date)) + ' · ' + esc(k.m.name) + ' · <em>' + hl(hh) + '</em></span></div>';
         });
         row += span;
       });
@@ -2608,7 +2624,7 @@
         items.forEach(function(it){
           var pos = 'grid-row:' + (it.lane + 2) + ';grid-column:' + (it.c0 + 1) + ' / ' + (it.c1 + 2);
           if (it.t === 'bar') h += '<div class="cal-bar-ev' + (it.cl ? ' cl' : '') + (it.cr ? ' cr' : '') + '" style="--cc:' + it.p.cc + ';--ccs:' + it.p.ccs + ';' + pos + '" title="' + esc(it.p.name + ': ' + it.p.period.label + ', ' + fmt(ymd(it.p.period.start)) + ' a ' + fmt(ymd(it.p.period.end))) + '">' + (it.cl ? '◀ ' : '') + esc(it.p.name + ' · ' + it.p.period.label) + (it.cr ? ' ▶' : '') + '</div>';
-          else { var hh = health(it.m); h += '<div class="cal-ev cal-h-' + hh + '" style="' + pos + '" title="' + esc(tip(it.p, it.m)) + '"><small>' + HLABEL[hh] + '</small>' + esc(it.m.name) + '</div>'; }
+          else { var hh = health(it.m); h += '<div class="cal-ev cal-h-' + hh + '" style="' + pos + '" title="' + esc(tip(it.p, it.m)) + '"><small>' + hl(hh) + '</small>' + esc(it.m.name) + '</div>'; }
         });
         h += '</div>';
       }
@@ -2639,7 +2655,7 @@
     }
     $('calExpand').addEventListener('click', function(){ setExpanded(!$('calBox').classList.contains('expanded')); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && $('calBox').classList.contains('expanded')) setExpanded(false); });
-    $('calNote').textContent = 'Marcos do Linear (foto de ' + fmt(ymd(AS_OF)) + '). Saúde pela data-alvo e pelo progresso: Off track = a data passou sem concluir; At risk = faltam 7 dias ou menos e o progresso está abaixo de 50%; On track = o restante.';
+    $('calNote').textContent = 'Marcos do Linear, foto de ' + fmt(ymd(AS_OF)) + '. O status de cada marco é calculado pela data-alvo e pelo quanto já foi feito no Linear.';
     draw();
   })();
 </script>

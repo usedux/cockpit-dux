@@ -36,8 +36,8 @@ assert.deepEqual(await card.locator(".cs-h, .blockers-head").allInnerTexts().the
 const y = async (sel) => (await card.locator(sel).first().boundingBox()).y;
 assert.ok(await y(".cs-status") < await y(".cs-ms") && await y(".cs-ms") < await y(".cs-upd"), "status → milestones → agenda");
 assert.ok(await y(".cs-blk") < await y(".cs-areas"), "blockers antes das áreas");
-// 2) status: saúde do Linear (On track) e contadores das tasks em andamento
-assert.match(await card.locator(".cs-status .pst-health").innerText(), /On track[\s\S]*16\/11/);
+// 2) status: saúde do Linear em português simples (✓ No prazo), com a explicação, e contadores das tasks em andamento
+assert.match(await card.locator(".cs-status .pst-health").innerText(), /✓ No prazo[\s\S]*16\/11[\s\S]*dentro do combinado/);
 assert.match(await card.locator(".cs-status .pst-nums").innerText(), /em execução[\s\S]*em teste[\s\S]*faltam[\s\S]*em produção[\s\S]*milestone/);
 // 3) milestones: % visível, tasks recolhidas no início e abrem ao clicar
 const ms = card.locator("details.ms").first();
