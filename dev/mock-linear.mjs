@@ -3,7 +3,7 @@
 import * as F from "../test/fixtures.mjs";
 import { PROJECTS } from "../lib/config.js";
 
-const byProject = { "anti-banking": F.bancking, "anti-sacado": F.sacado, decentral: F.decentral, "gestao-conhecimento": F.gestao };
+const byProject = { "anti-banking": F.bancking, "anti-sacado": F.sacado, decentral: F.decentral, "governanca-tech": F.gestao };
 const TYPE_OF = { "Done / In Prod": "completed", Canceled: "canceled", Backlog: "backlog", "In Progress": "started", "In Review": "started", "QA - In Test": "started" };
 
 export function createMock() {
