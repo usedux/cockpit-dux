@@ -972,6 +972,106 @@
   details.cs-extra > summary{cursor:pointer; font-size:12px; font-weight:600; color:var(--ink-soft);}
   .cs-extra-in{display:flex; flex-direction:column; gap:12px; padding-top:10px;}
 
+  /* ---------- Painel de Projetos · Novo (visão leiga) e Metodologia ---------- */
+  .pj-subtabs{margin-top:4px;}
+  .pn-head{max-width:820px; margin:4px 0 14px;}
+  .pn-head h2{margin:0 0 6px; font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; font-size:22px; text-wrap:balance;}
+  .pn-head p{margin:0 0 4px; font-size:14px; line-height:1.5; color:var(--ink-soft);}
+  .pn-src{font-size:12px !important; color:var(--ink-faint) !important;}
+  .pn-legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12px; color:var(--ink-soft); margin:0 0 18px;}
+  .pn-legend .upd-health{margin-right:4px;}
+  .pn-group{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; font-size:16px; font-weight:700; margin:22px 0 10px; color:var(--ink);}
+  .pn-group span, .pn-paused summary span:last-child{font:600 12px "Roboto Mono",monospace; color:var(--ink-faint);}
+  .pn-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:16px; align-items:start;}
+  .pn-card{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:12px; min-width:0;}
+  .pn-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start;}
+  .pn-top h4{margin:0; font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; font-size:17px; color:var(--ink);}
+  .pn-what{margin:3px 0 0; font-size:13px; line-height:1.45; color:var(--ink-soft);}
+  .pn-st{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:0 0 auto; text-align:right;}
+  .pn-stage{font-size:11.5px; font-weight:600; color:var(--ink-soft);}
+  .pn-st small{font-size:10.5px; color:var(--ink-faint);}
+  .pn-flags{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--ink-soft);}
+  .pn-flags b{font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); margin-right:4px;}
+  .pn-flag{display:inline-block; padding:2px 8px; border:1px solid var(--line); border-radius:99px; background:var(--surface-muted); color:var(--ink); font-size:11.5px; margin:0 4px 4px 0;}
+  .pn-k{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-faint); margin:0;}
+  .pn-ms{display:flex; flex-direction:column; gap:8px;}
+  details.pn-m{border:1px solid var(--line); border-radius:10px; background:var(--surface);}
+  details.pn-m > summary{list-style:none; cursor:pointer; padding:10px 12px; display:flex; flex-direction:column; gap:6px; border-radius:10px;}
+  details.pn-m > summary::-webkit-details-marker{display:none;}
+  details.pn-m > summary:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
+  .pn-m-row{display:flex; justify-content:space-between; gap:10px; align-items:baseline;}
+  .pn-m-name{font-size:13.5px; font-weight:700; color:var(--ink);}
+  .pn-m-pct{font:600 15px "Roboto Mono",monospace; color:var(--ink); white-space:nowrap;}
+  .pn-m-plain{font-size:12px; color:var(--ink-soft); line-height:1.4;}
+  .pn-m-bar{height:6px; border-radius:99px; background:var(--surface-muted); overflow:hidden;}
+  .pn-m-bar i{display:block; height:100%; background:var(--ink); border-radius:99px;}
+  .pn-m-meta{display:flex; justify-content:space-between; gap:10px; font-size:11.5px; color:var(--ink-faint);}
+  .pn-m-meta .pn-open::after{content:" ▾";} details[open] > summary .pn-open::after{content:" ▴";}
+  .pn-m-body{padding:0 12px 12px; display:flex; flex-direction:column; gap:8px;}
+  .pn-tl{margin:0;} .pn-tl dt{font-size:11px; font-weight:700; color:var(--ink-soft); margin:4px 0 3px;}
+  .pn-tl dd{margin:0;} .pn-tl ul{margin:0; padding-left:16px; display:flex; flex-direction:column; gap:2px; font-size:12px; color:var(--ink);}
+  .pn-tl li span{color:var(--ink-faint);}
+  .pn-tl details > summary{cursor:pointer; font-size:11px; font-weight:700; color:var(--ink-soft);}
+  .pn-nums{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:12px; color:var(--ink-soft);}
+  .pn-nums b{font:600 15px "Roboto Mono",monospace; color:var(--ink); margin-right:3px;}
+  .pn-wk{display:flex; flex-direction:column; gap:8px;}
+  .pn-wk p{margin:0; font-size:13px; line-height:1.5; color:var(--ink);}
+  .pn-wk p b{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); margin-bottom:1px;}
+  .pn-noms{font-size:12.5px; color:var(--ink-soft); background:var(--surface-muted); border-radius:10px; padding:10px 12px; margin:0;}
+  details.pn-paused{margin-top:22px; border-top:1px solid var(--line); padding-top:6px;}
+  details.pn-paused > summary{cursor:pointer; padding:8px 0; font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif; font-size:16px; font-weight:700;}
+  .pn-card.paused{background:var(--surface-muted);}
+  .pn-close{margin-top:30px; border-top:1px solid var(--line-strong); padding-top:4px;}
+  .pn-close-sub{margin:-4px 0 12px; font-size:12px; color:var(--ink-faint);}
+  .pn-kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:14px;}
+  .pn-kpi{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;}
+  .pn-kpi .v{font:600 26px/1.1 "Roboto Mono",monospace; color:var(--ink);}
+  .pn-kpi .l{font-size:12px; color:var(--ink-soft); margin-top:4px;}
+  .pn-kpi .d{font-size:11px; color:var(--ink-faint); margin-top:2px;}
+  .pn-charts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:14px;}
+  .pn-fig{margin:0 0 14px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; min-width:0;}
+  .pn-fig figcaption{font-size:13px; font-weight:700; color:var(--ink); margin-bottom:10px;}
+  .pn-bars{display:flex; flex-direction:column; gap:10px;}
+  .pn-bar-row{display:grid; grid-template-columns:minmax(0,175px) minmax(0,1fr); gap:10px; align-items:center;}
+  .pn-bar-name{font-size:12.5px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .pn-bar-tracks{display:flex; flex-direction:column; gap:3px;}
+  .pn-track{display:flex; align-items:center; gap:6px; font:600 11.5px "Roboto Mono",monospace; color:var(--ink-soft);}
+  .pn-track i{display:block; height:12px; border-radius:0 4px 4px 0; background:var(--ink); min-width:2px;}
+  .pn-track.prev i{background:var(--line-strong);}
+  .pn-key{display:flex; gap:14px; font-size:11.5px; color:var(--ink-soft); margin-top:10px; flex-wrap:wrap;}
+  .pn-key i{display:inline-block; width:10px; height:10px; border-radius:2px; background:var(--ink); margin-right:5px; vertical-align:-1px;}
+  .pn-key i.prev{background:var(--line-strong);}
+  .pn-burn-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  .pn-burn-table th, .pn-burn-table td{text-align:left; padding:7px 8px; border-bottom:1px solid var(--line);}
+  .pn-burn-table th{font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); font-weight:700;}
+  .pn-burn-table td.num{font-family:"Roboto Mono",monospace; text-align:right;}
+  .pn-saldo{font-weight:700;} .pn-saldo.down{color:var(--st-done);} .pn-saldo.up{color:var(--st-qa);}
+  .pn-burn-read{margin:10px 0 0; font-size:12.5px; color:var(--ink-soft);}
+  .pn-hl h4, .pn-note h4{margin:14px 0 6px; font-size:14px;}
+  .pn-hl ul{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--ink);}
+  .pn-note{margin-top:8px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:4px 16px 14px;}
+  .pn-note-sub{margin:0 0 8px; font-size:12px; color:var(--ink-faint);}
+  .pn-note-view{font-size:13.5px; line-height:1.5; color:var(--ink); white-space:pre-wrap;}
+  .pn-note-view.empty{color:var(--ink-faint); font-style:italic;}
+  .pn-note textarea{width:100%; box-sizing:border-box; font:inherit; font-size:13.5px; padding:10px 12px; border:1px solid var(--line-strong); border-radius:10px; background:var(--surface); color:var(--ink); resize:vertical; margin-top:8px;}
+  .pn-note-actions{display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap;}
+  .pn-note-msg{font-size:12px; color:var(--ink-faint);}
+  .mt-week{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; margin-bottom:10px;}
+  .mt-day{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:10px; min-width:0;}
+  .mt-dow{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--ink-faint);}
+  .mt-ev{display:flex; flex-direction:column; gap:3px; border-left:3px solid var(--ink); padding-left:10px;}
+  .mt-ev.mt-all{border-left-color:var(--accent);}
+  .mt-ev b{font-size:13.5px; color:var(--ink);}
+  .mt-time{font:600 12px "Roboto Mono",monospace; color:var(--ink-soft);}
+  .mt-prj{font-size:12.5px; color:var(--ink);}
+  .mt-who, .mt-agenda{font-size:11.5px; color:var(--ink-faint); line-height:1.4;}
+  .mt-scroll{overflow-x:auto;}
+  .mt-table{width:100%; border-collapse:collapse; font-size:13px; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; min-width:560px;}
+  .mt-table th, .mt-table td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line);}
+  .mt-table thead th{font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint);}
+  .mt-table tbody th{font-weight:600;}
+  .mt-flow{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:13.5px; color:var(--ink); max-width:820px;}
+
   /* ---------- Calendário de Produtos ---------- */
   .cal-h-on{--hc:var(--st-done); --hcs:var(--st-done-soft);}
   .cal-h-risk{--hc:var(--st-qa); --hcs:var(--st-qa-soft);}
@@ -1247,6 +1347,16 @@
 </div>
 
 <div class="page" id="page-projects" hidden>
+
+<div class="subtabs-row pj-subtabs">
+  <div class="subtabs" role="tablist" aria-label="Versões do Painel de Projetos">
+    <button type="button" class="subtab-btn pj-sub-btn active" role="tab" data-pjsub="atual" aria-selected="true">Atual</button>
+    <button type="button" class="subtab-btn pj-sub-btn" role="tab" data-pjsub="novo" aria-selected="false">Novo</button>
+    <button type="button" class="subtab-btn pj-sub-btn" role="tab" data-pjsub="metodo" aria-selected="false">Metodologia</button>
+  </div>
+</div>
+
+<div id="pjPanelAtual" role="tabpanel">
 
 <div class="section-head">
   <h2>Principais Projetos</h2>
@@ -1627,6 +1737,93 @@
   <div class="closing-sub">Gerado toda sexta-feira às 18h (BRT) — burndown da semana, destaques e sugestões, olhando os 3 projetos em conjunto. Semanas fechadas ficam congeladas; navegue pelas semanas anteriores com as setas ao lado.</div>
   <div class="closing-empty" id="closingEmpty">Ainda não houve nenhum fechamento semanal neste formato — o primeiro é gerado nesta sexta-feira, às 18h. A partir daí, cada semana fechada fica disponível aqui e pelas setas ao lado.</div>
   <div class="closing-body" id="closingContent" hidden></div>
+</div>
+
+</div>
+
+<div id="pjPanelNovo" role="tabpanel" hidden>
+  <div class="pn-head">
+    <h2>O que está em andamento na DUX</h2>
+    <p>Uma visão simples dos projetos: em que fase cada um está, o que andou na semana e o que vem a seguir. Clique num marco para ver as tarefas.</p>
+    <p class="pn-src" id="pnSrc"></p>
+  </div>
+  <div class="pn-legend" aria-label="O que cada status quer dizer">
+    <span><span class="upd-health ok">✓ No prazo</span> o time marcou no Linear que o projeto anda dentro do combinado</span>
+    <span><span class="upd-health risk">! Em risco</span> pode não cumprir o combinado</span>
+    <span><span class="upd-health off">✕ Atrasado</span> saiu do combinado</span>
+  </div>
+  <h3 class="pn-group">Em execução <span id="pnCountRun"></span></h3>
+  <div class="pn-grid" id="pnRun"></div>
+  <details class="pn-paused" id="pnPausedBox">
+    <summary><span class="pn-group-t">Em pausa</span> <span id="pnCountPaused"></span></summary>
+    <div class="pn-grid" id="pnPaused"></div>
+  </details>
+  <section class="pn-close" aria-labelledby="pnCloseTitle">
+    <h3 class="pn-group" id="pnCloseTitle">Fechamento da semana</h3>
+    <p class="pn-close-sub" id="pnCloseSub"></p>
+    <div class="pn-kpis" id="pnKpis"></div>
+    <div class="pn-charts">
+      <figure class="pn-fig"><figcaption>Quem mais andou: entregas por projeto</figcaption><div id="pnChartDone"></div></figure>
+      <figure class="pn-fig"><figcaption>Onde está a energia agora: tarefas em andamento</figcaption><div id="pnChartDoing"></div></figure>
+    </div>
+    <figure class="pn-fig pn-burn"><figcaption>Resumo do burndown: tarefas novas x entregues por semana</figcaption><div id="pnBurn"></div><p class="pn-burn-read" id="pnBurnRead"></p></figure>
+    <div class="pn-hl"><h4>Destaques das entregas</h4><ul id="pnHighlights"></ul></div>
+    <div class="pn-note">
+      <h4>Comentário de sexta</h4>
+      <p class="pn-note-sub" id="pnNoteSub">Um comentário geral sobre os projetos na semana, escrito no weekly closing.</p>
+      <div id="pnNoteView" class="pn-note-view"></div>
+      <div id="pnNoteEdit" hidden>
+        <textarea id="pnNoteText" rows="4" placeholder="Ex.: principais entregas da semana, o que travou, o que esperar da próxima."></textarea>
+        <div class="pn-note-actions"><button type="button" class="tools-action-btn primary" id="pnNoteSave">Salvar comentário</button><span id="pnNoteMsg" class="pn-note-msg" role="status" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </section>
+  <script id="pnData" type="application/json">{"asOf":"2026-12-01","weeks":{"prev":"16 a 20/11","last":"23 a 27/11","now":"30/11 a 04/12 (até hoje)"},"projects":[{"key":"sacado","name":"Risco Sacado","what":"Antecipação para fornecedores de grandes parceiros: o parceiro confirma a nota e o fornecedor recebe antes.","stage":"Piloto com a Mynd","health":"on","healthDate":"30/11","people":["Zaidan","Luma","Thiago","Felipe","Lucas Henning"],"areas":["Operações","Financeiro","Comercial","Jurídico"],"ms":[{"name":"Piloto Risco Sacado - Cliente 1","plain":"Colocar o fluxo self-service do Risco Sacado no ar com o primeiro parceiro (Mynd).","pct":81,"target":"2026-09-28","doing":[{"t":"Mapear fluxo operacional do Risco Sacado (cadastro de fornecedor até operação no dia a dia)","w":"Lucas Albino"},{"t":"Separar ambientes de produção e QA/desenvolvimento","w":"Zaidan"},{"t":"Adicionar ícone de inbox/notificação de mudança de etapa para o fornecedor","w":"Zaidan"}],"test":[],"todo":[{"t":"Definir plano de expansão gradual do Risco Sacado","w":"Lucas Henning"},{"t":"Revisar as regras de negócio do produto Risco Sacado","w":"Lucas Henning"}],"done":[{"t":"Validar a atualização no ambiente de teste e o Portal DUX no ambiente de teste","w":"Lucas Henning"},{"t":"Agendar demo da plataforma com o Walter (Mynd) e pedir indicação de fornecedor","w":"Luiz"},{"t":"Revisar remetente das réguas de comunicação","w":"Lucas Henning"},{"t":"Estabelecer ponto de contato com a Base e o parceiro (Mynd) e pedir checklist de documentos e pagamento","w":"Luiz"},{"t":"Estrutura de política de privacidade, termos de uso e cookies validada","w":"Thiago"},{"t":"Encaminhar minuta de contrato entre DUX e parceiros (Mynd)","w":"Thiago"},{"t":"Revisão do manual do produto (HTML) para o cliente","w":"Felipe"},{"t":"Configurar suporte comercial via WhatsApp - Risco Sacado","w":"Luma"},{"t":"Atualização do Figma com a jornada mais recente","w":"Lucas Henning"},{"t":"Permitir que fornecedor edite cadastro de e-mail","w":"Zaidan"},{"t":"Dar visibilidade ao fornecedor sobre pendências","w":"Zaidan"},{"t":"Implementação da régua de comunicação transacional - Email (Risco Sacado)","w":"Zaidan"},{"t":"Melhorar visão do parceiro para gestão de operações","w":"Zaidan"},{"t":"Criar visão do parceiro controle","w":"Zaidan"},{"t":"Definir prazo de assinatura do contrato - D4Sign","w":"Lucas Henning"},{"t":"Liberar suporte@sejaanti.com.br para Luma","w":"Zaidan"},{"t":"Concepção da régua de comunicação transacional - Email (Risco Sacado)","w":"Lucas Henning"}]},{"name":"Validar as primeiras 20 operações na plataforma","plain":"Checkpoint do piloto: 20 operações reais pela plataforma em até 15 dias.","pct":0,"target":"2026-11-30","doing":[],"test":[],"todo":[],"done":[]},{"name":"Plano de expansão","plain":"Expandir aos poucos dentro da Mynd e trazer outros parceiros.","pct":0,"target":"2026-12-01","doing":[],"test":[],"todo":[{"t":"Marcar a reunião técnica da API e levar os pedidos do Walter ao time","w":"Luma"},{"t":"Definir o tamanho da carteira de clientes da Mynd a absorver e o limite de valor por operação","w":"Thiago"},{"t":"Retomar o limite global dos produtos e os benefícios das operações com a Mynd (15/12)","w":"Thiago"},{"t":"Montar a projeção de faturamento do Risco Sacado com a Mynd para os próximos 3 meses","w":"Lucas Henning"}],"done":[]}],"nums":{"last":4,"now":0,"doing":6},"last":"O piloto com a Mynd saiu do papel: a primeira operação de Risco Sacado entrou em 27/11, ainda conduzida à mão e com taxa negociada fora da plataforma (4,8%). Foram ao ar os campos que a Mynd pediu no cadastro de fornecedores e as camadas internas de aprovação da Mynd.","now":"O foco passou de construir para padronizar: três faixas de taxa fixa no lugar da negociação por operação, aprovação de cadastro com pendência (sem liberar operação até resolver) e a projeção de faturamento da Mynd para os próximos 3 meses. O marco das 20 operações (30/11) segue em 0% no Linear."},{"key":"decentral","name":"Decentral","what":"Plataforma onde investidores aplicam e recebem rendimento; o capital captado financia as operações.","stage":"Lançamento da V3","health":"on","healthDate":"30/11","people":["Hyago","Lucas Albino","João Filipe","Fred","Lucas Henning"],"areas":["Operações","Marketing","Financeiro","Jurídico","Comercial"],"ms":[{"name":"Liberação V3 - Decentral","plain":"Deixar a nova versão da plataforma (V3) pronta para operar.","pct":94,"target":null,"doing":[{"t":"Definir a previsibilidade de novas ofertas para dezembro e o planejamento trimestral","w":"Fred"}],"test":[],"todo":[{"t":"Contrato novo Hydration","w":"Lucas Albino"}],"done":[{"t":"Revisão geral de UI/UX da aplicação","w":"Lucas Henning"},{"t":"Revisão dos termos de uso de aportes","w":"Lucas Albino"},{"t":"Ajustar os termos de uso para funcionarem por oferta","w":"Lucas Albino"},{"t":"Go-live Produção: Banco de dados (migrations, chains, pools e admin)","w":"Hyago"},{"t":"Go-live Produção: Infra (environments, domínio prod, lockscreen e variáveis de ambiente)","w":"Hyago"},{"t":"Go-live Produção: Deploy dos contratos Deposit + Payout (Base, Polygon, ETH)","w":"Hyago"},{"t":"Go-live Produção: Safes multisig por chain (Deposit, Yield, Payout, Guardian)","w":"João Pena"},{"t":"Atualizar as duas pools, a para novas posições e para posições migradas","w":"Hyago"},{"t":"Contratação Sumsub","w":"Lucas Albino"},{"t":"Exibir nas pools o valor total disponível e o valor já ocupado","w":"Hyago"},{"t":"Exibir a data de fechamento e o período das janelas de novas pools","w":"Hyago"},{"t":"Auto-renovação por padrão na assinatura do contrato, com pagamento automático dos yields","w":"Hyago"},{"t":"Enviar documento do jurídico à equipe Sumsub para assinatura do contrato e liberação do ambiente de produção","w":"Thiago"},{"t":"Criar painel de controle financeiro do Decentral / Hydration","w":"Fred"},{"t":"Exibir data/hora da última atualização e da próxima execução nos dados financeiros atualizados por rotina (cron)","w":"Hyago"},{"t":"Benchmark de Melhoria de Design e Experiência","w":"Lucas Albino"},{"t":"Criar documentação/tutorial de como funciona a movimentação financeira","w":"Hyago"},{"t":"Dados de controle financeiro da V3 por chain e consolidado","w":"Hyago"},{"t":"Relatório Fact Finance atualizado para o modelo V3","w":"Hyago"},{"t":"Bloquear código de indicação próprio ou inválido","w":"Hyago"},{"t":"Corrigir falhas intermitentes na aprovação do depósito","w":"Hyago"},{"t":"Rever experiência tela de transações para adicionar status, e botão retry de cada linha","w":"Hyago"},{"t":"Criação de Board de Migração de V2 para V3","w":"Hyago"},{"t":"Script de migração legada + ajustes na aplicação","w":"Hyago"},{"t":"Preço definido para a saída via suporte","w":"Lucas Albino"},{"t":"Issues Financeiro","w":"Lucas Albino"},{"t":"Issues MKT","w":"Hyago"},{"t":"Estimativa de esforço da migração legada (v2 → v3)","w":"Hyago"}]},{"name":"Lançamento privado","plain":"Levar a V3 primeiro aos investidores atuais (conversas 1:1, indicadores, e-mails).","pct":63,"target":"2026-12-04","doing":[{"t":"Realizar as reuniões 1:1 com os maiores investidores","w":"Lucas Albino"}],"test":[],"todo":[{"t":"Idealizar reuniões (AMA/Live) para grupos e indicações","w":"Lucas Albino"},{"t":"Definir o comissionamento e apresentar a V3 aos indicadores","w":"Lucas Albino"},{"t":"[Mura] Levantar na pesquisa dos LPs o canal preferido de comunicação","w":"Lucas Albino"}],"done":[{"t":"Definir linhas editoriais e calendário de conteúdo (X e LinkedIn)","w":"João Filipe"},{"t":"Montar o pacote do investidor (apresentação, wiki, simulador e vídeo)","w":"Lucas Albino"},{"t":"Estruturar a estratégia comunicação para clientes da plataforma legacy (V2 → V3)","w":"João Filipe"},{"t":"Montar o bot e a operação de suporte da V3","w":"Lucas Albino"},{"t":"Atualizar a wiki externa do Decentral com as novas regras de ofertas e datas","w":"João Filipe"},{"t":"Atualizar a wiki interna do Decentral com o plano de migração V2 → V3","w":"Lucas Albino"}]},{"name":"Lançamento público","plain":"Abrir a V3 para todos, com comunicação em todos os canais.","pct":47,"target":"2026-12-15","doing":[{"t":"Exibir mensagem quando o KYC/KYB for aprovado, liberando outros investimentos","w":"Hyago"}],"test":[{"t":"Tela no domínio da V2 avisando a migração para a V3, com link para a nova plataforma","w":"Hyago"}],"todo":[{"t":"Atualizar site público da Decentral (usedecentral.com)","w":"Lucas Albino"},{"t":"Produzir o vídeo de lançamento e o design dos posts","w":"Rodrigo"},{"t":"Idealizar promoção para grupos fechados e indicações (MGM)","w":"JP"},{"t":"Configurar o domínio da Wiki no endereço final","w":"Lucas Henning"}],"done":[{"t":"Analisar o fluxo do auto-compound como próxima feature","w":"Hyago"},{"t":"Comunicação de abertura da migração da V3 para os investidores atuais da V2","w":"João Filipe"},{"t":"Liberar a V3 para todos os investidores (27/11)","w":"Hyago"}]}],"nums":{"last":17,"now":5,"doing":6},"last":"Semana de maior volume de entregas da casa. A V3 foi aberta para todos os investidores em 27/11, depois de fechar KYB, correções de depósito e saldo, versão para celular, termos jurídicos e a wiki atualizada.","now":"A migração da V2 para a V3 está em curso (cerca de 13% do volume migrado em 30/11). O auto-compound ficou pronto e aguarda a avaliação de risco; o saque emergencial e o aviso na V2 estão em teste. A estratégia para a reta final depende do quanto migrar até o checkpoint de 02/12 (prazo extra ou ofertas de rentabilidade)."},{"key":"cedente","name":"Risco Cedente no Portal ANTI","what":"Levar para o Portal ANTI a antecipação que o próprio cliente pede sobre seus recebíveis, hoje feita à mão pelo time comercial.","stage":"Em desenho","health":"on","healthDate":"04/11","people":["Zaidan","Lucas Henning","Thiago"],"areas":["Operações","Marketing","Jurídico"],"ms":[],"nums":{"last":0,"now":0,"doing":0},"noMs":"Ainda sem marcos. Há 9 tarefas mapeadas, todas a fazer: migrar o formulário de novos cedentes para o ANTI, construir o portal cedente sem mexer no piloto do Sacado, fluxo de aprovação, régua de comunicação e termos de aceite.","last":"Sem entregas: o projeto está em desenho. As decisões de partida já estão tomadas: desenvolver em paralelo ao Sacado e lançar primeiro para os clientes mais simples (cedentes puros).","now":"A weekly do Risco Cedente passou a acontecer às terças. O próximo passo é definir os marcos e apresentar a plataforma ao time que opera o cedente hoje."},{"key":"adsense","name":"Antecipação com AdSense","what":"Antecipar a receita que criadores e redes de canais recebem do YouTube (AdSense).","stage":"Piloto manual com a NWB","health":"on","healthDate":"23/11","people":["Lucas Henning","João Pena","Thiago","Luiz","Lucas Albino"],"areas":["Financeiro","Operações","Jurídico"],"ms":[{"name":"Usar a receita do próximo mês da NWB para abater a antecipação vigente","plain":"Fazer o dinheiro do AdSense da NWB passar por uma conta controlada (Vindux) e quitar a antecipação atual.","pct":18,"target":"2026-12-22","doing":[{"t":"Montar o portal de controle da receita recebida da NWB e das projeções","w":"Lucas Henning"},{"t":"Pedir à NWB a inclusão do novo e-mail com permissão nos dados financeiros","w":"Lucas Henning"},{"t":"Trocar a conta escrow internacional pela conta da NWB na Vindux","w":"João Pena"},{"t":"Avançar no jurídico do AdSense (contrato e titularidade da conta do canal)","w":"Thiago"}],"test":[],"todo":[{"t":"Criar o e-mail exclusivo para o AdSense da NWB","w":"Lucas Albino"},{"t":"Trocar no Google AdSense a conta de recebimento pela conta da Vindux","w":"Lucas Henning"},{"t":"Finalizar a abertura de conta da NWB e o acesso aos dados bancários","w":"João Pena"},{"t":"Desenhar o caminho do dinheiro com a Vindux, com taxas e custos","w":"Thiago"},{"t":"Estudar escrow e câmbio dos recebimentos (exterior x local, cripto e IOF)","w":"Lucas Henning"},{"t":"Criar a conta da DUX na plataforma da Vindux e rodar operações de teste","w":"Lucas Henning"}],"done":[{"t":"Assinar o contrato com a Vindux","w":"Luiz"}]},{"name":"Portal de estimativa de receita (YouTube Studio)","plain":"Estimar quanto um canal novo fatura, com o acesso dele ao YouTube Studio.","pct":25,"target":null,"doing":[{"t":"Portal para estimar o faturamento de novos clientes via YouTube Studio","w":"Lucas Henning"}],"test":[],"todo":[],"done":[]}],"nums":{"last":0,"now":2,"doing":5},"last":"A NWB recebeu o pagamento de outubro do Google (cerca de US$ 99 mil) e uma devolução de imposto. Com isso, o time desenhou o plano para que o dinheiro passe a cair numa conta controlada, a da Vindux.","now":"Contrato com a Vindux assinado e e-mail central de acessos criado. Em andamento: trocar a conta de recebimento no AdSense, abrir a conta da NWB e o portal de controle da receita. A meta do marco foi para 22/12, e começou um portal para estimar a receita de canais novos."}],"paused":[{"key":"banking","name":"Anti Banking (app)","what":"App da ANTI com abertura de conta bancária.","why":"Congelado desde 28/10 por causa do banco liquidante. O time busca um novo parceiro e aproveita a pausa para repensar os objetivos do app.","ms":[{"name":"Abertura da Primeira Conta","plain":"Abrir a primeira conta bancária real pelo app ANTI.","pct":0,"target":null,"doing":[],"test":[],"todo":[{"t":"Testar API de feedback de abertura de conta (Hiperbanco)","w":null}],"done":[]}]}],"closing":{"rows":[{"name":"Decentral","prev":8,"last":17,"now":5,"doing":6,"created":[19,5,4]},{"name":"Risco Sacado","prev":4,"last":4,"now":0,"doing":6,"created":[11,0,7]},{"name":"Antecipação com AdSense","prev":0,"last":0,"now":2,"doing":5,"created":[0,6,4]},{"name":"Risco Cedente","prev":0,"last":0,"now":0,"doing":0,"created":[0,0,0]}],"highlights":["V3 da Decentral aberta para todos os investidores (27/11); a migração da V2 começou.","Primeira operação de Risco Sacado com a Mynd (27/11), ainda manual.","Contrato com a Vindux assinado: o AdSense da NWB ganha um caminho para o dinheiro passar por conta controlada.","Risco Sacado trocou a negociação de taxa por operação por três faixas fixas."]}}</script>
+</div>
+
+<div id="pjPanelMetodo" role="tabpanel" hidden>
+  <div class="pn-head">
+    <h2>Metodologia: os weeklies de cada projeto</h2>
+    <p>Cada projeto tem a sua reunião semanal (weekly), onde o time atualiza as tarefas e decide os próximos passos. O que sai dela vira uma atualização no Linear, que alimenta este painel. Na sexta, o weekly closing junta tudo.</p>
+    <p class="pn-src">Da agenda do Lucas Henning (eventos que começam com "Weekly"), semana de 30/11 a 04/12.</p>
+  </div>
+  <div class="mt-week" aria-label="Semana de weeklies">
+    <article class="mt-day"><div class="mt-dow">Segunda</div>
+      <div class="mt-ev"><b>Weekly - Risco Sacado</b><span class="mt-time">11h00 a 11h45</span><span class="mt-prj">Risco Sacado</span><span class="mt-who">Lucas Henning (organiza), Luma, Zaidan, Miqueri, Roberto, Lucas Albino, André, Felipe, Thiago</span></div>
+      <div class="mt-ev"><b>Weekly - Decentral</b><span class="mt-time">14h00 a 14h45</span><span class="mt-prj">Decentral</span><span class="mt-who">Lucas Henning (organiza), Hyago, Lucas Albino, André, Fred, João Filipe, João Pena, Roberto, Rodrigo</span></div>
+    </article>
+    <article class="mt-day"><div class="mt-dow">Terça</div>
+      <div class="mt-ev"><b>Weekly - Risco Cedente</b><span class="mt-time">10h30 a 11h15</span><span class="mt-prj">Risco Cedente no Portal ANTI</span><span class="mt-who">Lucas Henning (organiza), Luma, Felipe, Zaidan, André, Fred, Lucas Albino (opcional)</span><span class="mt-agenda">Pauta: update das tasks e próximas demandas</span></div>
+    </article>
+    <article class="mt-day"><div class="mt-dow">Quarta</div>
+      <div class="mt-ev"><b>Weekly - Downstream</b><span class="mt-time">15h00 a 15h45</span><span class="mt-prj">Tecnologia de todos os produtos (Governança Tech)</span><span class="mt-who">Lucas Henning (organiza), Hyago, André, Roberto, Zaidan</span><span class="mt-agenda">Pauta: atualização de tasks, priorizações e próximos desafios</span></div>
+    </article>
+    <article class="mt-day"><div class="mt-dow">Quinta</div>
+      <div class="mt-ev"><b>Weekly - Antecipação c/ AdSense</b><span class="mt-time">14h00 a 15h00</span><span class="mt-prj">Antecipação com AdSense</span><span class="mt-who">Lucas Henning (organiza), Luiz, Lucas Albino, Thiago, Luma, Roberto</span></div>
+    </article>
+    <article class="mt-day"><div class="mt-dow">Sexta</div>
+      <div class="mt-ev mt-all"><b>[weekly closing]</b><span class="mt-time">10h00 a 11h00</span><span class="mt-prj">Todos os projetos e a casa</span><span class="mt-who">Lucas Albino (organiza) e o time todo</span><span class="mt-agenda">Captação, comercial, volume da semana e o andamento de cada produto</span></div>
+    </article>
+  </div>
+  <h3 class="pn-group">Pontos de contato por projeto</h3>
+  <div class="mt-scroll"><table class="mt-table">
+    <thead><tr><th scope="col">Projeto</th><th scope="col">Weekly do projeto</th><th scope="col">Downstream (tecnologia)</th><th scope="col">Weekly closing</th><th scope="col">Pontos por semana</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Risco Sacado</th><td>Segunda, 11h</td><td>Quarta (Zaidan)</td><td>Sexta</td><td><b>3</b></td></tr>
+      <tr><th scope="row">Decentral</th><td>Segunda, 14h</td><td>Quarta (Hyago)</td><td>Sexta</td><td><b>3</b></td></tr>
+      <tr><th scope="row">Risco Cedente no Portal ANTI</th><td>Terça, 10h30</td><td>Quarta (Zaidan)</td><td>Sexta</td><td><b>3</b></td></tr>
+      <tr><th scope="row">Antecipação com AdSense</th><td>Quinta, 14h</td><td>—</td><td>Sexta</td><td><b>2</b></td></tr>
+      <tr><th scope="row">Anti Banking (em pausa)</th><td>—</td><td>—</td><td>—</td><td><b>0</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="pn-src">O Downstream não é de um produto só: é a conversa de tecnologia, e cada produto aparece pela pessoa que cuida da parte técnica dele (pelos participantes do convite).</p>
+  <h3 class="pn-group">Como a semana gira</h3>
+  <ol class="mt-flow">
+    <li><b>Weekly do projeto</b> (segunda a quinta): o time revisa as tarefas, decide e define os próximos passos.</li>
+    <li><b>Atualização no Linear</b>: o resumo da weekly e as tarefas novas entram no projeto. É daí que este painel lê o status e o resumo.</li>
+    <li><b>Downstream</b> (quarta): prioridades e desafios de tecnologia que atravessam os produtos.</li>
+    <li><b>Weekly closing</b> (sexta): visão da casa toda; o fechamento da semana e o comentário de sexta ficam na sub-aba Novo.</li>
+  </ol>
 </div>
 
 </div>
@@ -3002,9 +3199,10 @@
 <script>
   // Calendário de Produtos: linha do tempo (padrão) ou mês, períodos tracejados e marcos do Linear coloridos pela saúde.
   (function(){
-    // Foto do Linear em 25/11/2026 (projetos "PORTAL ANTI - WEB Sacado", "WEB Decentral" e "Adsense - Antecipação Baseada
-    // em Adsense"). Datas AAAA-MM-DD, fim inclusivo. O período do AdSense vai do início do projeto (28/10) ao marco (26/11).
-    var AS_OF = '2026-11-25';
+    // Foto do Linear em 01/12/2026 (projetos "PORTAL ANTI - WEB Sacado", "WEB Decentral" e "Adsense - Antecipação Baseada
+    // em Adsense"). Datas AAAA-MM-DD, fim inclusivo. O período do AdSense vai do início do projeto (28/10) à meta do marco
+    // da NWB (22/12; era 26/11). Os marcos da Decentral mudaram de data no Linear em 30/11 (privado 04/12, público 15/12).
+    var AS_OF = '2026-12-01';
     var PRODUCTS = [
       { id:'sacado', name:'Risco Sacado', sub:'Piloto na plataforma', cc:'var(--st-progress)', ccs:'var(--st-progress-soft)',
         period:{ label:'Piloto: 20 operações em 15 dias', start:'2026-11-16', end:'2026-11-30' },
@@ -3015,13 +3213,14 @@
       { id:'decentral', name:'Decentral', sub:'Lançamento da V3', cc:'var(--st-priorized)', ccs:'var(--st-priorized-soft)',
         period:{ label:'V3: migração e reuniões (3 semanas)', start:'2026-11-16', end:'2026-12-06' },
         milestones:[
-          { name:'Lançamento privado', date:'2026-11-15', progress:55 },
-          { name:'Lançamento público', date:'2026-11-30', progress:0 },
-          { name:'Liberação V3 - Decentral', date:null, progress:93 } ] },
+          { name:'Lançamento privado', date:'2026-12-04', progress:63 },
+          { name:'Lançamento público', date:'2026-12-15', progress:47 },
+          { name:'Liberação V3 - Decentral', date:null, progress:94 } ] },
       { id:'adsense', name:'AdSense', sub:'Piloto manual com a NWB', cc:'var(--cal-ads)', ccs:'var(--cal-ads-soft)',
-        period:{ label:'Piloto NWB: receita do mês abate a antecipação', start:'2026-10-28', end:'2026-11-26' },
+        period:{ label:'Piloto NWB: receita do mês abate a antecipação', start:'2026-10-28', end:'2026-12-22' },
         milestones:[
-          { name:'Usar a receita do próximo mês da NWB para abater a antecipação vigente', date:'2026-11-26', progress:0 } ] }
+          { name:'Usar a receita do próximo mês da NWB para abater a antecipação vigente', date:'2026-12-22', progress:18 },
+          { name:'Portal de estimativa de receita (YouTube Studio)', date:null, progress:25 } ] }
     ];
     // Status em português simples (no Linear: On track, At risk, Off track, Completed), com ícone para não depender só da cor.
     var HLABEL = { on:'No prazo', risk:'Em risco', off:'Atrasado', done:'Concluído', none:'Sem data' };
@@ -3195,6 +3394,138 @@
 </script>
 
 <script>
+  // Painel de Projetos: sub-abas Atual / Novo / Metodologia. Links diretos: #projetos, #projetos-novo, #projetos-metodologia.
+  (function(){
+    var btns = Array.prototype.slice.call(document.querySelectorAll('.pj-sub-btn'));
+    var panels = { atual: document.getElementById('pjPanelAtual'), novo: document.getElementById('pjPanelNovo'), metodo: document.getElementById('pjPanelMetodo') };
+    var HASH = { atual: 'projetos', novo: 'projetos-novo', metodo: 'projetos-metodologia' };
+    function show(key, setHash){
+      if (!panels[key]) key = 'atual';
+      btns.forEach(function(b){ var on = b.getAttribute('data-pjsub') === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== key); });
+      if (setHash && window.__cockpitSetHash) window.__cockpitSetHash(HASH[key]);
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-pjsub'), true); }); });
+    window.__cockpitShowPjSub = function(k){ show(k, false); };
+  })();
+
+  // Painel · Novo: visão leiga, a partir da foto em #pnData (Linear + weeklies). Comentário de sexta fica no banco (coleção "notes").
+  (function(){
+    var el = document.getElementById('pnData'); if (!el) return;
+    var D; try { D = JSON.parse(el.textContent); } catch(e){ return; }
+    function $(id){ return document.getElementById(id); }
+    function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function dm(iso){ if (!iso) return ''; var p = iso.split('-'); return p[2] + '/' + p[1]; }
+    var HEALTH = { on:['ok','✓ No prazo'], risk:['risk','! Em risco'], off:['off','✕ Atrasado'] };
+    var today = new Date(); var todayYmd = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
+    function list(items){ return '<ul>' + items.map(function(i){ return '<li>' + esc(i.t) + (i.w ? ' <span>· ' + esc(i.w) + '</span>' : '') + '</li>'; }).join('') + '</ul>'; }
+    function milestone(m){
+      var total = m.doing.length + m.test.length + m.todo.length + m.done.length;
+      var late = m.target && m.target < todayYmd && m.pct < 100;
+      var meta = m.target ? 'Meta ' + dm(m.target) + (late ? ' (já passou)' : '') : 'Sem data definida';
+      var body = '';
+      if (!total) body = '<p class="pn-noms">Ainda não há tarefas ligadas a este marco no Linear.</p>';
+      else {
+        body = '<dl class="pn-tl">';
+        if (m.doing.length) body += '<dt>Em andamento (' + m.doing.length + ')</dt><dd>' + list(m.doing) + '</dd>';
+        if (m.test.length) body += '<dt>Em teste (' + m.test.length + ')</dt><dd>' + list(m.test) + '</dd>';
+        if (m.todo.length) body += '<dt>A fazer (' + m.todo.length + ')</dt><dd>' + list(m.todo) + '</dd>';
+        if (m.done.length) body += '<dd><details><summary>Já entregues (' + m.done.length + ')</summary>' + list(m.done) + '</details></dd>';
+        body += '</dl>';
+      }
+      return '<details class="pn-m"><summary><div class="pn-m-row"><span class="pn-m-name">' + esc(m.name) + '</span><span class="pn-m-pct">' + m.pct + '%</span></div>' +
+        (m.plain ? '<span class="pn-m-plain">' + esc(m.plain) + '</span>' : '') +
+        '<div class="pn-m-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.pct + '" aria-label="Andamento do marco"><i style="width:' + m.pct + '%"></i></div>' +
+        '<div class="pn-m-meta"><span>' + meta + '</span><span class="pn-open">' + (total ? total + ' tarefa' + (total > 1 ? 's' : '') : 'ver') + '</span></div></summary><div class="pn-m-body">' + body + '</div></details>';
+    }
+    function flags(arr){ return arr.map(function(a){ return '<span class="pn-flag">' + esc(a) + '</span>'; }).join(''); }
+    function card(p){
+      var h = HEALTH[p.health] || ['none', 'Sem status'];
+      return '<article class="pn-card" data-pn="' + esc(p.key) + '"><div class="pn-top"><div><h4>' + esc(p.name) + '</h4><p class="pn-what">' + esc(p.what) + '</p></div>' +
+        '<div class="pn-st"><span class="upd-health ' + h[0] + '">' + h[1] + '</span><span class="pn-stage">' + esc(p.stage) + '</span><small>status do Linear em ' + esc(p.healthDate) + '</small></div></div>' +
+        '<div class="pn-flags"><div><b>Quem toca</b>' + flags(p.people) + '</div><div><b>Áreas envolvidas</b>' + flags(p.areas) + '</div></div>' +
+        '<p class="pn-k">Marcos</p><div class="pn-ms">' + (p.ms.length ? p.ms.map(milestone).join('') : '<p class="pn-noms">' + esc(p.noMs || 'Ainda sem marcos.') + '</p>') + '</div>' +
+        '<p class="pn-k">O que andou</p><div class="pn-nums"><span><b>' + p.nums.last + '</b>entregas na semana passada</span><span><b>' + p.nums.now + '</b>nesta semana</span><span><b>' + p.nums.doing + '</b>em andamento agora</span></div>' +
+        '<div class="pn-wk"><p><b>Semana passada · ' + esc(D.weeks.last) + '</b>' + esc(p.last) + '</p><p><b>Esta semana · ' + esc(D.weeks.now) + '</b>' + esc(p.now) + '</p></div></article>';
+    }
+    function pausedCard(p){
+      return '<article class="pn-card paused" data-pn="' + esc(p.key) + '"><div class="pn-top"><div><h4>' + esc(p.name) + '</h4><p class="pn-what">' + esc(p.what) + '</p></div><div class="pn-st"><span class="pn-stage">Em pausa</span></div></div>' +
+        '<p class="pn-what">' + esc(p.why) + '</p><p class="pn-k">Marcos</p><div class="pn-ms">' + p.ms.map(milestone).join('') + '</div></article>';
+    }
+    $('pnSrc').textContent = 'Foto de ' + dm(D.asOf) + ', montada com os dados do Linear e os resumos das weeklies. O Painel atual (sub-aba Atual) continua ao vivo pelo Linear.';
+    $('pnRun').innerHTML = D.projects.map(card).join('');
+    $('pnCountRun').textContent = D.projects.length;
+    $('pnPaused').innerHTML = D.paused.map(pausedCard).join('');
+    $('pnCountPaused').textContent = D.paused.length;
+
+    // ---- Fechamento quantitativo ----
+    var C = D.closing, R = C.rows;
+    function sum(k){ return R.reduce(function(a, r){ return a + r[k]; }, 0); }
+    var created = [0, 1, 2].map(function(i){ return R.reduce(function(a, r){ return a + r.created[i]; }, 0); });
+    var delivered = [sum('prev'), sum('last'), sum('now')];
+    var saldo = [0, 1, 2].map(function(i){ return created[i] - delivered[i]; });
+    $('pnCloseSub').textContent = 'Projetos em execução. Semana = segunda a sexta. Entrega = tarefa que chegou a "Done" no Linear. Números de ' + dm(D.asOf) + '.';
+    var top = R.slice().sort(function(a, b){ return b.last - a.last; })[0];
+    var topDoing = R.slice().sort(function(a, b){ return b.doing - a.doing; })[0];
+    function kpi(v, l, d){ return '<div class="pn-kpi"><div class="v">' + v + '</div><div class="l">' + l + '</div>' + (d ? '<div class="d">' + d + '</div>' : '') + '</div>'; }
+    $('pnKpis').innerHTML =
+      kpi(delivered[1], 'entregas na semana passada', 'semana anterior: ' + delivered[0] + ' · esta semana até agora: ' + delivered[2]) +
+      kpi(created[1], 'tarefas novas na semana passada', 'semana anterior: ' + created[0]) +
+      kpi((saldo[1] > 0 ? '+' : '') + saldo[1], 'saldo de tarefas abertas', saldo[1] < 0 ? 'caiu: entregou mais do que abriu' : 'subiu: abriu mais do que entregou') +
+      kpi(esc(top.name), 'projeto que mais entregou', top.last + ' de ' + delivered[1] + ' entregas da semana passada');
+    var maxD = Math.max(1, Math.max.apply(null, R.map(function(r){ return Math.max(r.last, r.prev); })));
+    $('pnChartDone').innerHTML = '<div class="pn-bars">' + R.map(function(r){
+      return '<div class="pn-bar-row"><span class="pn-bar-name" title="' + esc(r.name) + '">' + esc(r.name) + '</span><div class="pn-bar-tracks">' +
+        '<span class="pn-track" title="Semana passada: ' + r.last + '"><i style="width:' + (r.last / maxD * 85) + '%"></i>' + r.last + '</span>' +
+        '<span class="pn-track prev" title="Semana anterior: ' + r.prev + '"><i style="width:' + (r.prev / maxD * 85) + '%"></i>' + r.prev + '</span></div></div>';
+    }).join('') + '</div><div class="pn-key"><span><i></i>Semana passada (' + esc(D.weeks.last) + ')</span><span><i class="prev"></i>Semana anterior (' + esc(D.weeks.prev) + ')</span></div>';
+    var totalDoing = sum('doing'), maxG = Math.max(1, Math.max.apply(null, R.map(function(r){ return r.doing; })));
+    $('pnChartDoing').innerHTML = '<div class="pn-bars">' + R.map(function(r){
+      var pct = totalDoing ? Math.round(r.doing / totalDoing * 100) : 0;
+      return '<div class="pn-bar-row"><span class="pn-bar-name" title="' + esc(r.name) + '">' + esc(r.name) + '</span><div class="pn-bar-tracks"><span class="pn-track" title="' + r.doing + ' em andamento"><i style="width:' + (r.doing / maxG * 85) + '%"></i>' + r.doing + ' · ' + pct + '%</span></div></div>';
+    }).join('') + '</div><div class="pn-key"><span>' + totalDoing + ' tarefas em andamento ou em teste agora; ' + esc(topDoing.name) + ' concentra a maior parte.</span></div>';
+    var W = [D.weeks.prev, D.weeks.last, D.weeks.now];
+    $('pnBurn').innerHTML = '<div class="mt-scroll"><table class="pn-burn-table"><thead><tr><th>Semana</th><th style="text-align:right">Novas</th><th style="text-align:right">Entregues</th><th style="text-align:right">Saldo de abertas</th></tr></thead><tbody>' +
+      [0, 1, 2].map(function(i){ var sv = saldo[i]; return '<tr><td>' + esc(W[i]) + '</td><td class="num">' + created[i] + '</td><td class="num">' + delivered[i] + '</td><td class="num"><span class="pn-saldo ' + (sv < 0 ? 'down' : sv > 0 ? 'up' : '') + '">' + (sv > 0 ? '+' : '') + sv + (sv < 0 ? ' ▼' : sv > 0 ? ' ▲' : '') + '</span></td></tr>'; }).join('') + '</tbody></table></div>';
+    $('pnBurnRead').textContent = 'Leitura: na semana de ' + D.weeks.prev + ' o time abriu muitas tarefas novas (planejamento após as weeklies) e o saldo subiu ' + saldo[0] + '; na semana passada entregou mais do que abriu e o saldo caiu ' + Math.abs(saldo[1]) + '. Nesta semana, até agora, entraram ' + created[2] + ' tarefas novas e ' + delivered[2] + ' foram entregues.';
+    $('pnHighlights').innerHTML = C.highlights.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+
+    // ---- Comentário de sexta (coleção "notes", um documento por semana) ----
+    function fridayOf(d){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var dow = x.getDay(); x.setDate(x.getDate() + ((5 - dow + 7) % 7) - (dow === 6 ? 7 : 0) - (dow === 0 ? 7 : 0)); return x; }
+    var fri = fridayOf(today), noteId = 'semana-' + fri.getFullYear() + '-' + ('0' + (fri.getMonth() + 1)).slice(-2) + '-' + ('0' + fri.getDate()).slice(-2);
+    var mon = new Date(fri); mon.setDate(fri.getDate() - 4);
+    var wkLabel = ('0' + mon.getDate()).slice(-2) + '/' + ('0' + (mon.getMonth() + 1)).slice(-2) + ' a ' + ('0' + fri.getDate()).slice(-2) + '/' + ('0' + (fri.getMonth() + 1)).slice(-2);
+    $('pnNoteSub').textContent = 'Comentário geral sobre os projetos na semana de ' + wkLabel + ', escrito no weekly closing de sexta.';
+    function showNote(doc){
+      var v = $('pnNoteView'), txt = doc && doc.text ? String(doc.text) : '';
+      v.classList.toggle('empty', !txt);
+      v.textContent = txt || 'Ainda sem comentário nesta semana.';
+      if (doc && doc.at) v.setAttribute('title', 'Salvo em ' + new Date(doc.at).toLocaleString('pt-BR'));
+      if (!$('pnNoteText').matches(':focus')) $('pnNoteText').value = txt;
+    }
+    showNote(null);
+    (async function(){
+      if (!window.claude || !window.claude.use) return;
+      var db = null, user = null, admin = false;
+      try { db = await window.claude.use('db'); } catch(e){}
+      try { user = await window.claude.use('user'); admin = user ? !!(await user.isOwner()) : false; } catch(e){}
+      if (!db) return;
+      try { db.collection('notes').onSnapshot(function(snap){ var d = null; snap.docs.forEach(function(x){ if (x.id === noteId) d = x.data(); }); showNote(d); }, function(){}); } catch(e){}
+      if (!admin) return;
+      $('pnNoteEdit').hidden = false;
+      $('pnNoteSave').addEventListener('click', async function(){
+        var btn = this, msg = $('pnNoteMsg'); btn.disabled = true; msg.textContent = 'Salvando…';
+        try {
+          await db.doc('notes/' + noteId).set({ week: wkLabel, text: $('pnNoteText').value.trim().slice(0, 4000), at: new Date().toISOString() });
+          msg.textContent = 'Comentário salvo.';
+        } catch(e){ msg.textContent = 'Não foi possível salvar agora. Tente de novo.'; }
+        btn.disabled = false;
+      });
+    })();
+  })();
+</script>
+
+<script>
   (function(){
     var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
     var pages = {
@@ -3329,7 +3660,7 @@
 <script>
   // Sub-abas do Levantamento (Portal DUX / Ferramentas reportadas / Inovações reportadas) + detalhe das ferramentas fixas (Próximos passos e Core).
   (function(){
-    var btns = Array.prototype.slice.call(document.querySelectorAll('.subtab-btn:not(.rm-sub-btn)'));
+    var btns = Array.prototype.slice.call(document.querySelectorAll('.subtab-btn:not(.rm-sub-btn):not(.pj-sub-btn)'));
     var panels = {
       portal: document.getElementById('subpanel-portal'),
       ferramentas: document.getElementById('subpanel-ferramentas'),
@@ -5117,7 +5448,9 @@
       if ((hash === 'roadmap' || hash === 'roadmap-de-produtos') && window.__cockpitShowPage) { window.__cockpitShowPage('roadmap'); if (window.__cockpitShowRmSub) window.__cockpitShowRmSub('roadmap'); }
       if ((hash === 'calendario' || hash === 'calendario-de-produtos') && window.__cockpitShowPage) { window.__cockpitShowPage('roadmap'); if (window.__cockpitShowRmSub) window.__cockpitShowRmSub('calendar'); }
       if (hash === 'detalhamento' || hash === 'detalhamento-de-produtos') { if (detailAllowed) openDetail(); else wantDetail = true; }
-      if ((hash === 'projetos' || hash === 'painel') && window.__cockpitShowPage) window.__cockpitShowPage('projects');
+      if ((hash === 'projetos' || hash === 'painel') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('atual'); }
+      if (hash === 'projetos-novo' && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('novo'); }
+      if (hash === 'projetos-metodologia' && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('metodo'); }
       if (hash === 'reportar-ferramenta') openModal('reportToolModalOverlay');
       if ((hash === 'reportar-inovacao' || hash === 'inovacao') && window.__cockpitShowSubtab) window.__cockpitShowSubtab('inovacoes');
       if ((hash === 'repositorio' || hash === 'ferramentas-do-repositorio') && window.__cockpitShowPage) { window.__cockpitShowPage('tools'); if (window.__cockpitShowSubtab) window.__cockpitShowSubtab('repos'); }

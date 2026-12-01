@@ -7,11 +7,14 @@ import { col } from "../lib/store.js";
 const SHARED = new Set(["reports", "innovations"]);
 // "access" = quem o admin liberou para o Detalhamento de produtos (lib/access.js); só o admin lê e grava.
 const ADMIN_ONLY = new Set(["upstream", "access"]);
+// "notes" = comentário de sexta do Painel (sub-aba Novo): todo @wearedux.com lê, só o admin escreve.
+const ADMIN_WRITE = new Set(["notes"]);
 const ID_RE = /^[A-Za-z0-9_\-.:]{1,80}$/;
 const PROTECTED = ["submittedById", "submittedAt", "reportadoPor", "editedAt", "editedById"];
 
-function checkCollection(name, session) {
+function checkCollection(name, session, write = false) {
   if (SHARED.has(name)) return;
+  if (ADMIN_WRITE.has(name)) { if (write && !session.isAdmin) throw Object.assign(new Error("apenas admin"), { status: 403 }); return; }
   if (ADMIN_ONLY.has(name)) { if (!session.isAdmin) throw Object.assign(new Error("apenas admin"), { status: 403 }); return; }
   throw Object.assign(new Error("coleção desconhecida"), { status: 404 });
 }
@@ -32,13 +35,13 @@ export default route(async (req, res) => {
   if (req.method !== "POST") return json(res, 405, { error: "método não suportado" });
   const body = await readJson(req);
   const { op, c, id, data } = body;
-  checkCollection(c, session);
+  checkCollection(c, session, true);
   if (!ID_RE.test(id || "")) return json(res, 400, { error: "id inválido" });
   const now = new Date().toISOString();
   const existing = await col.get(c, id);
   const canEdit = session.isAdmin || (existing && existing.submittedById === session.id);
 
-  if (ADMIN_ONLY.has(c)) {
+  if (ADMIN_ONLY.has(c) || ADMIN_WRITE.has(c)) {
     if (op === "delete") await col.del(c, id);
     else await col.set(c, id, op === "update" ? { ...(existing || {}), ...(data || {}) } : data || {});
     return json(res, 200, { ok: true, version: await col.version(c) });
