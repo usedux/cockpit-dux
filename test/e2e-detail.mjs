@@ -70,7 +70,7 @@ async function open(cookie, hash = "", opts = { viewport: { width: 1280, height:
 }
 // 4) Admin: botão, página, abas, voltar
 {
-  const { ctx, page, errors } = await open(admin);
+  const { ctx, page, errors } = await open(admin, "#roadmap");
   await page.waitForSelector("#rmDetailBtn:not([hidden])");
   await page.click("#rmDetailBtn");
   await page.waitForSelector("#page-roadmap-detail:not([hidden])");

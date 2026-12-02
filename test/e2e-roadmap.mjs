@@ -27,11 +27,14 @@ async function open(opts, hash = "") {
 {
   const { ctx, page, errors } = await open({ viewport: { width: 1280, height: 900 }, colorScheme: "light" });
   await page.waitForSelector('.tab-btn[data-page="roadmap"]');
-  // abre direto no Roadmap, que é a primeira aba
+  // abre no Painel de Projetos, que é a primeira aba; o Roadmap fica depois do Upstream
+  assert.equal(await page.locator("#page-projects").isVisible(), true);
+  assert.equal(await page.locator("#page-roadmap").isVisible(), false);
+  assert.deepEqual(await page.$$eval(".tabs > *", (els) => els.map((e) => e.getAttribute("data-page") || (e.classList.contains("nav-ext") ? "ext" : "admin"))), ["projects", "tools", "upstream", "roadmap", "ext", "admin"]);
+  assert.equal(await page.locator('.tab-btn.active').getAttribute("data-page"), "projects");
+  await page.click('.tab-btn[data-page="roadmap"]');
   assert.equal(await page.locator("#page-roadmap").isVisible(), true);
-  assert.equal(await page.locator("#page-projects").isVisible(), false);
-  assert.deepEqual(await page.$$eval(".tabs > *", (els) => els.map((e) => e.getAttribute("data-page") || (e.classList.contains("nav-ext") ? "ext" : "admin"))), ["roadmap", "projects", "tools", "upstream", "ext", "admin"]);
-  assert.equal(await page.locator('.tab-btn.active').getAttribute("data-page"), "roadmap");
+  assert.match(page.url(), /#roadmap$/);
   await page.click('.tab-btn[data-page="projects"]');
   assert.equal(await page.locator("#page-projects").isVisible(), true);
   assert.match(page.url(), /#projetos$/);
@@ -52,7 +55,7 @@ async function open(opts, hash = "") {
   assert.match((await row("Abertura de conta"))[2], /Modelagem de negócio/);
   assert.deepEqual(await page.$$eval("#page-roadmap .rm-h3", (els) => els.map((e) => e.textContent)), ["1. Evolução de cada produto", "2. Estratégia de produto"]);
   assert.equal(await page.locator("#rmDetailBtn").isVisible(), true); // admin
-  assert.doesNotMatch(page.url(), /#/);
+  assert.match(page.url(), /#roadmap$/);
   await page.locator("#page-roadmap").screenshot({ path: `${out}/roadmap-light.png` });
   assert.deepEqual(errors, []);
   await ctx.close();

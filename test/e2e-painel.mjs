@@ -26,7 +26,7 @@ await ctx.route((u) => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname), (r) => r.
 const page = await ctx.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
-await page.goto(env.base + "/#projetos", { waitUntil: "domcontentloaded" });
+await page.goto(env.base + "/#projetos-old", { waitUntil: "domcontentloaded" });
 await page.waitForSelector('#page-projects .card[data-project="anti-sacado"] details.ms');
 
 const card = page.locator('#page-projects .card[data-project="anti-sacado"]');

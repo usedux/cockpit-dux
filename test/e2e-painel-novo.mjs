@@ -1,15 +1,18 @@
-// Painel de Projetos: sub-abas Atual / Novo / Metodologia. Novo = visão leiga (marcos recolhidos, resumo da semana,
+// Painel de Projetos: sub-abas Atual / Metodologia / Old (só admin, com cadeado). Atual = visão leiga (marcos recolhidos, resumo da semana,
 // pessoas e áreas como flags, Anti Banking em pausa no fim), fechamento quantitativo e comentário de sexta (só admin grava).
 // Uso: node test/e2e-painel-novo.mjs [pasta-de-capturas]
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { boot } from "./helpers.mjs";
 import { runSeed } from "../scripts/seed.mjs";
+import { refreshAll } from "../lib/linear.js";
 
 const { chromium } = createRequire(process.env.PW_MODULES || "/home/claude/.npm-global/lib/node_modules/")("playwright");
 const out = process.argv[2] || "/tmp";
 const env = await boot();
 await runSeed({ log: () => {} });
+// sincroniza antes: sem isso a primeira visita do admin sincroniza sozinha e recarrega a página no meio do teste
+await refreshAll({ reason: "e2e" });
 const admin = await env.cookieFor("lucashenning@wearedux.com", "Lucas Henning");
 const member = await env.cookieFor("luma@wearedux.com", "Luma Americano");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium" });
@@ -26,15 +29,20 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   return { ctx, page, errors };
 }
 
-// 1) sub-abas: Atual continua igual e é a padrão
+// 1) sub-abas: a visão leiga é a Atual (padrão); o Painel antigo fica em "Old", depois de Metodologia, só para o admin
 {
   const { ctx, page, errors } = await open(admin, "#projetos");
-  await page.waitForSelector("#pjPanelAtual:not([hidden])");
-  assert.deepEqual(await page.$$eval(".pj-sub-btn", (els) => els.map((e) => e.textContent.trim())), ["Atual", "Novo", "Metodologia"]);
+  await page.waitForSelector("#pjPanelNovo:not([hidden])");
+  await page.waitForSelector("#pjOldBtn:not([hidden])");
+  assert.deepEqual(await page.$$eval(".pj-sub-btn", (els) => els.map((e) => e.textContent.trim())), ["Atual", "Metodologia", "Old"]);
+  assert.equal(await page.locator("#pjOldBtn svg").count(), 1, "cadeado na aba Old");
+  assert.equal(await page.locator("#pjPanelAtual").isVisible(), false);
+  await page.click('.pj-sub-btn[data-pjsub="old"]');
+  assert.match(page.url(), /#projetos-old$/);
+  assert.equal(await page.locator("#pjPanelAtual").isVisible(), true);
   assert.equal(await page.locator("#pjPanelAtual .card[data-project]").count() >= 4, true);
-  assert.equal(await page.locator("#pjPanelNovo").isVisible(), false);
-  await page.click('.pj-sub-btn[data-pjsub="novo"]');
-  assert.match(page.url(), /#projetos-novo$/);
+  await page.click('.pj-sub-btn[data-pjsub="atual"]');
+  assert.match(page.url(), /#projetos$/);
   assert.equal(await page.locator("#pjPanelNovo").isVisible(), true);
   assert.equal(await page.locator("#pjPanelAtual").isVisible(), false);
   // em execução: Sacado, Decentral, Cedente e AdSense; Anti Banking só em pausa, recolhido no fim
@@ -70,10 +78,30 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   // Cedente sem marcos ainda
   assert.match(await page.locator('#pnRun .pn-card[data-pn="cedente"]').innerText(), /Ainda sem marcos/);
   // fechamento quantitativo
-  assert.match(await page.locator("#pnKpis").innerText(), /21\s+entregas na semana passada[\s\S]*semana anterior: 12[\s\S]*-10\s+saldo de tarefas abertas[\s\S]*Decentral\s+projeto que mais entregou/);
+  assert.match(await page.locator("#pnKpis").innerText(), /21\s+entregas na semana passada[\s\S]*semana anterior: 12 · esta semana até agora: 13[\s\S]*-10\s+saldo de tarefas abertas[\s\S]*Decentral\s+projeto que mais entregou/);
   assert.equal(await page.locator("#pnChartDone .pn-bar-row").count(), 4);
   assert.match(await page.locator("#pnChartDoing").innerText(), /17 tarefas em andamento/);
-  assert.deepEqual(await page.$$eval(".pn-burn-table tbody tr", (rows) => rows.map((r) => r.innerText.replace(/\s+/g, " ").trim())), ["16 a 20/11 30 12 +18 ▲", "23 a 27/11 11 21 -10 ▼", "30/11 a 04/12 (até hoje) 15 7 +8 ▲"]);
+  assert.deepEqual(await page.$$eval("#pnBurn tbody tr", (rows) => rows.map((r) => r.innerText.replace(/\s+/g, " ").trim())), ["16 a 20/11 30 12 +18 ▲", "23 a 27/11 11 21 -10 ▼", "30/11 a 04/12 (até 02/12) 18 13 +5 ▲"]);
+  // burndown no formato do Painel antigo: total + 4 projetos, semana atual por padrão, setas para o histórico
+  const rows = () => page.$$eval("#pnBdTable tbody tr", (rs) => rs.map((r) => r.innerText.replace(/\s+/g, " ").trim()));
+  assert.equal(await page.locator("#pnBdWeek").innerText(), "30/11 a 04/12 · em aberto, até qua 02/12");
+  assert.equal(await page.locator("#pnBdChart svg polyline").count(), 5);
+  assert.equal(await page.locator("#pnBdNext").isDisabled(), true);
+  assert.deepEqual(await page.$$eval("#pnBdChart .pn-bd-legend span", (els) => els.map((e) => e.textContent)), ["Total", "Decentral", "Risco Sacado", "Antecipação com AdSense", "Risco Cedente"]);
+  assert.match((await rows())[0], /^Decentral mais entregou 27 → 22 5 10 -5 ▼$/);
+  assert.match(await page.locator("#pnBdRead").innerText(), /Decentral concentrou a energia desta semana até agora: 10 de 13 entregas/);
+  await page.click("#pnBdPrev");
+  assert.equal(await page.locator("#pnBdWeek").innerText(), "23 a 27/11");
+  assert.deepEqual((await rows()).slice(0, 1).concat((await rows()).slice(-1)), ["Decentral mais entregou 39 → 27 5 17 -12 ▼", "Total 85 → 75 11 21 -10 ▼"]);
+  await page.locator("#pnBd").screenshot({ path: `${out}/painel-burndown.png` });
+  for (let i = 0; i < 12; i++) if (!(await page.locator("#pnBdPrev").isDisabled())) await page.click("#pnBdPrev");
+  assert.equal(await page.locator("#pnBdWeek").innerText(), "21 a 25/09");
+  // pontos: em validação (ninguém pontua no Linear ainda)
+  await page.click('#pnBd [data-bdu="p"]');
+  assert.match(await page.locator("#pnBd .pn-seg").innerText(), /Pontos\s*\(em validação\)/);
+  assert.match(await page.locator("#pnBdChart .pn-bd-empty").innerText(), /em validação/);
+  await page.click('#pnBd [data-bdu="t"]');
+  assert.equal(await page.locator("#pnBdChart svg").count(), 1);
   assert.ok((await page.locator("#pnHighlights li").count()) >= 3);
   // comentário de sexta: admin escreve e salva
   assert.equal(await page.locator("#pnNoteEdit").isVisible(), true);
@@ -96,10 +124,14 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.deepEqual(errors, []);
   await ctx.close();
 }
-// 2) outra pessoa lê o comentário mas não edita; link direto e escuro
+// 2) outra pessoa lê o comentário mas não edita e não vê a aba Old (nem pelo link direto); escuro
 {
-  const { ctx, page, errors } = await open(member, "#projetos-novo", { viewport: { width: 1280, height: 900 }, colorScheme: "dark" });
+  const { ctx, page, errors } = await open(member, "#projetos-old", { viewport: { width: 1280, height: 900 }, colorScheme: "dark" });
   await page.waitForSelector("#pjPanelNovo:not([hidden])");
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator("#pjOldBtn").isVisible(), false);
+  assert.equal(await page.locator("#pjPanelAtual").isVisible(), false);
+  assert.deepEqual(await page.$$eval(".tabs > .tab-btn:not([hidden])", (els) => els.map((e) => e.getAttribute("data-page"))), ["projects", "tools", "roadmap"]);
   await page.waitForFunction(() => /V3 aberta/.test(document.getElementById("pnNoteView").textContent));
   assert.equal(await page.locator("#pnNoteEdit").isVisible(), false);
   await page.locator("#pjPanelNovo").screenshot({ path: `${out}/painel-novo-dark.png` });

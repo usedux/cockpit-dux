@@ -51,12 +51,12 @@ assert.match(stampTxt, /^Linear · atualizado em \d{2}\/[a-zç]{3} às \d{2}:\d{
 ok("carimbo da última atualização do Linear aparece em Principais Projetos: " + stampTxt);
 
 // 2) webhook → painel muda sem recarregar
-const before = await page.locator("#page-projects").innerText();
+const before = await page.locator("#pjPanelAtual").textContent();
 env.mock.setStatus("DUX-572", "Done / In Prod");
 const raw = JSON.stringify({ type: "Issue", action: "update", webhookTimestamp: Date.now() });
 const hr = await fetch(env.base + "/api/linear-webhook", { method: "POST", headers: { "linear-signature": crypto.createHmac("sha256", "whsec_teste").update(raw).digest("hex"), "content-type": "application/json" }, body: raw });
 assert.equal(hr.status, 202);
-await page.waitForFunction((prev) => document.querySelector("#page-projects").innerText !== prev, before, { timeout: 15000 });
+await page.waitForFunction((prev) => document.querySelector("#pjPanelAtual").textContent !== prev, before, { timeout: 15000 });
 ok("webhook do Linear atualiza o painel aberto, sem recarregar a página");
 
 // 3) sub-abas do levantamento

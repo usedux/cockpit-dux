@@ -26,10 +26,10 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
 
 // 1) pela sub-aba, dia 24/11: linha do tempo (padrão), marcos coloridos, troca para o mês, navegação, expandir
 {
-  const { ctx, page, errors } = await open({ viewport: { width: 1280, height: 900 }, colorScheme: "light" });
+  const { ctx, page, errors } = await open({ viewport: { width: 1280, height: 900 }, colorScheme: "light" }, "#roadmap");
   await page.waitForSelector('.rm-sub-btn[data-rmsub="calendar"]');
   // não é uma aba de topo: o menu continua com as mesmas abas e o Roadmap abre na sub-aba "Roadmap"
-  assert.deepEqual(await page.$$eval(".tabs > *", (els) => els.map((e) => e.getAttribute("data-page") || (e.classList.contains("nav-ext") ? "ext" : "admin"))), ["roadmap", "projects", "tools", "upstream", "ext", "admin"]);
+  assert.deepEqual(await page.$$eval(".tabs > *", (els) => els.map((e) => e.getAttribute("data-page") || (e.classList.contains("nav-ext") ? "ext" : "admin"))), ["projects", "tools", "upstream", "roadmap", "ext", "admin"]);
   assert.deepEqual(await page.$$eval(".rm-sub-btn", (els) => els.map((e) => e.textContent.trim())), ["Roadmap", "Calendário"]);
   assert.equal(await page.locator("#rmPanelCalendar").isVisible(), false);
   await page.click('.rm-sub-btn[data-rmsub="calendar"]');
@@ -96,10 +96,10 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
   await page.screenshot({ path: `${out}/calendario-expandido.png` });
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#calBox.expanded").count(), 0);
-  // voltar para a sub-aba Roadmap limpa o hash; ir para outra aba esconde o calendário
+  // voltar para a sub-aba Roadmap troca o hash para #roadmap; ir para outra aba esconde o calendário
   await page.click('.rm-sub-btn[data-rmsub="roadmap"]');
   assert.equal(await page.locator("#rmPanelRoadmap").isVisible(), true);
-  assert.doesNotMatch(page.url(), /#/);
+  assert.match(page.url(), /#roadmap$/);
   assert.equal(await page.locator("#page-roadmap .rm-lanes .rm-rowhead").count(), 8);
   await page.click('.rm-sub-btn[data-rmsub="calendar"]');
   await page.click('.tab-btn[data-page="projects"]');
