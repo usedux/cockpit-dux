@@ -53,7 +53,16 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.match(await m0.locator(".pn-tl").innerText(), /Em andamento \(3\)/);
   assert.match(await m0.locator(".pn-m-meta").innerText(), /Meta 28\/09 \(já passou\)/);
   // pessoas e áreas como flags (sem contagem)
-  assert.ok((await sac.locator(".pn-flag").count()) >= 5);
+  assert.ok((await sac.locator(".pn-flag").count()) >= 3);
+  // Business Owner e Tech Lead em destaque; sem BO definido aparece "a definir"
+  assert.deepEqual(await sac.locator(".pn-role").allInnerTexts().then((a) => a.map((t) => t.replace(/\s+/g, " ").trim())), ["BUSINESS OWNER a definir", "TECH LEAD Zaidan"]);
+  assert.deepEqual(await page.locator('#pnRun .pn-card[data-pn="decentral"] .pn-role').allInnerTexts().then((a) => a.map((t) => t.replace(/\s+/g, " ").trim())), ["BUSINESS OWNER Lucas Albino", "TECH LEAD Hyago"]);
+  // áreas com cores diferentes
+  const areaColors = await sac.locator(".pn-area").evaluateAll((els) => els.map((e) => getComputedStyle(e).color));
+  assert.equal(new Set(areaColors).size, areaColors.length, "cada área com a sua cor");
+  // marco com as cores do Painel atual: amarelo DUX na barra e contadores coloridos por status
+  assert.equal(await m0.evaluate((d) => getComputedStyle(d.querySelector(".pn-m-bar i")).backgroundColor), "rgb(248, 171, 26)");
+  assert.match(await m0.locator(".pn-m-mini").innerText(), /3\s+em andamento[\s\S]*a fazer[\s\S]*17\s+entregues/);
   assert.doesNotMatch(await sac.locator(".pn-flags").innerText(), /·\s*\d/);
   // resumo da semana, sem nível de task
   assert.match(await sac.locator(".pn-wk").innerText(), /Semana passada · 23 a 27\/11[\s\S]*Esta semana · 30\/11/i);
