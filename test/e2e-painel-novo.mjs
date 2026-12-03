@@ -34,7 +34,7 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   const { ctx, page, errors } = await open(admin, "#projetos");
   await page.waitForSelector("#pjPanelNovo:not([hidden])");
   await page.waitForSelector("#pjOldBtn:not([hidden])");
-  assert.deepEqual(await page.$$eval(".pj-sub-btn", (els) => els.map((e) => e.textContent.trim())), ["Atual", "Metodologia", "Old"]);
+  assert.deepEqual(await page.$$eval(".pj-sub-btn", (els) => els.map((e) => e.textContent.trim())), ["Atual", "Calendário", "Metodologia", "Old"]);
   assert.equal(await page.locator("#pjOldBtn svg").count(), 1, "cadeado na aba Old");
   assert.equal(await page.locator("#pjPanelAtual").isVisible(), false);
   await page.click('.pj-sub-btn[data-pjsub="old"]');
@@ -55,19 +55,30 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.deepEqual(await sac.locator(".pn-k").allInnerTexts().then((a) => a.slice(0, 2).map((t) => t.toUpperCase())), ["OKRS: OBJETIVOS MENSURÁVEIS", "MILESTONES: ENTREGAS INTERNAS"]);
   assert.equal(await page.locator("#pjPanelNovo").evaluate((el) => /\bmarcos?\b/i.test(el.innerText)), false, "um termo só: milestones");
   // concluídos em cima, em execução embaixo
-  assert.deepEqual(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-h b").allInnerTexts(), ["Lançar o piloto", "Validar as primeiras 10 operações com a Mynd"]);
-  assert.match(await sac.locator(".pn-okr-it.done").innerText(), /Concluído em 03\/12\s*Atual\s*1\s*Total\s*1 piloto no ar/i);
-  assert.match(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-it").nth(1).innerText(), /Validar as primeiras 10 operações com a Mynd\s*Atual\s*—\s*Total\s*10 operações\s*Ainda sem atualização · Mais informações/i);
+  assert.deepEqual(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-h b").allInnerTexts(), ["Lançar o piloto", "Realizar as primeiras 10 operações com a Mynd"]);
+  assert.match(await sac.locator(".pn-okr-it.done").innerText(), /Concluído em 03\/12\s*Atual\s*1\s*Total\s*1 piloto no ar\s*100%/i);
+  assert.match(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-it").nth(1).innerText(), /Realizar as primeiras 10 operações com a Mynd\s*Atual\s*—\s*Total\s*10 operações\s*Ainda sem atualização · Mais informações/i);
   assert.doesNotMatch(await sac.locator(".pn-okr-list").first().innerText(), /Objetivo|Completude|Mensurável/i);
   assert.equal(await sac.locator("details.pn-okr-next").evaluate((d) => d.open), false);
   assert.match(await sac.locator("details.pn-okr-next summary").innerText(), /Próximos OKRs \(2\)/);
   assert.equal(await sac.locator(".pn-okr").evaluate((e) => getComputedStyle(e).backgroundColor), "rgb(227, 234, 251)", "OKRs em azul claro");
   const dec = page.locator('#pnRun .pn-card[data-pn="decentral"]');
   const decTxt = await dec.locator(".pn-okr-it").innerText();
-  assert.match(decTxt, /Migrar 70% do capital da V2 para a V3\s*✓ No prazo\s*Atual\s*US\$ 24,9 mil\s*Total\s*US\$ 2,1 mi\s*Atualizado em 19\/11 · Mais informações/i);
+  assert.match(decTxt, /Migrar 70% do capital da V2 para a V3\s*✓ No prazo\s*Atual\s*US\$ 1,06 mi\s*Total\s*US\$ 1,41 mi\s*75%\s*Atualizado em 03\/12 · Mais informações/i);
   assert.doesNotMatch(decTxt, /carteiras|KYC/);
-  assert.match(await dec.locator(".pn-okr-ref a").getAttribute("href"), /#initiative-update-95400295$/);
+  assert.match(await dec.locator(".pn-okr-ref a").getAttribute("href"), /#initiative-update-66f4d0ab$/);
   assert.equal(await dec.locator("details.pn-okr-next").count(), 0);
+  // update de iniciativa no Linear + botão Update (só admin) → os OKRs mudam na hora, sem recarregar a página
+  await page.waitForSelector("#pjPanelNovo [data-update]:not([hidden])");
+  const decInit = env.mock.state.initiatives.find((i) => i.id === "6c76394d-fed4-4c11-8417-f77ee9f36ef6");
+  const prevUpd = decInit.lastUpdate;
+  decInit.lastUpdate = { id: "u-e2e", body: "**Update 10/12**\nKR-DEC-1 | Capital migrado | atual US$ 1,30 mi | meta US$ 1,41 mi", health: "atRisk", createdAt: "2026-12-10T15:00:00Z", url: "https://linear.app/x/activity#initiative-update-u-e2e" };
+  decInit.health = "atRisk";
+  await page.click("#pjPanelNovo [data-update]");
+  await page.waitForFunction(() => /US\$ 1,3 mi/.test(document.querySelector('#pnRun .pn-card[data-pn="decentral"] .pn-okr').innerText), null, { timeout: 15000 });
+  assert.match(await dec.locator(".pn-okr-it").innerText(), /! Em risco[\s\S]*US\$ 1,3 mi[\s\S]*92%[\s\S]*Atualizado em 10\/12/);
+  await page.waitForFunction(() => /7 OKRs/.test(document.querySelector("#pjPanelNovo [data-update-msg]").textContent), null, { timeout: 15000 });
+  decInit.lastUpdate = prevUpd; decInit.health = "onTrack";
   assert.match(await page.locator('#pnRun .pn-card[data-pn="cedente"] .pn-okr').innerText(), /Ainda sem OKR/);
   await dec.screenshot({ path: `${out}/painel-okr-decentral.png` });
   await sac.locator("details.pn-okr-next summary").click();
@@ -132,6 +143,32 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   await page.waitForFunction(() => document.getElementById("pnNoteMsg").textContent === "Comentário salvo.");
   await page.waitForFunction(() => /V3 aberta/.test(document.getElementById("pnNoteView").textContent));
   await page.locator("#pjPanelNovo").screenshot({ path: `${out}/painel-novo.png` });
+  // calendário dos projetos: linha do tempo compacta; "Expandir" abre o mês (agenda) em tela cheia
+  await page.click('.pj-sub-btn[data-pjsub="cal"]');
+  assert.match(page.url(), /#projetos-calendario$/);
+  assert.equal(await page.locator("#pjPanelCal").isVisible(), true);
+  assert.equal(await page.locator("#pjcTitle").innerText(), "Dezembro e janeiro de 2026–2027");
+  assert.deepEqual(await page.$$eval("#pjcView .cal-name b", (els) => els.map((e) => e.textContent)), ["Decentral", "Risco Sacado", "AdSense", "Risco Cedente"]);
+  assert.equal(await page.locator("#pjcView .cal-ck.cal-ms").count(), 4);
+  assert.equal(await page.locator("#pjcView .cal-ck.cal-okr").count(), 2);
+  assert.equal(await page.locator("#pjcView .cal-ck.cal-key").count(), 4);
+  assert.match(await page.locator("#pjcView .cal-ck.cal-key", { hasText: "Nova oferta" }).innerText(), /16\/12 · Data-chave Nova oferta \(pool\)/i);
+  assert.match(await page.locator("#pjcView .cal-ck.cal-okr").first().innerText(), /31\/01\/27 · OKR Integrar com o CRM da Mynd via API · ✓ No prazo/i);
+  assert.match(await page.locator("#pjcView .cal-span").first().innerText(), /Migração V2 → V3/);
+  await page.locator("#pjcBox").screenshot({ path: `${out}/painel-calendario.png` });
+  await page.click("#pjcExpand");
+  assert.equal(await page.locator("#pjcBox.expanded #pjcView.cal-month").count(), 1);
+  assert.equal(await page.locator("#pjcTitle").innerText(), "Dezembro de 2026");
+  assert.match(await page.locator("#pjcView .cal-ev.cal-key", { hasText: "Nova oferta" }).innerText(), /Data-chave · Decentral\s*Nova oferta \(pool\)/);
+  await page.screenshot({ path: `${out}/painel-calendario-mes.png` });
+  await page.click("#pjcNext");
+  assert.equal(await page.locator("#pjcTitle").innerText(), "Janeiro de 2027");
+  assert.equal(await page.locator("#pjcView .cal-ev.cal-okr").count(), 2);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("#pjcBox.expanded").count(), 0);
+  assert.equal(await page.locator("#pjcView.cal-grid").count(), 1, "recolher volta para a linha do tempo");
+  // o calendário do Roadmap continua independente
+  assert.equal(await page.locator("#calView .cal-name").count(), 3);
   // metodologia
   await page.click('.pj-sub-btn[data-pjsub="metodo"]');
   assert.match(page.url(), /#projetos-metodologia$/);

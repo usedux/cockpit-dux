@@ -145,6 +145,23 @@ test("webhook: evento irrelevante é ignorado; evento de Issue atualiza o cockpi
   assert.equal(same.unchanged, true);
 });
 
+test("webhook: update de iniciativa regrava os OKRs (bloco okr:data) com o número da linha do KR", async () => {
+  const init = env.mock.state.initiatives.find((i) => i.id === "6c76394d-fed4-4c11-8417-f77ee9f36ef6");
+  const before = init.lastUpdate;
+  init.lastUpdate = { id: "u-teste", body: "**Update 10/12**\n\nKR-DEC-1 | Capital migrado V2 → V3 | atual US$ 1,30 mi | meta US$ 1,41 mi", health: "onTrack", createdAt: "2026-12-10T15:00:00Z", url: "https://linear.app/x/activity#initiative-update-u-teste" };
+  const r = await hook({ type: "InitiativeUpdate", action: "create", webhookTimestamp: Date.now() });
+  assert.equal(r.status, 202);
+  const live = await (await call(env.base, "/api/live", { cookie: ana })).json();
+  const data = JSON.parse(live.blocks["okr:data"].replace(/^<script[^>]*>|<\/script>$/g, ""));
+  const dec = data.projects.decentral[0];
+  assert.deepEqual([dec.cur, dec.total, dec.pct, dec.ref], ["US$ 1,3 mi", "US$ 1,41 mi", 92.2, "2026-12-10"]);
+  assert.equal(data.projects.sacado.length, 4);
+  // a página já sai do servidor com os OKRs novos (primeira pintura sem dado velho)
+  const page = await (await call(env.base, "/", { cookie: ana })).text();
+  assert.match(page, /<!-- LIVE:okr:data:start -->\n<script id="okrData" type="application\/json">\{"asOf"[^<]*"US\$ 1,3 mi"/);
+  init.lastUpdate = before;
+});
+
 test("refresh/closing: só cron (Bearer) ou admin", async () => {
   for (const path of ["/api/refresh", "/api/closing"]) {
     assert.equal((await call(env.base, path)).status, 401);
@@ -180,7 +197,8 @@ test("build: HTML de produção sem referências ao claude.ai, histórico zerado
   // o Artifact (fonte) continua apontando para o artifact do Product Library
   assert.match(src, /https:\/\/claude\.ai\/artifact\/8qicoqcWa8FuthABHjohgE/);
   assert.match(html, /<script id="weekHistoryData" type="application\/json">\[\]<\/script>/);
-  assert.equal(liveMarkerNames(html).length, 25); // 4 projetos × 6 seções (status, milestones, blockers, update, areas, next-milestones) + carimbo
+  assert.equal(liveMarkerNames(html).length, 26); // 4 projetos × 6 seções (status, milestones, blockers, update, areas, next-milestones) + carimbo + OKRs (okr:data)
+  assert.ok(liveMarkerNames(html).includes("okr:data"));
   const filled = applyLiveBlocks(html, { "anti-sacado:update": "<span>TESTE</span>" });
   assert.match(filled, /LIVE:anti-sacado:update:start -->\n<span>TESTE<\/span>\n<!-- LIVE:anti-sacado:update:end/);
 });

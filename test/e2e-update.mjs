@@ -32,17 +32,17 @@ await page.route("**/api/refresh", async (r) => {
 });
 await page.goto(env.base + "/#projetos-old", { waitUntil: "domcontentloaded" });
 await page.waitForFunction(() => [...document.querySelectorAll("[data-update]")].every((b) => !b.hidden), null, { timeout: 15000 });
-assert.equal(await page.locator("[data-update]").count(), 2, "um botão no painel e um no Upstream");
+assert.equal(await page.locator("[data-update]").count(), 3, "um botão no Painel antigo (Old), um na Atual e um no Upstream");
 const startNavs = navs;
 
 // 1) painel de projetos: sucesso
-await page.click("#page-projects [data-update]");
-assert.match(await page.locator("#page-projects [data-update] .lbl").textContent(), /Atualizando/);
-await page.waitForFunction(() => /Atualizado agora/.test(document.querySelector("#page-projects [data-update-msg]").textContent), null, { timeout: 10000 });
-const okMsg = await page.locator("#page-projects [data-update-msg]").textContent();
+await page.click("#pjPanelAtual [data-update]");
+assert.match(await page.locator("#pjPanelAtual [data-update] .lbl").textContent(), /Atualizando/);
+await page.waitForFunction(() => /Atualizado agora/.test(document.querySelector("#pjPanelAtual [data-update-msg]").textContent), null, { timeout: 10000 });
+const okMsg = await page.locator("#pjPanelAtual [data-update-msg]").textContent();
 assert.match(okMsg, /52 tasks dos projetos, 9 no Upstream/);
-assert.match(await page.locator("#page-projects [data-update] .lbl").textContent(), /^Update$/);
-await page.locator("#page-projects .section-head").screenshot({ path: process.argv[2] || "/tmp/update-head.png" });
+assert.match(await page.locator("#pjPanelAtual [data-update] .lbl").textContent(), /^Update$/);
+await page.locator("#pjPanelAtual .section-head").screenshot({ path: process.argv[2] || "/tmp/update-head.png" });
 
 // 2) Upstream (aba admin): erro mostra o motivo e reabilita o botão
 mode = "err";

@@ -211,6 +211,7 @@
   .update-btn.busy{cursor:progress; opacity:.75;}
   .update-btn.busy .ic{animation:upd-spin 1s linear infinite;}
   .update-msg{font-size:11px; color:var(--ink-faint); font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace;}
+  .pn-upd{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;} .pn-upd:has(.update-btn[hidden]):not(:has(.update-msg:not(:empty))){display:none;}
   .update-msg.ok{color:var(--st-done);} .update-msg.err{color:var(--blk-ext);}
   @keyframes upd-spin{to{transform:rotate(360deg);}}
   @media (prefers-reduced-motion: reduce){ .update-btn.busy .ic{animation:none;} }
@@ -1054,6 +1055,12 @@
   .pn-okr-bar{height:8px; border-radius:99px; background:var(--surface-muted); border:1px solid var(--line); overflow:hidden;}
   .pn-okr-bar i{display:block; height:100%; border-radius:99px; background:var(--st-progress); min-width:0;}
   .pn-okr-it.done .pn-okr-bar i{background:var(--st-done);}
+  .pn-okr-pct{position:relative; height:14px; margin-top:-3px;}
+  .pn-okr-pct span{position:absolute; top:0; transform:translateX(-50%); font:600 10.5px "Roboto Mono",monospace; color:var(--st-progress); white-space:nowrap;}
+  .pn-okr-pct span::before{content:""; position:absolute; left:50%; top:-3px; width:1px; height:3px; background:currentColor;}
+  .pn-okr-pct span.start{transform:none;} .pn-okr-pct span.start::before{left:0;}
+  .pn-okr-pct span.end{transform:translateX(-100%);} .pn-okr-pct span.end::before{left:auto; right:0;}
+  .pn-okr-it.done .pn-okr-pct span{color:var(--st-done);}
   .pn-okr-ref{font-size:11px; color:var(--ink-faint);}
   .pn-okr-ref a{color:var(--st-progress); font-weight:600;}
   details.pn-okr-next > summary{cursor:pointer; font-size:12px; font-weight:700; color:var(--ink-soft); padding:2px 0;}
@@ -1176,6 +1183,13 @@
   .cal-ck span{position:absolute; left:50%; top:50%; transform:translate(11px,-50%); font-size:11.5px; font-weight:600; color:var(--ink); white-space:nowrap; background:var(--surface); padding:0 4px; border-radius:4px; line-height:1.4;}
   .cal-ck span em{font-style:normal; font-weight:700; color:var(--hc); white-space:nowrap;}
   .cal-ck.left span{transform:translate(calc(-100% - 11px),-50%);}
+  .cal-ck.cal-okr i{transform:none; border-radius:50%;}
+  .cal-ck.cal-key i{transform:none; border-radius:2px; background:var(--cc); box-shadow:0 0 0 1.5px var(--cc);}
+  .cal-ck span u{text-decoration:none; font:700 10px "Roboto Mono",ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); margin-right:2px;}
+  .cal-ev.cal-key{--hc:var(--cc); --hcs:var(--ccs);}
+  .cal-legend .lg-kind{display:inline-block; width:11px; height:11px; margin-right:7px; vertical-align:-1px; background:var(--st-done); border:2px solid var(--surface); box-shadow:0 0 0 1.5px var(--st-done);}
+  .cal-legend .lg-ms{transform:rotate(45deg);} .cal-legend .lg-okr{border-radius:50%;}
+  .cal-legend .lg-key{border-radius:2px; background:var(--st-priorized); box-shadow:0 0 0 1.5px var(--st-priorized);}
   /* mês (quadrado) */
   .cal-month{min-width:820px;}
   .cal-dow{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); border-bottom:1px solid var(--line-strong);}
@@ -1416,6 +1430,7 @@
 <div class="subtabs-row pj-subtabs">
   <div class="subtabs" role="tablist" aria-label="Versões do Painel de Projetos">
     <button type="button" class="subtab-btn pj-sub-btn active" role="tab" data-pjsub="atual" aria-selected="true">Atual</button>
+    <button type="button" class="subtab-btn pj-sub-btn" role="tab" data-pjsub="cal" aria-selected="false">Calendário</button>
     <button type="button" class="subtab-btn pj-sub-btn" role="tab" data-pjsub="metodo" aria-selected="false">Metodologia</button>
     <button type="button" class="subtab-btn pj-sub-btn pj-old-btn" role="tab" data-pjsub="old" aria-selected="false" id="pjOldBtn" hidden title="Versão antiga do Painel (ao vivo do Linear). Só o admin vê esta aba."><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Old</button>
   </div>
@@ -1815,6 +1830,7 @@
     <h2>O que está em andamento na DUX</h2>
     <p>Uma visão simples dos projetos: em que fase cada um está, o que andou na semana e o que vem a seguir. Clique num milestone para ver as tarefas.</p>
     <p class="pn-src" id="pnSrc"></p>
+    <div class="pn-upd"><button type="button" class="update-btn" data-update hidden title="Forçar agora a leitura do Linear (projetos e OKRs)"><span class="ic" aria-hidden="true">↻</span><span class="lbl">Update</span></button><span class="update-msg" data-update-msg role="status" aria-live="polite"></span></div>
   </div>
   <div class="pn-legend" aria-label="O que cada status quer dizer">
     <span><span class="upd-health ok">✓ No prazo</span> o time marcou no Linear que o projeto anda dentro do combinado</span>
@@ -1870,8 +1886,47 @@
   <script id="pnData" type="application/json">{"asOf": "2026-12-01", "weeks": {"prev": "16 a 20/11", "last": "23 a 27/11", "now": "30/11 a 04/12 (até 02/12)"}, "projects": [{"key": "sacado", "name": "Risco Sacado", "what": "Antecipação para fornecedores de grandes parceiros: o parceiro confirma a nota e o fornecedor recebe antes.", "stage": "Piloto com a Mynd", "health": "on", "healthDate": "30/11", "people": ["Luma", "Thiago", "Felipe", "Lucas Henning"], "areas": ["Operações", "Financeiro", "Comercial", "Jurídico"], "ms": [{"name": "Piloto Risco Sacado - Cliente 1", "plain": "Colocar o fluxo self-service do Risco Sacado no ar com o primeiro parceiro (Mynd).", "pct": 81, "target": "2026-09-28", "doing": [{"t": "Mapear fluxo operacional do Risco Sacado (cadastro de fornecedor até operação no dia a dia)", "w": "Lucas Albino"}, {"t": "Separar ambientes de produção e QA/desenvolvimento", "w": "Zaidan"}, {"t": "Adicionar ícone de inbox/notificação de mudança de etapa para o fornecedor", "w": "Zaidan"}], "test": [], "todo": [{"t": "Definir plano de expansão gradual do Risco Sacado", "w": "Lucas Henning"}, {"t": "Revisar as regras de negócio do produto Risco Sacado", "w": "Lucas Henning"}], "done": [{"t": "Validar a atualização no ambiente de teste e o Portal DUX no ambiente de teste", "w": "Lucas Henning"}, {"t": "Agendar demo da plataforma com o Walter (Mynd) e pedir indicação de fornecedor", "w": "Luiz"}, {"t": "Revisar remetente das réguas de comunicação", "w": "Lucas Henning"}, {"t": "Estabelecer ponto de contato com a Base e o parceiro (Mynd) e pedir checklist de documentos e pagamento", "w": "Luiz"}, {"t": "Estrutura de política de privacidade, termos de uso e cookies validada", "w": "Thiago"}, {"t": "Encaminhar minuta de contrato entre DUX e parceiros (Mynd)", "w": "Thiago"}, {"t": "Revisão do manual do produto (HTML) para o cliente", "w": "Felipe"}, {"t": "Configurar suporte comercial via WhatsApp - Risco Sacado", "w": "Luma"}, {"t": "Atualização do Figma com a jornada mais recente", "w": "Lucas Henning"}, {"t": "Permitir que fornecedor edite cadastro de e-mail", "w": "Zaidan"}, {"t": "Dar visibilidade ao fornecedor sobre pendências", "w": "Zaidan"}, {"t": "Implementação da régua de comunicação transacional - Email (Risco Sacado)", "w": "Zaidan"}, {"t": "Melhorar visão do parceiro para gestão de operações", "w": "Zaidan"}, {"t": "Criar visão do parceiro controle", "w": "Zaidan"}, {"t": "Definir prazo de assinatura do contrato - D4Sign", "w": "Lucas Henning"}, {"t": "Liberar suporte@sejaanti.com.br para Luma", "w": "Zaidan"}, {"t": "Concepção da régua de comunicação transacional - Email (Risco Sacado)", "w": "Lucas Henning"}]}, {"name": "Validar as primeiras 20 operações na plataforma", "plain": "Checkpoint do piloto: 20 operações reais pela plataforma em até 15 dias.", "pct": 0, "target": "2026-11-30", "doing": [], "test": [], "todo": [], "done": []}, {"name": "Plano de expansão", "plain": "Expandir aos poucos dentro da Mynd e trazer outros parceiros.", "pct": 0, "target": "2026-12-01", "doing": [], "test": [], "todo": [{"t": "Marcar a reunião técnica da API e levar os pedidos do Walter ao time", "w": "Luma"}, {"t": "Definir o tamanho da carteira de clientes da Mynd a absorver e o limite de valor por operação", "w": "Thiago"}, {"t": "Retomar o limite global dos produtos e os benefícios das operações com a Mynd (15/12)", "w": "Thiago"}, {"t": "Montar a projeção de faturamento do Risco Sacado com a Mynd para os próximos 3 meses", "w": "Lucas Henning"}], "done": []}], "nums": {"last": 4, "now": 0, "doing": 6}, "last": "O piloto com a Mynd saiu do papel: a primeira operação de Risco Sacado entrou em 27/11, ainda conduzida à mão e com taxa negociada fora da plataforma (4,8%). Foram ao ar os campos que a Mynd pediu no cadastro de fornecedores e as camadas internas de aprovação da Mynd.", "now": "O foco passou de construir para padronizar: três faixas de taxa fixa no lugar da negociação por operação, aprovação de cadastro com pendência (sem liberar operação até resolver) e a projeção de faturamento da Mynd para os próximos 3 meses. O milestone das 20 operações (30/11) segue em 0% no Linear.", "tl": "Zaidan", "bo": null}, {"key": "decentral", "name": "Decentral", "what": "Plataforma onde investidores aplicam e recebem rendimento; o capital captado financia as operações.", "stage": "Lançamento da V3", "health": "on", "healthDate": "30/11", "people": ["João Filipe", "Fred", "Lucas Henning"], "areas": ["Operações", "Marketing", "Financeiro", "Jurídico", "Comercial"], "ms": [{"name": "Liberação V3 - Decentral", "plain": "Deixar a nova versão da plataforma (V3) pronta para operar.", "pct": 94, "target": null, "doing": [{"t": "Definir a previsibilidade de novas ofertas para dezembro e o planejamento trimestral", "w": "Fred"}], "test": [], "todo": [{"t": "Contrato novo Hydration", "w": "Lucas Albino"}], "done": [{"t": "Revisão geral de UI/UX da aplicação", "w": "Lucas Henning"}, {"t": "Revisão dos termos de uso de aportes", "w": "Lucas Albino"}, {"t": "Ajustar os termos de uso para funcionarem por oferta", "w": "Lucas Albino"}, {"t": "Go-live Produção: Banco de dados (migrations, chains, pools e admin)", "w": "Hyago"}, {"t": "Go-live Produção: Infra (environments, domínio prod, lockscreen e variáveis de ambiente)", "w": "Hyago"}, {"t": "Go-live Produção: Deploy dos contratos Deposit + Payout (Base, Polygon, ETH)", "w": "Hyago"}, {"t": "Go-live Produção: Safes multisig por chain (Deposit, Yield, Payout, Guardian)", "w": "João Pena"}, {"t": "Atualizar as duas pools, a para novas posições e para posições migradas", "w": "Hyago"}, {"t": "Contratação Sumsub", "w": "Lucas Albino"}, {"t": "Exibir nas pools o valor total disponível e o valor já ocupado", "w": "Hyago"}, {"t": "Exibir a data de fechamento e o período das janelas de novas pools", "w": "Hyago"}, {"t": "Auto-renovação por padrão na assinatura do contrato, com pagamento automático dos yields", "w": "Hyago"}, {"t": "Enviar documento do jurídico à equipe Sumsub para assinatura do contrato e liberação do ambiente de produção", "w": "Thiago"}, {"t": "Criar painel de controle financeiro do Decentral / Hydration", "w": "Fred"}, {"t": "Exibir data/hora da última atualização e da próxima execução nos dados financeiros atualizados por rotina (cron)", "w": "Hyago"}, {"t": "Benchmark de Melhoria de Design e Experiência", "w": "Lucas Albino"}, {"t": "Criar documentação/tutorial de como funciona a movimentação financeira", "w": "Hyago"}, {"t": "Dados de controle financeiro da V3 por chain e consolidado", "w": "Hyago"}, {"t": "Relatório Fact Finance atualizado para o modelo V3", "w": "Hyago"}, {"t": "Bloquear código de indicação próprio ou inválido", "w": "Hyago"}, {"t": "Corrigir falhas intermitentes na aprovação do depósito", "w": "Hyago"}, {"t": "Rever experiência tela de transações para adicionar status, e botão retry de cada linha", "w": "Hyago"}, {"t": "Criação de Board de Migração de V2 para V3", "w": "Hyago"}, {"t": "Script de migração legada + ajustes na aplicação", "w": "Hyago"}, {"t": "Preço definido para a saída via suporte", "w": "Lucas Albino"}, {"t": "Issues Financeiro", "w": "Lucas Albino"}, {"t": "Issues MKT", "w": "Hyago"}, {"t": "Estimativa de esforço da migração legada (v2 → v3)", "w": "Hyago"}]}, {"name": "Lançamento privado", "plain": "Levar a V3 primeiro aos investidores atuais (conversas 1:1, indicadores, e-mails).", "pct": 63, "target": "2026-12-04", "doing": [{"t": "Realizar as reuniões 1:1 com os maiores investidores", "w": "Lucas Albino"}], "test": [], "todo": [{"t": "Idealizar reuniões (AMA/Live) para grupos e indicações", "w": "Lucas Albino"}, {"t": "Definir o comissionamento e apresentar a V3 aos indicadores", "w": "Lucas Albino"}, {"t": "[Mura] Levantar na pesquisa dos LPs o canal preferido de comunicação", "w": "Lucas Albino"}], "done": [{"t": "Definir linhas editoriais e calendário de conteúdo (X e LinkedIn)", "w": "João Filipe"}, {"t": "Montar o pacote do investidor (apresentação, wiki, simulador e vídeo)", "w": "Lucas Albino"}, {"t": "Estruturar a estratégia comunicação para clientes da plataforma legacy (V2 → V3)", "w": "João Filipe"}, {"t": "Montar o bot e a operação de suporte da V3", "w": "Lucas Albino"}, {"t": "Atualizar a wiki externa do Decentral com as novas regras de ofertas e datas", "w": "João Filipe"}, {"t": "Atualizar a wiki interna do Decentral com o plano de migração V2 → V3", "w": "Lucas Albino"}]}, {"name": "Lançamento público", "plain": "Abrir a V3 para todos, com comunicação em todos os canais.", "pct": 47, "target": "2026-12-15", "doing": [{"t": "Exibir mensagem quando o KYC/KYB for aprovado, liberando outros investimentos", "w": "Hyago"}], "test": [{"t": "Tela no domínio da V2 avisando a migração para a V3, com link para a nova plataforma", "w": "Hyago"}], "todo": [{"t": "Atualizar site público da Decentral (usedecentral.com)", "w": "Lucas Albino"}, {"t": "Produzir o vídeo de lançamento e o design dos posts", "w": "Rodrigo"}, {"t": "Idealizar promoção para grupos fechados e indicações (MGM)", "w": "JP"}, {"t": "Configurar o domínio da Wiki no endereço final", "w": "Lucas Henning"}], "done": [{"t": "Analisar o fluxo do auto-compound como próxima feature", "w": "Hyago"}, {"t": "Comunicação de abertura da migração da V3 para os investidores atuais da V2", "w": "João Filipe"}, {"t": "Liberar a V3 para todos os investidores (27/11)", "w": "Hyago"}]}], "nums": {"last": 17, "now": 5, "doing": 6}, "last": "Semana de maior volume de entregas da casa. A V3 foi aberta para todos os investidores em 27/11, depois de fechar KYB, correções de depósito e saldo, versão para celular, termos jurídicos e a wiki atualizada.", "now": "A migração da V2 para a V3 está em curso (cerca de 13% do volume migrado em 30/11). O auto-compound ficou pronto e aguarda a avaliação de risco; o saque emergencial e o aviso na V2 estão em teste. A estratégia para a reta final depende do quanto migrar até o checkpoint de 02/12 (prazo extra ou ofertas de rentabilidade).", "tl": "Hyago", "bo": "Lucas Albino"}, {"key": "cedente", "name": "Risco Cedente no Portal ANTI", "what": "Levar para o Portal ANTI a antecipação que o próprio cliente pede sobre seus recebíveis, hoje feita à mão pelo time comercial.", "stage": "Em desenho", "health": "on", "healthDate": "04/11", "people": ["Thiago"], "areas": ["Operações", "Marketing", "Jurídico"], "ms": [], "nums": {"last": 0, "now": 0, "doing": 0}, "noMs": "Ainda sem milestones. Há 9 tarefas mapeadas, todas a fazer: migrar o formulário de novos cedentes para o ANTI, construir o portal cedente sem mexer no piloto do Sacado, fluxo de aprovação, régua de comunicação e termos de aceite.", "last": "Sem entregas: o projeto está em desenho. As decisões de partida já estão tomadas: desenvolver em paralelo ao Sacado e lançar primeiro para os clientes mais simples (cedentes puros).", "now": "A weekly do Risco Cedente passou a acontecer às terças. O próximo passo é definir os milestones e apresentar a plataforma ao time que opera o cedente hoje.", "tl": "Zaidan", "bo": "Lucas Henning"}, {"key": "adsense", "name": "Antecipação com AdSense", "what": "Antecipar a receita que criadores e redes de canais recebem do YouTube (AdSense).", "stage": "Piloto manual com a NWB", "health": "on", "healthDate": "23/11", "people": ["João Pena", "Thiago", "Luiz", "Lucas Albino"], "areas": ["Financeiro", "Operações", "Jurídico"], "ms": [{"name": "Usar a receita do próximo mês da NWB para abater a antecipação vigente", "plain": "Fazer o dinheiro do AdSense da NWB passar por uma conta controlada (Vindux) e quitar a antecipação atual.", "pct": 18, "target": "2026-12-22", "doing": [{"t": "Montar o portal de controle da receita recebida da NWB e das projeções", "w": "Lucas Henning"}, {"t": "Pedir à NWB a inclusão do novo e-mail com permissão nos dados financeiros", "w": "Lucas Henning"}, {"t": "Trocar a conta escrow internacional pela conta da NWB na Vindux", "w": "João Pena"}, {"t": "Avançar no jurídico do AdSense (contrato e titularidade da conta do canal)", "w": "Thiago"}], "test": [], "todo": [{"t": "Criar o e-mail exclusivo para o AdSense da NWB", "w": "Lucas Albino"}, {"t": "Trocar no Google AdSense a conta de recebimento pela conta da Vindux", "w": "Lucas Henning"}, {"t": "Finalizar a abertura de conta da NWB e o acesso aos dados bancários", "w": "João Pena"}, {"t": "Desenhar o caminho do dinheiro com a Vindux, com taxas e custos", "w": "Thiago"}, {"t": "Estudar escrow e câmbio dos recebimentos (exterior x local, cripto e IOF)", "w": "Lucas Henning"}, {"t": "Criar a conta da DUX na plataforma da Vindux e rodar operações de teste", "w": "Lucas Henning"}], "done": [{"t": "Assinar o contrato com a Vindux", "w": "Luiz"}]}, {"name": "Portal de estimativa de receita (YouTube Studio)", "plain": "Estimar quanto um canal novo fatura, com o acesso dele ao YouTube Studio.", "pct": 25, "target": null, "doing": [{"t": "Portal para estimar o faturamento de novos clientes via YouTube Studio", "w": "Lucas Henning"}], "test": [], "todo": [], "done": []}], "nums": {"last": 0, "now": 2, "doing": 5}, "last": "A NWB recebeu o pagamento de outubro do Google (cerca de US$ 99 mil) e uma devolução de imposto. Com isso, o time desenhou o plano para que o dinheiro passe a cair numa conta controlada, a da Vindux.", "now": "Contrato com a Vindux assinado e e-mail central de acessos criado. Em andamento: trocar a conta de recebimento no AdSense, abrir a conta da NWB e o portal de controle da receita. A meta do milestone foi para 22/12, e começou um portal para estimar a receita de canais novos.", "tl": null, "bo": "Lucas Henning"}], "paused": [{"key": "banking", "name": "Anti Banking (app)", "what": "App da ANTI com abertura de conta bancária.", "why": "Congelado desde 28/10 por causa do banco liquidante. O time busca um novo parceiro e aproveita a pausa para repensar os objetivos do app.", "ms": [{"name": "Abertura da Primeira Conta", "plain": "Abrir a primeira conta bancária real pelo app ANTI.", "pct": 0, "target": null, "doing": [], "test": [], "todo": [{"t": "Testar API de feedback de abertura de conta (Hiperbanco)", "w": null}], "done": []}], "tl": "André", "bo": "Lucas Henning", "people": []}], "closing": {"rows": [{"name": "Decentral", "prev": 8, "last": 17, "now": 10, "doing": 6, "created": [19, 5, 5]}, {"name": "Risco Sacado", "prev": 4, "last": 4, "now": 0, "doing": 6, "created": [11, 0, 9]}, {"name": "Antecipação com AdSense", "prev": 0, "last": 0, "now": 2, "doing": 5, "created": [0, 6, 4]}, {"name": "Risco Cedente", "prev": 0, "last": 0, "now": 1, "doing": 0, "created": [0, 0, 0]}], "highlights": ["V3 da Decentral aberta para todos os investidores (27/11); a migração da V2 começou.", "Primeira operação de Risco Sacado com a Mynd (27/11), ainda manual.", "Contrato com a Vindux assinado: o AdSense da NWB ganha um caminho para o dinheiro passar por conta controlada.", "Risco Sacado trocou a negociação de taxa por operação por três faixas fixas."], "asOf": "2026-12-02"}}</script>
   <!-- Burndown do Painel (foto do Linear em 02/12/2026: tarefas dos projetos em execução, por dia, semana a semana desde 21/09). Pontos: nenhuma tarefa tem estimativa no Linear ainda. -->
   <!-- OKRs: iniciativas do Linear ligadas aos projetos (ativas e concluídas em primeiro plano; planejadas em "Próximos OKRs"). Atualizado a partir dos updates de iniciativa no Linear. -->
-  <script id="okrData" type="application/json">{"asOf":"2026-12-03","source":"Iniciativas do Linear (KRs da descrição e updates de iniciativa)","projects":{"sacado":[{"name":"Lançar o piloto","status":"completed","completedAt":"2026-12-03","pct":100,"url":"https://linear.app/wearedux/initiative/risco-sacado-lancar-piloto-5486b0ae4e56/overview","cur":"1","total":"1","unit":"piloto no ar"},{"name":"Validar as primeiras 10 operações com a Mynd","status":"active","health":null,"pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-validar-as-primeiras-10-operacoes-com-a-mynd-b27abf460d6f/overview","cur":null,"total":"10","unit":"operações"},{"name":"Integrar com o CRM da Mynd via API","status":"planned","target":"2027-01-31","pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-integrar-com-o-crm-da-mynd-via-api-3ee373d6bc84/overview","cur":"0","total":"1","unit":"integração no ar"},{"name":"Ter um segundo parceiro na fila","status":"planned","target":"2027-01-31","pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-ter-um-segundo-parceiro-na-fila-2347247c1870/overview","cur":"0","total":"1","unit":"parceiro"}],"adsense":[{"name":"Realizar a primeira operação teste","status":"active","health":null,"pct":0,"url":"https://linear.app/wearedux/initiative/adsense-realizar-a-primeira-operacao-teste-85d96aff77ad/overview","cur":"0","total":"1","unit":"operação"},{"name":"Expandir para um segundo parceiro e fechar o primeiro contrato além da NWB","status":"planned","target":null,"pct":0,"url":"https://linear.app/wearedux/initiative/adsense-expandir-para-um-segundo-parceiro-e-fechar-o-primeiro-contrato-4f1b17decc62/overview","cur":"0","total":"1","unit":"contrato"}],"decentral":[{"name":"Migrar 70% do capital da V2 para a V3","status":"active","health":"on","ref":"2026-11-19","pct":1.2,"url":"https://linear.app/wearedux/initiative/decentral-migrar-70percent-do-capital-da-v2-para-a-v3-10cf5009e39a/activity#initiative-update-95400295","cur":"US$ 24,9 mil","total":"US$ 2,1 mi","unit":""}],"cedente":[]}}</script>
+  <!-- OKRs: no site (Vercel) o servidor regrava este bloco a partir das iniciativas do Linear (webhook Initiative/InitiativeUpdate e botão Update); no Artifact vale a foto abaixo. -->
+  <div id="okrLive" hidden><!-- LIVE:okr:data:start -->
+<script id="okrData" type="application/json">{"asOf":"2026-12-03","source":"Iniciativas do Linear (KRs da descrição e updates de iniciativa)","projects":{"sacado":[{"id":"I-1","name":"Lançar o piloto","status":"completed","completedAt":"2026-12-03","pct":100,"url":"https://linear.app/wearedux/initiative/risco-sacado-lancar-piloto-5486b0ae4e56/overview","cur":"1","total":"1","unit":"piloto no ar"},{"id":"I-2","name":"Realizar as primeiras 10 operações com a Mynd","status":"active","health":null,"pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-validar-as-primeiras-10-operacoes-com-a-mynd-b27abf460d6f/overview","cur":null,"total":"10","unit":"operações"},{"id":"I-3","name":"Integrar com o CRM da Mynd via API","status":"planned","target":"2027-01-31","pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-integrar-com-o-crm-da-mynd-via-api-3ee373d6bc84/overview","cur":"0","total":"1","unit":"integração no ar"},{"id":"I-4","name":"Ter um segundo parceiro na fila","status":"planned","target":"2027-01-31","pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-ter-um-segundo-parceiro-na-fila-2347247c1870/overview","cur":"0","total":"1","unit":"parceiro"}],"adsense":[{"id":"I-6","name":"Realizar a primeira operação teste","status":"active","health":null,"pct":0,"url":"https://linear.app/wearedux/initiative/adsense-realizar-a-primeira-operacao-teste-85d96aff77ad/overview","cur":"0","total":"1","unit":"operação"},{"id":"I-7","name":"Expandir para um segundo parceiro e fechar o primeiro contrato além da NWB","status":"planned","target":null,"pct":0,"url":"https://linear.app/wearedux/initiative/adsense-expandir-para-um-segundo-parceiro-e-fechar-o-primeiro-contrato-4f1b17decc62/overview","cur":"0","total":"1","unit":"contrato"}],"decentral":[{"id":"I-5","name":"Migrar 70% do capital da V2 para a V3","status":"active","health":"on","ref":"2026-12-03","pct":75.5,"url":"https://linear.app/wearedux/initiative/decentral-migrar-70percent-do-capital-da-v2-para-a-v3-10cf5009e39a/activity#initiative-update-66f4d0ab","cur":"US$ 1,06 mi","total":"US$ 1,41 mi","unit":"","lastUpdateId":"66f4d0ab-850b-48ab-bf9d-1798df051378"}],"cedente":[]},"note":"Atualizado a partir dos updates de iniciativa do Linear. Por iniciativa: id (I-n), status, health, ref (data do update: a do título, se houver; senão a de publicação), cur/total/unit, pct (0-100, quanto do total), url (último update) e lastUpdateId (último update já lido)."}</script>
+<!-- LIVE:okr:data:end --></div>
   <script id="pnBurnData" type="application/json">{"asOf":"2026-12-02","total":{"name":"Total","color":"#2a78d6"},"projects":[{"key":"decentral","name":"Decentral","color":"#eda100"},{"key":"sacado","name":"Risco Sacado","color":"#1baf7a"},{"key":"adsense","name":"Antecipação com AdSense","color":"#b03a86"},{"key":"cedente","name":"Risco Cedente","color":"#7a5bd1"}],"points":false,"weeks":[{"mon":"2026-09-21","label":"21 a 25/09","open":{"decentral":[1,10,20,22,24],"sacado":[5,11,7,7,8],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":0,"sacado":4,"adsense":0,"cedente":0},"novas":{"decentral":24,"sacado":10,"adsense":0,"cedente":0},"entregues":{"decentral":0,"sacado":5,"adsense":0,"cedente":0}},{"mon":"2026-09-28","label":"28/09 a 02/10","open":{"decentral":[24,24,24,24,24],"sacado":[14,14,19,19,19],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":24,"sacado":8,"adsense":0,"cedente":0},"novas":{"decentral":0,"sacado":15,"adsense":0,"cedente":0},"entregues":{"decentral":0,"sacado":3,"adsense":0,"cedente":0}},{"mon":"2026-10-05","label":"05 a 09/10","open":{"decentral":[19,19,19,19,17],"sacado":[22,22,20,20,20],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":24,"sacado":19,"adsense":0,"cedente":0},"novas":{"decentral":1,"sacado":5,"adsense":0,"cedente":0},"entregues":{"decentral":8,"sacado":4,"adsense":0,"cedente":0}},{"mon":"2026-10-12","label":"12 a 16/10","open":{"decentral":[17,17,17,17,11],"sacado":[20,20,20,20,20],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":17,"sacado":20,"adsense":0,"cedente":0},"novas":{"decentral":0,"sacado":0,"adsense":0,"cedente":0},"entregues":{"decentral":6,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-10-19","label":"19 a 23/10","open":{"decentral":[10,10,14,15,14],"sacado":[20,20,20,20,20],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":11,"sacado":20,"adsense":0,"cedente":0},"novas":{"decentral":7,"sacado":0,"adsense":0,"cedente":0},"entregues":{"decentral":3,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-10-26","label":"26 a 30/10","open":{"decentral":[14,24,24,26,26],"sacado":[26,26,25,24,24],"adsense":[0,0,6,6,6],"cedente":[0,0,0,0,0]},"start":{"decentral":14,"sacado":20,"adsense":0,"cedente":0},"novas":{"decentral":13,"sacado":6,"adsense":6,"cedente":0},"entregues":{"decentral":1,"sacado":2,"adsense":0,"cedente":0}},{"mon":"2026-11-02","label":"02 a 06/11","open":{"decentral":[26,26,32,32,32],"sacado":[24,24,24,24,24],"adsense":[6,6,6,6,6],"cedente":[0,0,9,9,9]},"start":{"decentral":26,"sacado":24,"adsense":6,"cedente":0},"novas":{"decentral":15,"sacado":0,"adsense":0,"cedente":9},"entregues":{"decentral":3,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-11-09","label":"09 a 13/11","open":{"decentral":[29,29,27,27,32],"sacado":[24,24,24,24,24],"adsense":[6,6,6,6,6],"cedente":[9,9,9,9,9]},"start":{"decentral":32,"sacado":24,"adsense":6,"cedente":9},"novas":{"decentral":14,"sacado":0,"adsense":0,"cedente":0},"entregues":{"decentral":14,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-11-16","label":"16 a 20/11","open":{"decentral":[30,29,39,39,39],"sacado":[31,31,31,31,31],"adsense":[6,6,6,6,6],"cedente":[9,9,9,9,9]},"start":{"decentral":32,"sacado":24,"adsense":6,"cedente":9},"novas":{"decentral":19,"sacado":11,"adsense":0,"cedente":0},"entregues":{"decentral":8,"sacado":4,"adsense":0,"cedente":0}},{"mon":"2026-11-23","label":"23 a 27/11","open":{"decentral":[24,24,24,27,27],"sacado":[31,27,27,27,27],"adsense":[12,12,12,12,12],"cedente":[9,9,9,9,9]},"start":{"decentral":39,"sacado":31,"adsense":6,"cedente":9},"novas":{"decentral":5,"sacado":0,"adsense":6,"cedente":0},"entregues":{"decentral":17,"sacado":4,"adsense":0,"cedente":0}},{"mon":"2026-11-30","label":"30/11 a 04/12","open":{"decentral":[23,22,22,null,null],"sacado":[34,36,36,null,null],"adsense":[13,13,13,null,null],"cedente":[9,8,8,null,null]},"start":{"decentral":27,"sacado":27,"adsense":12,"cedente":9},"novas":{"decentral":5,"sacado":9,"adsense":4,"cedente":0},"entregues":{"decentral":10,"sacado":0,"adsense":2,"cedente":1}}]}</script>
+</div>
+
+<div id="pjPanelCal" role="tabpanel" hidden>
+  <div class="pn-head">
+    <h2>Calendário dos projetos: datas e metas</h2>
+    <p>As datas que importam nos projetos em execução, num lugar só: entregas internas (milestones), prazos dos OKRs e datas-chave como lançamentos, fechamentos e novas ofertas. Use "Expandir" para ver o mês inteiro, como numa agenda.</p>
+  </div>
+  <section class="cal-box" id="pjcBox" aria-label="Calendário dos projetos">
+    <div class="cal-bar">
+      <button type="button" class="tools-action-btn" id="pjcPrev" aria-label="Período anterior">←</button>
+      <div class="cal-title" id="pjcTitle" aria-live="polite"></div>
+      <button type="button" class="tools-action-btn" id="pjcNext" aria-label="Próximo período">→</button>
+      <button type="button" class="tools-action-btn" id="pjcToday">Hoje</button>
+      <span class="sp"></span>
+      <div class="cal-seg" role="group" aria-label="Visualização">
+        <button type="button" data-calview="linha" aria-pressed="true">Linha do tempo</button>
+        <button type="button" data-calview="mes" aria-pressed="false">Mês</button>
+      </div>
+      <button type="button" class="tools-action-btn" id="pjcExpand" aria-pressed="false">Expandir</button>
+    </div>
+    <div class="cal-scroll"><div id="pjcView" role="group" aria-label="Calendário dos projetos"></div></div>
+    <div class="cal-legend" aria-label="Legenda">
+      <span><i class="lg-kind lg-ms"></i>Milestone (entrega interna; a cor mostra o status)</span>
+      <span><i class="lg-kind lg-okr"></i>OKR (prazo do objetivo)</span>
+      <span><i class="lg-kind lg-key"></i>Data-chave (lançamento, fechamento, oferta; na cor do projeto)</span>
+      <span><i class="lg-dash"></i>Período</span>
+      <span><i class="lg-hoje"></i>Hoje</span>
+    </div>
+    <dl class="cal-status" aria-label="O que cada status quer dizer">
+      <div><dt><span class="cal-chip cal-h-on">✓ No prazo</span></dt><dd>A data ainda não chegou e o andamento acompanha.</dd></div>
+      <div><dt><span class="cal-chip cal-h-risk">! Em risco</span></dt><dd>Faltam 7 dias ou menos e menos da metade está feita.</dd></div>
+      <div><dt><span class="cal-chip cal-h-off">✕ Atrasado</span></dt><dd>A data passou e não foi concluído.</dd></div>
+      <div><dt><span class="cal-chip cal-h-done">✓ Concluído</span></dt><dd>100% feito no Linear.</dd></div>
+    </dl>
+    <p class="cal-note" id="pjcNote"></p>
+  </section>
 </div>
 
 <div id="pjPanelMetodo" role="tabpanel" hidden>
@@ -3290,76 +3345,66 @@
 </script>
 
 <script>
-  // Calendário de Produtos: linha do tempo (padrão) ou mês, períodos tracejados e marcos do Linear coloridos pela saúde.
-  (function(){
-    // Foto do Linear em 01/12/2026 (projetos "PORTAL ANTI - WEB Sacado", "WEB Decentral" e "Adsense - Antecipação Baseada
-    // em Adsense"). Datas AAAA-MM-DD, fim inclusivo. O período do AdSense vai do início do projeto (28/10) à meta do marco
-    // da NWB (22/12; era 26/11). Os marcos da Decentral mudaram de data no Linear em 30/11 (privado 04/12, público 15/12).
-    var AS_OF = '2026-12-01';
-    var PRODUCTS = [
-      { id:'sacado', name:'Risco Sacado', sub:'Piloto na plataforma', cc:'var(--st-progress)', ccs:'var(--st-progress-soft)',
-        period:{ label:'Piloto: 20 operações em 15 dias', start:'2026-11-16', end:'2026-11-30' },
-        milestones:[
-          { name:'Piloto Risco Sacado- Cliente 1', date:'2026-09-28', progress:81 },
-          { name:'Validar as primeiras 20 operações na plataforma', date:'2026-11-30', progress:0 },
-          { name:'Plano de expansão', date:'2026-12-01', progress:0 } ] },
-      { id:'decentral', name:'Decentral', sub:'Lançamento da V3', cc:'var(--st-priorized)', ccs:'var(--st-priorized-soft)',
-        period:{ label:'V3: migração e reuniões (3 semanas)', start:'2026-11-16', end:'2026-12-06' },
-        milestones:[
-          { name:'Lançamento privado', date:'2026-12-04', progress:63 },
-          { name:'Lançamento público', date:'2026-12-15', progress:47 },
-          { name:'Liberação V3 - Decentral', date:null, progress:94 } ] },
-      { id:'adsense', name:'AdSense', sub:'Piloto manual com a NWB', cc:'var(--cal-ads)', ccs:'var(--cal-ads-soft)',
-        period:{ label:'Piloto NWB: receita do mês abate a antecipação', start:'2026-10-28', end:'2026-12-22' },
-        milestones:[
-          { name:'Usar a receita do próximo mês da NWB para abater a antecipação vigente', date:'2026-12-22', progress:18 },
-          { name:'Portal de estimativa de receita (YouTube Studio)', date:null, progress:25 } ] }
-    ];
+  // Calendário (Roadmap de Produtos e Painel de Projetos): linha do tempo (padrão) ou mês, períodos tracejados e
+  // eventos por produto. Tipos de evento: 'ms' (milestone, cor pela saúde), 'okr' (prazo de iniciativa) e 'key' (data-chave,
+  // cor do produto). cfg: { p: prefixo dos ids, products, asOf, note, store: chave do localStorage, kinds: mostra o tipo
+  // no mês, expandMonth: "Expandir" abre o mês em tela cheia }.
+  window.__mkCal = function(cfg){
+    var P = cfg.p, PRODUCTS = cfg.products, AS_OF = cfg.asOf;
+    var BOX = document.getElementById(P + 'Box'); if (!BOX) return;
     // Status em português simples (no Linear: On track, At risk, Off track, Completed), com ícone para não depender só da cor.
     var HLABEL = { on:'No prazo', risk:'Em risco', off:'Atrasado', done:'Concluído', none:'Sem data' };
     var HICON = { on:'✓', risk:'!', off:'✕', done:'✓', none:'–' };
+    var KLABEL = { ms:'Milestone', okr:'OKR', key:'Data-chave' };
     function hl(h){ return HICON[h] + ' ' + HLABEL[h]; }
     var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
     var DIAS = ['D','S','T','Q','Q','S','S'];
     var DOW = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
     var DAY = 86400000;
-    function $(id){ return document.getElementById(id); }
+    function $(id){ return document.getElementById(P + id); }
     function ymd(str){ var p = str.split('-'); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
     function todayBRT(){
       var parts = new Intl.DateTimeFormat('en-CA', { timeZone:'America/Sao_Paulo', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
       var g = {}; parts.forEach(function(p){ g[p.type] = p.value; });
       return Date.UTC(+g.year, +g.month-1, +g.day);
     }
-    function fmt(ms){ var d = new Date(ms); return ('0'+d.getUTCDate()).slice(-2) + '/' + ('0'+(d.getUTCMonth()+1)).slice(-2); }
+    function fmt(ms){ var d = new Date(ms); return ('0'+d.getUTCDate()).slice(-2) + '/' + ('0'+(d.getUTCMonth()+1)).slice(-2) + (d.getUTCFullYear() !== new Date(today).getUTCFullYear() ? '/' + String(d.getUTCFullYear()).slice(2) : ''); }
     function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
     function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     var today = todayBRT();
     var t0 = new Date(today);
     var view = { y: t0.getUTCFullYear(), m: t0.getUTCMonth() };
-    var mode = 'linha';
+    var mode = 'linha', before = null;
 
-    // Saúde do marco: Completed = 100%; Off track = a data-alvo passou sem concluir; At risk = faltam 7 dias ou menos
-    // e o progresso está abaixo de 50%; On track = o resto. Sem data-alvo, fica "Sem data" (não aparece no calendário).
+    // Saúde: Concluído = 100% (ou marcado como feito); Atrasado = a data passou sem concluir; Em risco = faltam 7 dias ou
+    // menos e o progresso está abaixo de 50% (ou a saúde veio do Linear); No prazo = o resto. Data-chave não tem saúde.
     function health(m){
-      if (m.health) return m.health;
-      if (m.progress >= 100) return 'done';
+      if (m.kind === 'key') return null;
+      if (m.done || (m.progress || 0) >= 100) return 'done';
       if (!m.date) return 'none';
       var d = ymd(m.date);
       if (d < today) return 'off';
-      if ((d - today) / DAY <= 7 && m.progress < 50) return 'risk';
+      if (m.health) return m.health;
+      if (m.kind !== 'okr' && (d - today) / DAY <= 7 && (m.progress || 0) < 50) return 'risk';
       return 'on';
     }
-    function tip(p, m){ var h = health(m); return p.name + ' · ' + fmt(ymd(m.date)) + ': ' + m.name + ' (' + HLABEL[h] + ', ' + m.progress + '% concluído)'; }
+    function tip(p, m){
+      var h = health(m), extra = h ? ' (' + HLABEL[h] + (typeof m.progress === 'number' ? ', ' + m.progress + '% concluído' : '') + ')' : '';
+      return p.name + ' · ' + fmt(ymd(m.date)) + ': ' + (cfg.kinds ? KLABEL[m.kind || 'ms'] + ' · ' : '') + m.name + extra;
+    }
+    function evClass(m){ var h = health(m); return 'cal-' + (m.kind || 'ms') + (h ? ' cal-h-' + h : ''); }
+    function evs(p){ return (p.events || []).filter(function(m){ return !!m.date; }); }
+    function per(p){ return p.periods || []; }
 
     // ---- Linha do tempo: dois meses, dias em colunas, um produto por linha ----
     function renderLine(){
       var first = Date.UTC(view.y, view.m, 1), last = Date.UTC(view.y, view.m + 2, 0);
       var n = Math.round((last - first) / DAY) + 1;
       var m2 = new Date(Date.UTC(view.y, view.m + 1, 1));
-      $('calTitle').textContent = cap(MESES[view.m]) + ' e ' + MESES[m2.getUTCMonth()] + ' de ' + (m2.getUTCFullYear() === view.y ? view.y : view.y + '–' + m2.getUTCFullYear());
+      $('Title').textContent = cap(MESES[view.m]) + ' e ' + MESES[m2.getUTCMonth()] + ' de ' + (m2.getUTCFullYear() === view.y ? view.y : view.y + '–' + m2.getUTCFullYear());
       var days = []; for (var i = 0; i < n; i++) days.push(first + i * DAY);
       var COLW = 17, LABEL_CH = 6.2; // largura aproximada de um dia e de um caractere, para não sobrepor rótulos
-      var rows = ['36px', '30px'], h = '<div class="cal-corner">Produto</div>', c = 2, row = 3, body = '';
+      var rows = ['36px', '30px'], h = '<div class="cal-corner">' + (cfg.corner || 'Produto') + '</div>', c = 2, row = 3, body = '';
       [0, 1].forEach(function(k){
         var ms = Date.UTC(view.y, view.m + k, 1), me = Date.UTC(view.y, view.m + k + 1, 0);
         var len = Math.round((me - ms) / DAY) + 1, md = new Date(ms);
@@ -3371,11 +3416,12 @@
         h += '<div class="cal-dh' + (wd === 0 || wd === 6 ? ' wk' : '') + (ms === today ? ' today' : '') + '" style="grid-column:' + (idx + 2) + '" aria-label="' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + '">' + DIAS[wd] + '<br><b>' + d.getUTCDate() + '</b></div>';
       });
       PRODUCTS.forEach(function(p){
-        // marcos visíveis em faixas, para os rótulos não se sobreporem
+        // eventos visíveis em faixas, para os rótulos não se sobreporem
         var lanes = [], marks = [];
-        p.milestones.forEach(function(m){
-          if (!m.date) return; var d = ymd(m.date); if (d < first || d > last) return;
-          var col = Math.round((d - first) / DAY), w = Math.ceil((m.name.length + 20) * LABEL_CH / COLW) + 1;
+        evs(p).forEach(function(m){
+          var d = ymd(m.date); if (d < first || d > last) return;
+          var hh = health(m), lab = m.name.length + (hh ? 20 : 4) + (cfg.kinds && m.kind !== 'ms' ? 6 : 0);
+          var col = Math.round((d - first) / DAY), w = Math.ceil(lab * LABEL_CH / COLW) + 1;
           var left = col + w > n; // perto da borda direita: rótulo para a esquerda
           var a = left ? col - w : col, b = left ? col : col + w;
           var l = 0; while (lanes[l] && lanes[l].some(function(r){ return a < r[1] && b > r[0]; })) l++;
@@ -3389,37 +3435,40 @@
           var wd = new Date(ms).getUTCDay();
           body += '<div class="cal-cell' + (wd === 0 || wd === 6 ? ' wk' : '') + (ms === today ? ' today' : '') + (idx === 0 ? ' first' : '') + '" style="grid-row:' + r0 + ' / span ' + span + ';grid-column:' + (idx + 2) + '"></div>';
         });
-        var s = ymd(p.period.start), e = ymd(p.period.end);
-        if (e >= first && s <= last) {
+        per(p).forEach(function(pd){
+          var s = ymd(pd.start), e = ymd(pd.end);
+          if (e < first || s > last) return;
           var c0 = Math.round((Math.max(s, first) - first) / DAY) + 2, c1 = Math.round((Math.min(e, last) - first) / DAY) + 2;
-          body += '<div class="cal-span' + (s < first ? ' cl' : '') + (e > last ? ' cr' : '') + '" style="--cc:' + p.cc + ';--ccs:' + p.ccs + ';grid-row:' + r0 + ';grid-column:' + c0 + ' / ' + (c1 + 1) + '" title="' + esc(p.name + ': ' + p.period.label + ', ' + fmt(s) + ' a ' + fmt(e)) + '">' + (s < first ? '◀ ' : '') + esc(p.period.label) + (e > last ? ' ▶' : '') + '</div>';
-        }
+          body += '<div class="cal-span' + (s < first ? ' cl' : '') + (e > last ? ' cr' : '') + '" style="--cc:' + p.cc + ';--ccs:' + p.ccs + ';grid-row:' + r0 + ';grid-column:' + c0 + ' / ' + (c1 + 1) + '" title="' + esc(p.name + ': ' + pd.label + ', ' + fmt(s) + ' a ' + fmt(e)) + '">' + (s < first ? '◀ ' : '') + esc(pd.label) + (e > last ? ' ▶' : '') + '</div>';
+        });
         marks.forEach(function(k){
           var hh = health(k.m);
-          body += '<div class="cal-ck cal-h-' + hh + (k.left ? ' left' : '') + '" style="grid-row:' + (r0 + 1 + k.lane) + ';grid-column:' + (k.col + 2) + '" title="' + esc(tip(p, k.m)) + '"><i></i><span>' + fmt(ymd(k.m.date)) + ' · ' + esc(k.m.name) + ' · <em>' + hl(hh) + '</em></span></div>';
+          body += '<div class="cal-ck ' + evClass(k.m) + (k.left ? ' left' : '') + '" style="--cc:' + p.cc + ';grid-row:' + (r0 + 1 + k.lane) + ';grid-column:' + (k.col + 2) + '" title="' + esc(tip(p, k.m)) + '"><i></i><span>' + fmt(ymd(k.m.date)) + ' · ' + (cfg.kinds && k.m.kind && k.m.kind !== 'ms' ? '<u>' + KLABEL[k.m.kind] + '</u> ' : '') + esc(k.m.name) + (hh ? ' · <em>' + hl(hh) + '</em>' : '') + '</span></div>';
         });
         row += span;
       });
-      $('calView').className = 'cal-grid';
-      $('calView').style.gridTemplateColumns = '190px repeat(' + n + ', minmax(0, 1fr))';
-      $('calView').style.gridTemplateRows = rows.join(' ');
-      $('calView').innerHTML = h + body;
+      $('View').className = 'cal-grid';
+      $('View').style.gridTemplateColumns = '190px repeat(' + n + ', minmax(0, 1fr))';
+      $('View').style.gridTemplateRows = rows.join(' ');
+      $('View').innerHTML = h + body;
     }
 
-    // ---- Mês: grade de semanas ----
+    // ---- Mês: grade de semanas (como uma agenda) ----
     function renderMonth(){
       var first = Date.UTC(view.y, view.m, 1), last = Date.UTC(view.y, view.m + 1, 0);
       var gridStart = first - new Date(first).getUTCDay() * DAY;
       var weeks = Math.ceil((Math.round((last - gridStart) / DAY) + 1) / 7);
-      $('calTitle').textContent = cap(MESES[view.m]) + ' de ' + view.y;
+      $('Title').textContent = cap(MESES[view.m]) + ' de ' + view.y;
       var h = '<div class="cal-dow">' + DOW.map(function(d){ return '<div>' + d + '</div>'; }).join('') + '</div>';
       for (var w = 0; w < weeks; w++){
         var ws = gridStart + w * 7 * DAY, we = ws + 6 * DAY, items = [];
         PRODUCTS.forEach(function(p){
-          var s = ymd(p.period.start), e = ymd(p.period.end);
-          if (e >= ws && s <= we) items.push({ t:'bar', c0:Math.round((Math.max(s, ws) - ws) / DAY), c1:Math.round((Math.min(e, we) - ws) / DAY), p:p, cl:s < ws, cr:e > we });
-          p.milestones.forEach(function(m){
-            if (!m.date) return; var d = ymd(m.date);
+          per(p).forEach(function(pd){
+            var s = ymd(pd.start), e = ymd(pd.end);
+            if (e >= ws && s <= we) items.push({ t:'bar', c0:Math.round((Math.max(s, ws) - ws) / DAY), c1:Math.round((Math.min(e, we) - ws) / DAY), p:p, pd:pd, cl:s < ws, cr:e > we });
+          });
+          evs(p).forEach(function(m){
+            var d = ymd(m.date);
             if (d >= ws && d <= we) { var c = Math.round((d - ws) / DAY); items.push({ t:'ms', c0:c, c1:c, p:p, m:m }); }
           });
         });
@@ -3433,40 +3482,107 @@
         }
         items.forEach(function(it){
           var pos = 'grid-row:' + (it.lane + 2) + ';grid-column:' + (it.c0 + 1) + ' / ' + (it.c1 + 2);
-          if (it.t === 'bar') h += '<div class="cal-bar-ev' + (it.cl ? ' cl' : '') + (it.cr ? ' cr' : '') + '" style="--cc:' + it.p.cc + ';--ccs:' + it.p.ccs + ';' + pos + '" title="' + esc(it.p.name + ': ' + it.p.period.label + ', ' + fmt(ymd(it.p.period.start)) + ' a ' + fmt(ymd(it.p.period.end))) + '">' + (it.cl ? '◀ ' : '') + esc(it.p.name + ' · ' + it.p.period.label) + (it.cr ? ' ▶' : '') + '</div>';
-          else { var hh = health(it.m); h += '<div class="cal-ev cal-h-' + hh + '" style="' + pos + '" title="' + esc(tip(it.p, it.m)) + '"><small>' + hl(hh) + '</small>' + esc(it.m.name) + '</div>'; }
+          if (it.t === 'bar') h += '<div class="cal-bar-ev' + (it.cl ? ' cl' : '') + (it.cr ? ' cr' : '') + '" style="--cc:' + it.p.cc + ';--ccs:' + it.p.ccs + ';' + pos + '" title="' + esc(it.p.name + ': ' + it.pd.label + ', ' + fmt(ymd(it.pd.start)) + ' a ' + fmt(ymd(it.pd.end))) + '">' + (it.cl ? '◀ ' : '') + esc(it.p.name + ' · ' + it.pd.label) + (it.cr ? ' ▶' : '') + '</div>';
+          else {
+            var hh = health(it.m), small = cfg.kinds ? KLABEL[it.m.kind || 'ms'] + ' · ' + esc(it.p.name) + (hh ? ' · ' + hl(hh) : '') : hl(hh);
+            h += '<div class="cal-ev ' + evClass(it.m) + '" style="--cc:' + it.p.cc + ';--ccs:' + it.p.ccs + ';' + pos + '" title="' + esc(tip(it.p, it.m)) + '"><small>' + small + '</small>' + esc(it.m.name) + '</div>';
+          }
         });
         h += '</div>';
       }
-      $('calView').className = 'cal-month';
-      $('calView').style.gridTemplateColumns = ''; $('calView').style.gridTemplateRows = '';
-      $('calView').innerHTML = h;
+      $('View').className = 'cal-month';
+      $('View').style.gridTemplateColumns = ''; $('View').style.gridTemplateRows = '';
+      $('View').innerHTML = h;
     }
 
     function draw(){ if (mode === 'mes') renderMonth(); else renderLine(); }
     function step(k){ var d = new Date(Date.UTC(view.y, view.m + k, 1)); view = { y:d.getUTCFullYear(), m:d.getUTCMonth() }; draw(); }
-    $('calPrev').addEventListener('click', function(){ step(-1); });
-    $('calNext').addEventListener('click', function(){ step(1); });
-    $('calToday').addEventListener('click', function(){ var d = new Date(today); view = { y:d.getUTCFullYear(), m:d.getUTCMonth() }; draw(); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-calview]'), function(b){
-      b.addEventListener('click', function(){
-        mode = b.getAttribute('data-calview');
-        Array.prototype.forEach.call(document.querySelectorAll('[data-calview]'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        try { localStorage.setItem('cockpit.calview', mode); } catch(e){}
-        draw();
-      });
-    });
-    try { var saved = localStorage.getItem('cockpit.calview'); if (saved === 'mes') document.querySelector('[data-calview="mes"]').click(); } catch(e){}
-    function setExpanded(on){
-      var box = $('calBox'), btn = $('calExpand');
-      box.classList.toggle('expanded', on); document.body.classList.toggle('cal-lock', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? 'Recolher' : 'Expandir';
-      if (on) box.scrollTop = 0;
+    function setMode(m, save){
+      mode = m;
+      Array.prototype.forEach.call(BOX.querySelectorAll('[data-calview]'), function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-calview') === m ? 'true' : 'false'); });
+      if (save) { try { localStorage.setItem(cfg.store, m); } catch(e){} }
+      draw();
     }
-    $('calExpand').addEventListener('click', function(){ setExpanded(!$('calBox').classList.contains('expanded')); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && $('calBox').classList.contains('expanded')) setExpanded(false); });
-    $('calNote').textContent = 'Marcos do Linear, foto de ' + fmt(ymd(AS_OF)) + '. O status de cada marco é calculado pela data-alvo e pelo quanto já foi feito no Linear.';
-    draw();
+    $('Prev').addEventListener('click', function(){ step(-1); });
+    $('Next').addEventListener('click', function(){ step(1); });
+    $('Today').addEventListener('click', function(){ var d = new Date(today); view = { y:d.getUTCFullYear(), m:d.getUTCMonth() }; draw(); });
+    Array.prototype.forEach.call(BOX.querySelectorAll('[data-calview]'), function(b){
+      b.addEventListener('click', function(){ before = null; setMode(b.getAttribute('data-calview'), true); });
+    });
+    try { var saved = localStorage.getItem(cfg.store); if (saved === 'mes' || saved === 'linha') mode = saved; } catch(e){}
+    function setExpanded(on){
+      var btn = $('Expand');
+      BOX.classList.toggle('expanded', on); document.body.classList.toggle('cal-lock', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? 'Recolher' : 'Expandir';
+      // no Painel, "Expandir" abre o calendário clássico (mês, como uma agenda) e "Recolher" volta para a visão compacta
+      if (cfg.expandMonth) { if (on) { before = mode; setMode('mes', false); } else if (before) { setMode(before, false); before = null; } }
+      if (on) BOX.scrollTop = 0;
+    }
+    $('Expand').addEventListener('click', function(){ setExpanded(!BOX.classList.contains('expanded')); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && BOX.classList.contains('expanded')) setExpanded(false); });
+    $('Note').textContent = cfg.note.replace('{asOf}', fmt(ymd(AS_OF)));
+    setMode(mode, false);
+  };
+
+  // Calendário dos projetos (aba Painel de Projetos > Calendário): milestones, prazos de OKRs e datas-chave dos updates.
+  (function(){
+    // Foto do Linear em 03/12/2026. Milestones: list_milestones dos projetos. OKRs: prazos das iniciativas (I-3, I-4).
+    // Datas-chave: updates dos projetos no Linear (Decentral 03/12 e 30/11, DUX-744/815; Sacado 30/11, DUX-811;
+    // AdSense: o Google paga a receita entre os dias 21 e 26, reunião de 28/10). Datas AAAA-MM-DD, fim inclusivo.
+    window.__mkCal({ p:'pjc', store:'cockpit.pjcal.view', asOf:'2026-12-03', kinds:true, expandMonth:true, corner:'Projeto',
+      note:'Datas do Linear (milestones, prazos dos OKRs e datas-chave dos updates dos projetos), foto de {asOf}. O status de milestones e OKRs é calculado pela data e pelo quanto já foi feito.',
+      products:[
+        { id:'decentral', name:'Decentral', sub:'Migração para a V3 e novas ofertas', cc:'var(--st-priorized)', ccs:'var(--st-priorized-soft)',
+          periods:[{ label:'Migração V2 → V3 (janela de adequação)', start:'2026-11-27', end:'2026-12-04' }],
+          events:[
+            { kind:'ms', name:'Lançamento privado', date:'2026-12-04', progress:63 },
+            { kind:'key', name:'Congela a migração (21h) e roda a migração D0', date:'2026-12-04' },
+            { kind:'key', name:'Começa o pagamento dos pedidos de saque', date:'2026-12-07' },
+            { kind:'ms', name:'Lançamento público', date:'2026-12-15', progress:56 },
+            { kind:'key', name:'Nova oferta (pool)', date:'2026-12-16' },
+            { kind:'key', name:'1º cupom da oferta exclusiva', date:'2027-06-02' } ] },
+        { id:'sacado', name:'Risco Sacado', sub:'Piloto com a Mynd', cc:'var(--st-progress)', ccs:'var(--st-progress-soft)',
+          periods:[],
+          events:[
+            { kind:'ms', name:'Piloto Risco Sacado - Cliente 1', date:'2026-09-28', progress:84 },
+            { kind:'ms', name:'Plano de expansão', date:'2026-12-01', progress:0 },
+            { kind:'key', name:'Limite global de produtos e benefícios', date:'2026-12-15' },
+            { kind:'okr', name:'Integrar com o CRM da Mynd via API', date:'2027-01-31' },
+            { kind:'okr', name:'Ter um segundo parceiro na fila', date:'2027-01-31' } ] },
+        { id:'adsense', name:'AdSense', sub:'Antecipação com a NWB', cc:'var(--cal-ads)', ccs:'var(--cal-ads-soft)',
+          periods:[{ label:'Google paga a receita do AdSense (21 a 26)', start:'2026-12-21', end:'2026-12-26' }],
+          events:[
+            { kind:'ms', name:'Usar a receita da NWB para abater a antecipação', date:'2026-12-22', progress:18 } ] },
+        { id:'cedente', name:'Risco Cedente', sub:'Ainda sem datas no Linear', cc:'var(--blk-int)', ccs:'var(--blk-int-soft)', periods:[], events:[] }
+      ] });
+  })();
+
+  // Calendário de Produtos (aba Roadmap de Produtos > Calendário): marcos do Linear coloridos pela saúde.
+  (function(){
+    // Foto do Linear em 01/12/2026 (projetos "PORTAL ANTI - WEB Sacado", "WEB Decentral" e "Adsense - Antecipação Baseada
+    // em Adsense"). Datas AAAA-MM-DD, fim inclusivo. O período do AdSense vai do início do projeto (28/10) à meta do marco
+    // da NWB (22/12; era 26/11). Os marcos da Decentral mudaram de data no Linear em 30/11 (privado 04/12, público 15/12).
+    window.__mkCal({ p:'cal', store:'cockpit.calview', asOf:'2026-12-01',
+      note:'Marcos do Linear, foto de {asOf}. O status de cada marco é calculado pela data-alvo e pelo quanto já foi feito no Linear.',
+      products:[
+    { id:'sacado', name:'Risco Sacado', sub:'Piloto na plataforma', cc:'var(--st-progress)', ccs:'var(--st-progress-soft)',
+      periods:[{ label:'Piloto: 20 operações em 15 dias', start:'2026-11-16', end:'2026-11-30' }],
+      events:[
+        { name:'Piloto Risco Sacado- Cliente 1', date:'2026-09-28', progress:81 },
+        { name:'Validar as primeiras 20 operações na plataforma', date:'2026-11-30', progress:0 },
+        { name:'Plano de expansão', date:'2026-12-01', progress:0 } ] },
+    { id:'decentral', name:'Decentral', sub:'Lançamento da V3', cc:'var(--st-priorized)', ccs:'var(--st-priorized-soft)',
+      periods:[{ label:'V3: migração e reuniões (3 semanas)', start:'2026-11-16', end:'2026-12-06' }],
+      events:[
+        { name:'Lançamento privado', date:'2026-12-04', progress:63 },
+        { name:'Lançamento público', date:'2026-12-15', progress:47 },
+        { name:'Liberação V3 - Decentral', date:null, progress:94 } ] },
+    { id:'adsense', name:'AdSense', sub:'Piloto manual com a NWB', cc:'var(--cal-ads)', ccs:'var(--cal-ads-soft)',
+      periods:[{ label:'Piloto NWB: receita do mês abate a antecipação', start:'2026-10-28', end:'2026-12-22' }],
+      events:[
+        { name:'Usar a receita do próximo mês da NWB para abater a antecipação vigente', date:'2026-12-22', progress:18 },
+        { name:'Portal de estimativa de receita (YouTube Studio)', date:null, progress:25 } ] }
+    ] });
   })();
 </script>
 
@@ -3491,8 +3607,8 @@
   // Links diretos: #projetos, #projetos-metodologia, #projetos-old (admin). #projetos-novo segue levando à Atual.
   (function(){
     var btns = Array.prototype.slice.call(document.querySelectorAll('.pj-sub-btn'));
-    var panels = { atual: document.getElementById('pjPanelNovo'), metodo: document.getElementById('pjPanelMetodo'), old: document.getElementById('pjPanelAtual') };
-    var HASH = { atual: 'projetos', metodo: 'projetos-metodologia', old: 'projetos-old' };
+    var panels = { atual: document.getElementById('pjPanelNovo'), cal: document.getElementById('pjPanelCal'), metodo: document.getElementById('pjPanelMetodo'), old: document.getElementById('pjPanelAtual') };
+    var HASH = { atual: 'projetos', cal: 'projetos-calendario', metodo: 'projetos-metodologia', old: 'projetos-old' };
     var oldBtn = document.getElementById('pjOldBtn'), wantOld = false;
     window.addEventListener('cockpit:admin', function(){ oldBtn.hidden = false; if (wantOld){ wantOld = false; show('old', false); } });
     function show(key, setHash){
@@ -3549,7 +3665,16 @@
 
     // ---- OKRs (iniciativas do Linear): objetivo + mensurável; ativas e concluídas à vista, planejadas em "Próximos OKRs" ----
     var OKR = { projects: {} };
-    try { OKR = JSON.parse(document.getElementById('okrData').textContent); } catch(e){}
+    function readOkr(){ try { var el = document.getElementById('okrData'); if (el) OKR = JSON.parse(el.textContent); } catch(e){} }
+    readOkr();
+    // No site, o bloco LIVE:okr:data é regravado pelo servidor; ao chegar a versão nova, redesenha só os OKRs de cada card.
+    if (window.MutationObserver && document.getElementById('okrLive')) new MutationObserver(function(){
+      readOkr();
+      Array.prototype.forEach.call(document.querySelectorAll('#pnRun .pn-card[data-pn]'), function(c){
+        var old = c.querySelector('.pn-okr'); if (!old) return;
+        var tmp = document.createElement('div'); tmp.innerHTML = okrBlock(c.getAttribute('data-pn')); old.replaceWith(tmp.firstChild);
+      });
+    }).observe(document.getElementById('okrLive'), { childList:true, subtree:true });
     function nf(n){ return Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 1 }); }
     function okrItem(o){
       var done = o.status === 'completed', h = HEALTH[o.health], has = o.cur !== null && o.cur !== undefined;
@@ -3559,6 +3684,7 @@
       return '<div class="pn-okr-it' + (done ? ' done' : '') + (!has ? ' wait' : '') + '"><div class="pn-okr-h"><b>' + esc(o.name) + '</b>' + badge + '</div>' +
         '<div class="pn-okr-nums"><span><em>Atual</em><strong>' + (has ? esc(o.cur) : '—') + '</strong></span><span class="tot"><em>Total</em><strong>' + esc(o.total) + u + '</strong></span></div>' +
         '<div class="pn-okr-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Quanto já foi feito"><i style="width:' + pct + '%"></i></div>' +
+        (has ? '<div class="pn-okr-pct"><span style="left:' + pct + '%"' + (pct >= 92 ? ' class="end"' : (pct <= 8 ? ' class="start"' : '')) + '>' + nf(Math.round(pct)) + '%</span></div>' : '') +
         '<div class="pn-okr-ref">' + (ref ? esc(ref) + ' · ' : '') + '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">Mais informações ↗</a></div></div>';
     }
     function okrBlock(key){
@@ -3851,6 +3977,7 @@
           var n = 0; Object.keys(out.summary || {}).forEach(function(k){ n += (out.summary[k] && out.summary[k].issues) || 0; });
           var up = out.upstream && typeof out.upstream.issues === 'number' ? out.upstream.issues : null;
           var parts = []; if (n) parts.push(n + ' tasks dos projetos'); if (up !== null) parts.push(up + ' no Upstream');
+          if (out.okr) { var ok = 0; Object.keys(out.okr).forEach(function(k){ ok += out.okr[k] || 0; }); parts.push(ok + ' OKRs'); }
           var warn = out.warnings && out.warnings.length ? ' · avisos: ' + out.warnings.join(' · ') : '';
           say('Atualizado agora' + (parts.length ? ' (' + parts.join(', ') + ')' : '') + warn, out.warnings && out.warnings.length ? 'err' : 'ok');
         }
@@ -5665,6 +5792,7 @@
       if ((hash === 'projetos' || hash === 'painel') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('atual'); }
       if (hash === 'projetos-novo' && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('atual'); }
       if ((hash === 'projetos-old' || hash === 'painel-old') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('old'); }
+      if ((hash === 'projetos-calendario' || hash === 'calendario-de-projetos') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('cal'); }
       if (hash === 'projetos-metodologia' && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('metodo'); }
       if (hash === 'reportar-ferramenta') openModal('reportToolModalOverlay');
       if ((hash === 'reportar-inovacao' || hash === 'inovacao') && window.__cockpitShowSubtab) window.__cockpitShowSubtab('inovacoes');

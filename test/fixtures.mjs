@@ -114,3 +114,25 @@ export const gestao = {
   ],
   issues: mk([["DUX-573","Test","Backlog",null,[],null]]),
 };
+
+// Iniciativas do Linear (OKRs do Painel), como estavam em 03/12/2026 — formato da consulta de lib/linear.js (fetchInitiatives).
+const I_SAC = "37062b7b-23d9-4724-af18-54bbe6b8720d", I_DEC = "c070788d-b8fe-4acf-a8c7-b3f137d132ed", I_ADS = "d4e1b5da-3a22-4f37-a687-85d023d4abe0";
+const IL = "https://linear.app/wearedux/initiative/";
+const krTable = (rows) => "## Resultados-chave (KRs)\n\n| ID | Indicador | Unidade | Meta | Atual | Fonte | Dono |\n| -- | -- | -- | -- | -- | -- | -- |\n" + rows.map((r) => `| ${r.join(" | ")} |`).join("\n");
+export const initiatives = [
+  { id: "dda65f47-2cd9-456c-a9bf-2f65077dbf94", name: "Risco Sacado - Lançar Piloto", status: "Completed", health: null, targetDate: "2026-03-31", completedAt: "2026-12-03T12:43:20.000Z", createdAt: "2026-09-22T12:00:00.000Z", url: IL + "risco-sacado-lancar-piloto-5486b0ae4e56", description: "", content: "", projects: [I_SAC], lastUpdate: null },
+  { id: "435ba8c4-c681-4b1b-bbc5-290160c7de6d", name: "Risco Sacado - Realizar as primeiras 10 operações com a Mynd", status: "Active", health: null, targetDate: null, completedAt: null, createdAt: "2026-12-03T12:50:00.000Z", url: IL + "risco-sacado-validar-as-primeiras-10-operacoes-com-a-mynd-b27abf460d6f", description: "",
+    content: "## Objetivo\n\nValidar as primeiras 10 operações.\n\n" + krTable([["KR-SAC-1", "Operações validadas na plataforma", "nº", "10", "a confirmar", "Portal DUX", "Felipe Tiburcio"], ["KR-SAC-2", "Fornecedores habilitados", "nº", "a definir", "a confirmar", "Portal DUX", "Felipe Tiburcio"]]), projects: [I_SAC], lastUpdate: null },
+  { id: "88032803-107e-445f-bcb8-b15064e30a7d", name: "Risco Sacado - Integrar com o CRM da Mynd via API", status: "Planned", health: null, targetDate: "2027-01-31", completedAt: null, createdAt: "2026-12-03T12:55:00.000Z", url: IL + "risco-sacado-integrar-com-o-crm-da-mynd-via-api-3ee373d6bc84", description: "",
+    content: krTable([["KR-SAC-4", "Integração com o CRM da Mynd em produção", "sim/não", "sim, até 31/01/2027", "não", "Portal DUX", "a definir"]]), projects: [I_SAC], lastUpdate: null },
+  { id: "fa27fa1e-1ac9-4163-92ec-f7490732d0b5", name: "Risco Sacado - Ter um segundo parceiro na fila", status: "Planned", health: null, targetDate: "2027-01-31", completedAt: null, createdAt: "2026-12-03T12:58:00.000Z", url: IL + "risco-sacado-ter-um-segundo-parceiro-na-fila-2347247c1870", description: "",
+    content: krTable([["KR-SAC-5", "Parceiros de Risco Sacado na fila, além da Mynd", "nº", "1, até 31/01/2027", "0 (a confirmar)", "Comercial", "a definir"]]), projects: [I_SAC], lastUpdate: null },
+  { id: "6c76394d-fed4-4c11-8417-f77ee9f36ef6", name: "Decentral - Migrar 70% do capital da V2 para a V3", status: "Active", health: "onTrack", targetDate: null, completedAt: null, createdAt: "2026-12-03T13:00:43.000Z", url: IL + "decentral-migrar-70percent-do-capital-da-v2-para-a-v3-10cf5009e39a", description: "",
+    content: "## Objetivo\n\nMigrar 70% do capital da V2.\n\n" + krTable([["KR-DEC-1", "Capital migrado da V2 para a V3 (carteiras qualificadas)", "US$ e % da meta", "70% da V2 = US$ 1,41 mi (de US$ 2,01 mi)", "US$ 1,06 mi qualificados = 75% da meta (52,8% da V2; 38 usuários) · update de 03/12", "Plataforma Decentral", "Lucas Henning"]]),
+    projects: [I_DEC], lastUpdate: { id: "66f4d0ab-850b-48ab-bf9d-1798df051378", body: "![image (1).png](https://uploads.linear.app/x/y/z?signature=a)\n\nFaça um ajuste na meta, ao invés de 3Milhões, use 2,012M", health: "onTrack", createdAt: "2026-12-03T13:31:20.639Z", url: IL + "decentral-migrar-70percent-do-capital-da-v2-para-a-v3-10cf5009e39a/activity#initiative-update-66f4d0ab" } },
+  { id: "1e414bd5-dc47-4c31-887e-41abdd97f912", name: "AdSense - Realizar a primeira operação teste", status: "Active", health: null, targetDate: null, completedAt: null, createdAt: "2026-12-03T13:05:00.000Z", url: IL + "adsense-realizar-a-primeira-operacao-teste-85d96aff77ad", description: "",
+    content: krTable([["KR-ADS-1", "Primeira operação teste realizada", "sim/não", "sim", "não", "Operação", "Lucas Henning"]]), projects: [I_ADS], lastUpdate: null },
+  { id: "d67152ab-185b-437c-9c42-ad9926c91fb5", name: "AdSense - Expandir para um segundo parceiro e fechar o primeiro contrato além da NWB", status: "Planned", health: null, targetDate: null, completedAt: null, createdAt: "2026-12-03T13:10:00.000Z", url: IL + "adsense-expandir-para-um-segundo-parceiro-e-fechar-o-primeiro-contrato-4f1b17decc62", description: "",
+    content: krTable([["KR-ADS-2", "Contratos de antecipação AdSense fechados com parceiros além da NWB", "nº", "1", "0 (a confirmar)", "Comercial / Jurídico", "Lucas Henning"]]), projects: [I_ADS], lastUpdate: null },
+  { id: "00000000-0000-0000-0000-00000000prop", name: "Risco Sacado - Ideia ainda proposta", status: "Proposed", health: null, targetDate: null, completedAt: null, createdAt: "2026-12-03T13:20:00.000Z", url: IL + "x", description: "", content: "", projects: [I_SAC], lastUpdate: null },
+];

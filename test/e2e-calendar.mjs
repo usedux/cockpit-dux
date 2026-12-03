@@ -38,7 +38,7 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
   // minimalista: sem cartões por produto, direto no calendário
   assert.equal(await page.locator("#rmPanelCalendar .cal-card, #calNow").count(), 0);
   // linha do tempo: novembro e dezembro, dias em colunas, um produto por linha
-  assert.equal(await page.locator('[data-calview="linha"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator('#calBox [data-calview="linha"]').getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator("#calTitle").innerText(), "Novembro e dezembro de 2026");
   assert.equal(await page.locator("#calView .cal-dh").count(), 61);
   assert.equal((await page.locator("#calView .cal-dh.today").innerText()).replace(/\s+/g, " ").trim(), "Q 25");
@@ -57,8 +57,8 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
     "on|22/12 · Usar a receita do próximo mês da NWB para abater a antecipação vigente · ✓ No prazo",
   ]);
   // legenda explica cada status em uma frase
-  assert.deepEqual(await page.$$eval(".cal-status dt", (els) => els.map((e) => e.textContent)), ["✓ No prazo", "! Em risco", "✕ Atrasado", "✓ Concluído"]);
-  assert.match(await page.locator(".cal-status").innerText(), /A data passou e o marco não foi concluído/);
+  assert.deepEqual(await page.$$eval("#calBox .cal-status dt", (els) => els.map((e) => e.textContent)), ["✓ No prazo", "! Em risco", "✕ Atrasado", "✓ Concluído"]);
+  assert.match(await page.locator("#calBox .cal-status").innerText(), /A data passou e o marco não foi concluído/);
   const rowsOf = await page.$$eval("#calView .cal-ck", (els) => els.map((e) => e.style.gridRow));
   assert.notEqual(rowsOf[0], rowsOf[1], "30/11 e 01/12 do Sacado não podem dividir a mesma faixa");
   const boxes = await page.$$eval("#calView .cal-ck span", (els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.right, r.top, r.bottom]));
@@ -73,8 +73,8 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
   assert.match(await page.locator("#calView .cal-ck").first().textContent(), /28\/09 · Piloto Risco Sacado- Cliente 1 · ✕ Atrasado/);
   await page.click("#calToday");
   // troca para o mês (quadrado)
-  await page.click('[data-calview="mes"]');
-  assert.equal(await page.locator('[data-calview="mes"]').getAttribute("aria-pressed"), "true");
+  await page.click('#calBox [data-calview="mes"]');
+  assert.equal(await page.locator('#calBox [data-calview="mes"]').getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator("#calTitle").innerText(), "Novembro de 2026");
   assert.equal(await page.locator("#calView .cal-wk").count(), 5);
   assert.equal((await page.locator("#calView .cal-day.today").innerText()).trim(), "25");
@@ -85,7 +85,7 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
   await page.click("#calNext");
   assert.equal(await page.locator("#calTitle").innerText(), "Dezembro de 2026");
   await page.click("#calToday");
-  await page.click('[data-calview="linha"]');
+  await page.click('#calBox [data-calview="linha"]');
   assert.equal(await page.locator("#calTitle").innerText(), "Novembro e dezembro de 2026");
   // expandir: tela cheia, Esc recolhe
   await page.click("#calExpand");

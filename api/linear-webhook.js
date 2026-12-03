@@ -3,7 +3,8 @@ import crypto from "node:crypto";
 import { route, json, readRaw } from "../lib/http.js";
 import { refreshAll } from "../lib/linear.js";
 
-const RELEVANT = new Set(["Issue", "Project", "ProjectUpdate", "ProjectMilestone", "IssueLabel", "Cycle"]);
+// Initiative / InitiativeUpdate: OKRs do Painel (o webhook no Linear precisa ter esses tipos marcados).
+const RELEVANT = new Set(["Issue", "Project", "ProjectUpdate", "ProjectMilestone", "IssueLabel", "Cycle", "Initiative", "InitiativeUpdate"]);
 
 export function verifySignature(raw, header, secret) {
   if (!secret || !header) return false;
