@@ -50,8 +50,23 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.equal(await page.locator("#pnPausedBox").evaluate((d) => d.open), false);
   assert.equal(await page.locator('#pnPaused .pn-card[data-pn="banking"]').isVisible(), false);
   assert.equal(await page.locator('#pnRun .pn-card[data-pn="banking"]').count(), 0);
-  // marcos um embaixo do outro, recolhidos; as tarefas só aparecem ao clicar
   const sac = page.locator('#pnRun .pn-card[data-pn="sacado"]');
+  // OKRs (iniciativas do Linear) antes dos marcos: ativas e concluídas à vista, planejadas recolhidas em "Próximos OKRs"
+  assert.deepEqual(await sac.locator(".pn-k").allInnerTexts().then((a) => a.slice(0, 2).map((t) => t.toUpperCase())), ["OKRS: OBJETIVOS MENSURÁVEIS", "MARCOS: ENTREGAS INTERNAS"]);
+  assert.deepEqual(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-h b").allInnerTexts(), ["Validar as primeiras 10 operações com a Mynd", "Lançar o piloto"]);
+  assert.match(await sac.locator(".pn-okr-it.done").innerText(), /Concluído em 03\/12[\s\S]*Feito/);
+  assert.match(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-it").first().innerText(), /—\s*de 10 operações[\s\S]*Aguardando o 1º update no Linear/);
+  assert.equal(await sac.locator("details.pn-okr-next").evaluate((d) => d.open), false);
+  assert.match(await sac.locator("details.pn-okr-next summary").innerText(), /Próximos OKRs \(2\)/);
+  const dec = page.locator('#pnRun .pn-card[data-pn="decentral"]');
+  assert.match(await dec.locator(".pn-okr-it").innerText(), /Migrar 70% do capital da V2 para a V3[\s\S]*No prazo[\s\S]*0,8%\s*meta 70%[\s\S]*US\$ 24,9 mil de US\$ 3,0 mi[\s\S]*Update de 19\/11/);
+  assert.equal(await dec.locator(".pn-okr-bar s").evaluate((e) => e.style.left), "70%");
+  assert.equal(await dec.locator("details.pn-okr-next").count(), 0);
+  assert.match(await page.locator('#pnRun .pn-card[data-pn="cedente"] .pn-okr').innerText(), /Ainda sem OKR/);
+  await dec.screenshot({ path: `${out}/painel-okr-decentral.png` });
+  await sac.locator("details.pn-okr-next summary").click();
+  await sac.locator(".pn-okr").screenshot({ path: `${out}/painel-okr-sacado.png` });
+  // marcos um embaixo do outro, recolhidos; as tarefas só aparecem ao clicar
   assert.equal(await sac.locator("details.pn-m").count(), 3);
   assert.equal(await page.locator("#pnRun details.pn-m[open]").count(), 0);
   const m0 = sac.locator("details.pn-m").first();
