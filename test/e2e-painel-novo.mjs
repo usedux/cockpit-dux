@@ -56,14 +56,15 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.equal(await page.locator("#pjPanelNovo").evaluate((el) => /\bmarcos?\b/i.test(el.innerText)), false, "um termo só: milestones");
   // concluídos em cima, em execução embaixo
   assert.deepEqual(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-h b").allInnerTexts(), ["Lançar o piloto", "Validar as primeiras 10 operações com a Mynd"]);
-  assert.match(await sac.locator(".pn-okr-it.done").innerText(), /Concluído em 03\/12[\s\S]*Objetivo[\s\S]*Completude\s*Concluído/i);
-  assert.match(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-it").nth(1).innerText(), /Objetivo\s*10 operações validadas na plataforma\s*Completude\s*—[\s\S]*Aguardando o 1º update no Linear · Mais informações/i);
+  assert.match(await sac.locator(".pn-okr-it.done").innerText(), /Concluído em 03\/12\s*Atual\s*1\s*Total\s*1 piloto no ar/i);
+  assert.match(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-it").nth(1).innerText(), /Validar as primeiras 10 operações com a Mynd\s*Atual\s*—\s*Total\s*10 operações\s*Ainda sem atualização · Mais informações/i);
+  assert.doesNotMatch(await sac.locator(".pn-okr-list").first().innerText(), /Objetivo|Completude|Mensurável/i);
   assert.equal(await sac.locator("details.pn-okr-next").evaluate((d) => d.open), false);
   assert.match(await sac.locator("details.pn-okr-next summary").innerText(), /Próximos OKRs \(2\)/);
   assert.equal(await sac.locator(".pn-okr").evaluate((e) => getComputedStyle(e).backgroundColor), "rgb(227, 234, 251)", "OKRs em azul claro");
   const dec = page.locator('#pnRun .pn-card[data-pn="decentral"]');
   const decTxt = await dec.locator(".pn-okr-it").innerText();
-  assert.match(decTxt, /Migrar 70% do capital da V2 para a V3[\s\S]*No prazo[\s\S]*Objetivo\s*US\$ 2,1 milhões migrados \(70% dos US\$ 3,0 milhões da V2\)\s*Completude\s*US\$ 24,9 mil\s*1,2% do objetivo[\s\S]*Último update: 19\/11 · Mais informações/i);
+  assert.match(decTxt, /Migrar 70% do capital da V2 para a V3\s*✓ No prazo\s*Atual\s*US\$ 24,9 mil\s*Total\s*US\$ 2,1 mi\s*Atualizado em 19\/11 · Mais informações/i);
   assert.doesNotMatch(decTxt, /carteiras|KYC/);
   assert.match(await dec.locator(".pn-okr-ref a").getAttribute("href"), /#initiative-update-95400295$/);
   assert.equal(await dec.locator("details.pn-okr-next").count(), 0);
