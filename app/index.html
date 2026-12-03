@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Cockpit de Projetos DUX</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 role=%22img%22 aria-label=%22Cockpit DUX%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%229%22 fill=%22%23F8AB1A%22/%3E%3Cpath d=%22M16.5 17a7.5 7.5 0 0 1 15.0 0%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.1%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M28.53 12.47L27.18 13.82M24.00 10.60L24.00 12.50M19.47 12.47L20.82 13.82%22 stroke=%22%23000%22 stroke-width=%221.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M24 17L25.80 14.86%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M27.25 13.13L24.61 13.86L26.99 15.85z%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2224%22 cy=%2217%22 r=%222%22 fill=%22%23000%22/%3E%3Crect x=%228%22 y=%2220.5%22 width=%2232%22 height=%224%22 rx=%222%22 fill=%22%23000%22/%3E%3Cg fill=%22%23000%22%3E%3Crect x=%2211%22 y=%2230.5%22 width=%2210%22 height=%2210%22 rx=%223%22/%3E%3Crect x=%2227%22 y=%2230.5%22 width=%2210%22 height=%2210%22 rx=%223%22/%3E%3Crect x=%2213.5%22 y=%2226.7%22 width=%225%22 height=%223%22 rx=%221.2%22/%3E%3Crect x=%2229.5%22 y=%2226.7%22 width=%225%22 height=%223%22 rx=%221.2%22/%3E%3C/g%3E%3C/svg%3E">
-<script>window.__DEPLOY__ = {"builtAt":"2026-12-03T21:57:00.321Z","sha":"a54f022","message":"OKRs ainda mais simples: título, Atual e Total","env":"local"};</script>
+<script>window.__DEPLOY__ = {"builtAt":"2026-12-03T22:19:18.960Z","sha":"1de652e","message":"Painel: OKRs ao vivo do Linear (webhook + Update), % na barra e sub-aba Calendário","env":"local"};</script>
 <script src="/shim.js"></script>
 </head>
 <body>
@@ -1047,6 +1047,87 @@
   .pn-wk{display:flex; flex-direction:column; gap:8px;}
   .pn-wk p{margin:0; font-size:13px; line-height:1.5; color:var(--ink);}
   .pn-wk p b{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); margin-bottom:1px;}
+
+  /* ---------- Modo apresentação (Painel > Atual): slides em tela cheia, letras grandes para reunião ---------- */
+  .pn-show-row{margin-top:10px;}
+  .pshow{position:fixed; inset:0; z-index:300; background:var(--bg); color:var(--ink); display:flex; flex-direction:column;
+    padding:max(14px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));}
+  .pshow[hidden]{display:none;}
+  body.pshow-lock{overflow:hidden;}
+  .pshow-stage{flex:1; min-height:0; display:flex;}
+  .pshow-bar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--line); font-size:13px;}
+  .pshow-bar .sp{flex:1;}
+  .pshow-bar button{font:600 13px inherit; font-family:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); border-radius:99px; padding:6px 14px; cursor:pointer;}
+  .pshow-bar #pnShowPrev, .pshow-bar #pnShowNext{font-size:20px; line-height:1; padding:4px 14px;}
+  .pshow-bar button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .pshow-bar #pnShowCount{font:600 13px "Roboto Mono",monospace; color:var(--ink-soft); min-width:56px; text-align:center;}
+  .pshow-seg{display:inline-flex; gap:4px;}
+  .ps-slide{flex:1; min-width:0; display:flex; flex-direction:column; gap:2.2vmin; overflow:hidden;}
+  .ps-slide.c{justify-content:center; gap:3.2vmin;}
+  .ps-slide.c .ps-title{font-size:clamp(28px,7vmin,84px);}
+  .ps-slide.c .ps-sub{font-size:clamp(16px,2.8vmin,32px);}
+  .ps-eyebrow{font:700 clamp(11px,1.5vmin,16px) "Roboto Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-strong);}
+  .ps-title{margin:0; font:700 clamp(26px,5.4vmin,64px)/1.05 "Space Grotesk","Helvetica Neue",Arial,sans-serif; text-wrap:balance;}
+  .ps-sub{margin:0; font-size:clamp(15px,2.3vmin,26px); color:var(--ink-soft);}
+  .ps-kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2vmin;}
+  .ps-kpi{background:var(--surface); border:1px solid var(--line); border-top:5px solid var(--accent); border-radius:16px; padding:2.2vmin 2.4vmin;}
+  .ps-kpi b{display:block; font:600 clamp(28px,7vmin,84px)/1 "Roboto Mono",monospace;}
+  .ps-kpi span{display:block; margin-top:1vmin; font-size:clamp(13px,2vmin,22px); color:var(--ink-soft);}
+  .ps-proj-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.6vmin 3vmin;}
+  .ps-proj-list div{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:clamp(16px,3.2vmin,36px); font-weight:700; border-bottom:1px solid var(--line); padding:1vmin 0;}
+  .ps-grid{flex:1; min-height:0; display:grid; gap:2.4vmin;}
+  .ps-grid.one{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);}
+  .ps-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ps-card{min-width:0; min-height:0; display:flex; flex-direction:column; gap:1.6vmin; overflow:hidden;}
+  .ps-card.boxed{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:2.4vmin;}
+  .ps-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .ps-head h3{margin:0; font:700 clamp(24px,5vmin,58px)/1.05 "Space Grotesk","Helvetica Neue",Arial,sans-serif;}
+  .ps-grid.two .ps-head h3{font-size:clamp(20px,3.8vmin,44px);}
+  .ps-stage{font-size:clamp(14px,2.2vmin,24px); color:var(--ink-soft); margin-top:.6vmin;}
+  .ps-chip{font-size:clamp(12px,1.8vmin,20px)!important; padding:.5vmin 1.4vmin!important;}
+  .ps-k{font:700 clamp(11px,1.6vmin,17px) "Roboto Mono",monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin:0;}
+  .ps-okr{border:2px solid var(--st-progress); background:var(--st-progress-soft); border-radius:16px; padding:1.8vmin 2vmin; display:flex; flex-direction:column; gap:1.4vmin;}
+  .ps-okr .ps-k{color:var(--st-progress);}
+  .ps-o{background:var(--surface); border-radius:12px; padding:1.4vmin 1.8vmin;}
+  .ps-o-h{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; font-size:clamp(15px,2.4vmin,28px); font-weight:700; line-height:1.2;}
+  .ps-o-n{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; margin:1vmin 0 .8vmin;}
+  .ps-o-n em{display:block; font:700 clamp(10px,1.4vmin,15px) "Roboto Mono",monospace; font-style:normal; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint);}
+  .ps-o-n strong{font:600 clamp(22px,4.6vmin,54px)/1 "Roboto Mono",monospace;}
+  .ps-o-n .tot{text-align:right;} .ps-o-n .tot strong{color:var(--ink-soft);}
+  .ps-o-n small{font:500 clamp(12px,1.8vmin,20px) inherit; font-family:inherit; color:var(--ink-soft); margin-left:6px;}
+  .ps-bar{position:relative; height:clamp(10px,1.6vmin,18px); border-radius:99px; background:var(--surface-muted); border:1px solid var(--line);}
+  .ps-bar i{display:block; height:100%; border-radius:99px; background:var(--st-progress);}
+  .ps-o.done .ps-bar i{background:var(--st-done);}
+  .ps-bar b{position:absolute; top:calc(100% + 3px); transform:translateX(-50%); font:700 clamp(11px,1.6vmin,17px) "Roboto Mono",monospace; color:var(--st-progress);}
+  .ps-o.done .ps-bar b{color:var(--st-done);}
+  .ps-o-f{margin-top:2.6vmin; font-size:clamp(11px,1.6vmin,17px); color:var(--ink-faint);}
+  .ps-empty{font-size:clamp(14px,2.2vmin,24px); color:var(--ink-soft);}
+  .ps-nums{display:flex; gap:3vmin; flex-wrap:wrap;}
+  .ps-nums div b{display:block; font:600 clamp(26px,5.6vmin,64px)/1 "Roboto Mono",monospace;}
+  .ps-nums div span{font-size:clamp(12px,1.8vmin,20px); color:var(--ink-soft);}
+  .ps-text{margin:0; font-size:clamp(15px,2.3vmin,27px); line-height:1.38; color:var(--ink);}
+  .ps-grid.two .ps-text{font-size:clamp(13px,1.9vmin,22px);}
+  .ps-ms{display:flex; flex-direction:column; gap:1.1vmin;}
+  .ps-ms div{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; font-size:clamp(13px,2vmin,23px);}
+  .ps-ms div span{grid-column:1 / -1; height:clamp(6px,1vmin,11px); border-radius:99px; background:var(--surface-muted); overflow:hidden;}
+  .ps-ms div span i{display:block; height:100%; background:var(--accent);}
+  .ps-ms b{font-family:"Roboto Mono",monospace;}
+  .ps-people{font-size:clamp(13px,2vmin,22px); color:var(--ink-soft);} .ps-people b{color:var(--ink);}
+  .ps-bars{display:flex; flex-direction:column; gap:1.8vmin;}
+  .ps-bars div{display:grid; grid-template-columns:minmax(0,30%) minmax(0,1fr) auto; align-items:center; gap:2vmin; font-size:clamp(15px,3vmin,36px); font-weight:700;}
+  .ps-bars div span{height:clamp(14px,3vmin,34px); border-radius:0 8px 8px 0; background:var(--accent);}
+  .ps-bars div b{font-family:"Roboto Mono",monospace;}
+  .ps-list{margin:0; padding-left:1.2em; display:flex; flex-direction:column; gap:1.4vmin; font-size:clamp(15px,2.9vmin,34px); line-height:1.3;}
+  .ps-dates{display:flex; flex-direction:column; gap:1.3vmin;}
+  .ps-date{display:grid; grid-template-columns:clamp(70px,13vmin,150px) minmax(0,1fr); gap:2vmin; align-items:center; border-left:6px solid var(--cc); background:var(--surface); border-radius:10px; padding:1.1vmin 1.6vmin;}
+  .ps-date b{font:600 clamp(18px,3.4vmin,40px) "Roboto Mono",monospace;}
+  .ps-date div{font-size:clamp(14px,2.3vmin,27px); font-weight:700; line-height:1.2;}
+  .ps-date small{display:block; font:600 clamp(11px,1.6vmin,17px) "Roboto Mono",monospace; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.4vmin;}
+  @media (max-width:760px){
+    .ps-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .ps-grid.one, .ps-grid.two, .ps-proj-list{grid-template-columns:minmax(0,1fr);}
+    .ps-slide{overflow:auto;}
+  }
   .pn-okr{display:flex; flex-direction:column; gap:8px; border:1px solid var(--st-progress); background:var(--st-progress-soft); border-radius:12px; padding:10px 12px;}
   .pn-okr .pn-k{color:var(--st-progress);}
   .pn-okr-list{display:flex; flex-direction:column; gap:8px;}
@@ -1840,6 +1921,7 @@
     <h2>O que está em andamento na DUX</h2>
     <p>Uma visão simples dos projetos: em que fase cada um está, o que andou na semana e o que vem a seguir. Clique num milestone para ver as tarefas.</p>
     <p class="pn-src" id="pnSrc"></p>
+    <div class="pn-show-row"><button type="button" class="tools-action-btn primary" id="pnShowBtn" title="Abre o painel em tela cheia, como uma apresentação (setas para navegar, Esc para sair)">▶ Modo apresentação</button></div>
     <div class="pn-upd"><button type="button" class="update-btn" data-update hidden title="Forçar agora a leitura do Linear (projetos e OKRs)"><span class="ic" aria-hidden="true">↻</span><span class="lbl">Update</span></button><span class="update-msg" data-update-msg role="status" aria-live="polite"></span></div>
   </div>
   <div class="pn-legend" aria-label="O que cada status quer dizer">
@@ -1901,6 +1983,22 @@
 <script id="okrData" type="application/json">{"asOf":"2026-12-03","source":"Iniciativas do Linear (KRs da descrição e updates de iniciativa)","projects":{"sacado":[{"id":"I-1","name":"Lançar o piloto","status":"completed","completedAt":"2026-12-03","pct":100,"url":"https://linear.app/wearedux/initiative/risco-sacado-lancar-piloto-5486b0ae4e56/overview","cur":"1","total":"1","unit":"piloto no ar"},{"id":"I-2","name":"Realizar as primeiras 10 operações com a Mynd","status":"active","health":null,"pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-validar-as-primeiras-10-operacoes-com-a-mynd-b27abf460d6f/overview","cur":null,"total":"10","unit":"operações"},{"id":"I-3","name":"Integrar com o CRM da Mynd via API","status":"planned","target":"2027-01-31","pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-integrar-com-o-crm-da-mynd-via-api-3ee373d6bc84/overview","cur":"0","total":"1","unit":"integração no ar"},{"id":"I-4","name":"Ter um segundo parceiro na fila","status":"planned","target":"2027-01-31","pct":0,"url":"https://linear.app/wearedux/initiative/risco-sacado-ter-um-segundo-parceiro-na-fila-2347247c1870/overview","cur":"0","total":"1","unit":"parceiro"}],"adsense":[{"id":"I-6","name":"Realizar a primeira operação teste","status":"active","health":null,"pct":0,"url":"https://linear.app/wearedux/initiative/adsense-realizar-a-primeira-operacao-teste-85d96aff77ad/overview","cur":"0","total":"1","unit":"operação"},{"id":"I-7","name":"Expandir para um segundo parceiro e fechar o primeiro contrato além da NWB","status":"planned","target":null,"pct":0,"url":"https://linear.app/wearedux/initiative/adsense-expandir-para-um-segundo-parceiro-e-fechar-o-primeiro-contrato-4f1b17decc62/overview","cur":"0","total":"1","unit":"contrato"}],"decentral":[{"id":"I-5","name":"Migrar 70% do capital da V2 para a V3","status":"active","health":"on","ref":"2026-12-03","pct":75.5,"url":"https://linear.app/wearedux/initiative/decentral-migrar-70percent-do-capital-da-v2-para-a-v3-10cf5009e39a/activity#initiative-update-66f4d0ab","cur":"US$ 1,06 mi","total":"US$ 1,41 mi","unit":"","lastUpdateId":"66f4d0ab-850b-48ab-bf9d-1798df051378"}],"cedente":[]},"note":"Atualizado a partir dos updates de iniciativa do Linear. Por iniciativa: id (I-n), status, health, ref (data do update: a do título, se houver; senão a de publicação), cur/total/unit, pct (0-100, quanto do total), url (último update) e lastUpdateId (último update já lido)."}</script>
 <!-- LIVE:okr:data:end --></div>
   <script id="pnBurnData" type="application/json">{"asOf":"2026-12-02","total":{"name":"Total","color":"#2a78d6"},"projects":[{"key":"decentral","name":"Decentral","color":"#eda100"},{"key":"sacado","name":"Risco Sacado","color":"#1baf7a"},{"key":"adsense","name":"Antecipação com AdSense","color":"#b03a86"},{"key":"cedente","name":"Risco Cedente","color":"#7a5bd1"}],"points":false,"weeks":[{"mon":"2026-09-21","label":"21 a 25/09","open":{"decentral":[1,10,20,22,24],"sacado":[5,11,7,7,8],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":0,"sacado":4,"adsense":0,"cedente":0},"novas":{"decentral":24,"sacado":10,"adsense":0,"cedente":0},"entregues":{"decentral":0,"sacado":5,"adsense":0,"cedente":0}},{"mon":"2026-09-28","label":"28/09 a 02/10","open":{"decentral":[24,24,24,24,24],"sacado":[14,14,19,19,19],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":24,"sacado":8,"adsense":0,"cedente":0},"novas":{"decentral":0,"sacado":15,"adsense":0,"cedente":0},"entregues":{"decentral":0,"sacado":3,"adsense":0,"cedente":0}},{"mon":"2026-10-05","label":"05 a 09/10","open":{"decentral":[19,19,19,19,17],"sacado":[22,22,20,20,20],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":24,"sacado":19,"adsense":0,"cedente":0},"novas":{"decentral":1,"sacado":5,"adsense":0,"cedente":0},"entregues":{"decentral":8,"sacado":4,"adsense":0,"cedente":0}},{"mon":"2026-10-12","label":"12 a 16/10","open":{"decentral":[17,17,17,17,11],"sacado":[20,20,20,20,20],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":17,"sacado":20,"adsense":0,"cedente":0},"novas":{"decentral":0,"sacado":0,"adsense":0,"cedente":0},"entregues":{"decentral":6,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-10-19","label":"19 a 23/10","open":{"decentral":[10,10,14,15,14],"sacado":[20,20,20,20,20],"adsense":[0,0,0,0,0],"cedente":[0,0,0,0,0]},"start":{"decentral":11,"sacado":20,"adsense":0,"cedente":0},"novas":{"decentral":7,"sacado":0,"adsense":0,"cedente":0},"entregues":{"decentral":3,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-10-26","label":"26 a 30/10","open":{"decentral":[14,24,24,26,26],"sacado":[26,26,25,24,24],"adsense":[0,0,6,6,6],"cedente":[0,0,0,0,0]},"start":{"decentral":14,"sacado":20,"adsense":0,"cedente":0},"novas":{"decentral":13,"sacado":6,"adsense":6,"cedente":0},"entregues":{"decentral":1,"sacado":2,"adsense":0,"cedente":0}},{"mon":"2026-11-02","label":"02 a 06/11","open":{"decentral":[26,26,32,32,32],"sacado":[24,24,24,24,24],"adsense":[6,6,6,6,6],"cedente":[0,0,9,9,9]},"start":{"decentral":26,"sacado":24,"adsense":6,"cedente":0},"novas":{"decentral":15,"sacado":0,"adsense":0,"cedente":9},"entregues":{"decentral":3,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-11-09","label":"09 a 13/11","open":{"decentral":[29,29,27,27,32],"sacado":[24,24,24,24,24],"adsense":[6,6,6,6,6],"cedente":[9,9,9,9,9]},"start":{"decentral":32,"sacado":24,"adsense":6,"cedente":9},"novas":{"decentral":14,"sacado":0,"adsense":0,"cedente":0},"entregues":{"decentral":14,"sacado":0,"adsense":0,"cedente":0}},{"mon":"2026-11-16","label":"16 a 20/11","open":{"decentral":[30,29,39,39,39],"sacado":[31,31,31,31,31],"adsense":[6,6,6,6,6],"cedente":[9,9,9,9,9]},"start":{"decentral":32,"sacado":24,"adsense":6,"cedente":9},"novas":{"decentral":19,"sacado":11,"adsense":0,"cedente":0},"entregues":{"decentral":8,"sacado":4,"adsense":0,"cedente":0}},{"mon":"2026-11-23","label":"23 a 27/11","open":{"decentral":[24,24,24,27,27],"sacado":[31,27,27,27,27],"adsense":[12,12,12,12,12],"cedente":[9,9,9,9,9]},"start":{"decentral":39,"sacado":31,"adsense":6,"cedente":9},"novas":{"decentral":5,"sacado":0,"adsense":6,"cedente":0},"entregues":{"decentral":17,"sacado":4,"adsense":0,"cedente":0}},{"mon":"2026-11-30","label":"30/11 a 04/12","open":{"decentral":[23,22,22,null,null],"sacado":[34,36,36,null,null],"adsense":[13,13,13,null,null],"cedente":[9,8,8,null,null]},"start":{"decentral":27,"sacado":27,"adsense":12,"cedente":9},"novas":{"decentral":5,"sacado":9,"adsense":4,"cedente":0},"entregues":{"decentral":10,"sacado":0,"adsense":2,"cedente":1}}]}</script>
+</div>
+
+<div class="pshow" id="pnShow" hidden role="dialog" aria-modal="true" aria-label="Modo apresentação do Painel de Projetos">
+  <div class="pshow-stage" id="pnShowStage"></div>
+  <div class="pshow-bar">
+    <button type="button" id="pnShowPrev" aria-label="Slide anterior">‹</button>
+    <span id="pnShowCount" aria-live="polite"></span>
+    <button type="button" id="pnShowNext" aria-label="Próximo slide">›</button>
+    <span class="sp"></span>
+    <div class="pshow-seg" role="group" aria-label="Projetos por tela">
+      <button type="button" data-per="1" aria-pressed="true">1 projeto por tela</button>
+      <button type="button" data-per="2" aria-pressed="false">2 por tela</button>
+    </div>
+    <button type="button" id="pnShowAuto" aria-pressed="false" title="Passa sozinho a cada 20 segundos">▶ Auto 20 s</button>
+    <button type="button" id="pnShowExit">Sair (Esc)</button>
+  </div>
 </div>
 
 <div id="pjPanelCal" role="tabpanel" hidden>
@@ -2833,6 +2931,7 @@
   // no mês, expandMonth: "Expandir" abre o mês em tela cheia }.
   window.__mkCal = function(cfg){
     var P = cfg.p, PRODUCTS = cfg.products, AS_OF = cfg.asOf;
+    window.__calData = window.__calData || {}; window.__calData[P] = PRODUCTS;
     var BOX = document.getElementById(P + 'Box'); if (!BOX) return;
     // Status em português simples (no Linear: On track, At risk, Off track, Completed), com ícone para não depender só da cor.
     var HLABEL = { on:'No prazo', risk:'Em risco', off:'Atrasado', done:'Concluído', none:'Sem data' };
@@ -3310,6 +3409,124 @@
       if (window.ResizeObserver) new ResizeObserver(refit).observe($('pnBdChart')); else window.addEventListener('resize', refit);
       Array.prototype.forEach.call(document.querySelectorAll('#pnBd [data-bdu]'), function(b){ b.addEventListener('click', function(){ unit = b.getAttribute('data-bdu'); render(); }); });
       render();
+    })();
+
+
+    // ---- Modo apresentação: slides em tela cheia (capa, um slide por projeto ou dois por tela, fechamento e próximas datas) ----
+    (function(){
+      var box = $('pnShow'); if (!box) return;
+      var per = 1, idx = 0, slides = [], timer = null;
+      try { var sp = localStorage.getItem('cockpit.show.per'); if (sp === '2') per = 2; } catch(e){}
+      function chip(hk){ var h = HEALTH[hk]; return h ? '<span class="upd-health ' + h[0] + ' ps-chip">' + h[1] + '</span>' : ''; }
+      function okrBig(o){
+        var done = o.status === 'completed', has = o.cur !== null && o.cur !== undefined, pct = Math.max(0, Math.min(100, o.pct || 0));
+        var right = done ? '<span class="upd-health ok ps-chip">✓ Concluído em ' + dm(o.completedAt) + '</span>' : chip(o.health);
+        return '<div class="ps-o' + (done ? ' done' : '') + '"><div class="ps-o-h"><span>' + esc(o.name) + '</span>' + right + '</div>' +
+          '<div class="ps-o-n"><div><em>Atual</em><strong>' + (has ? esc(o.cur) : '—') + '</strong></div><div class="tot"><em>Total</em><strong>' + esc(o.total) + '</strong>' + (o.unit ? '<small>' + esc(o.unit) + '</small>' : '') + '</div></div>' +
+          '<div class="ps-bar"><i style="width:' + pct + '%"></i>' + (has ? '<b style="left:' + Math.max(3, Math.min(97, pct)) + '%">' + nf(Math.round(pct)) + '%</b>' : '') + '</div>' +
+          '<div class="ps-o-f">' + (done ? '' : (o.ref ? 'Atualizado em ' + dm(o.ref) : 'Ainda sem atualização')) + '</div></div>';
+      }
+      function okrsOf(key, max){
+        var all = (OKR.projects && OKR.projects[key]) || [];
+        var now = all.filter(function(o){ return o.status === 'completed'; }).concat(all.filter(function(o){ return o.status === 'active'; }));
+        if (!now.length) return '<div class="ps-okr"><p class="ps-k">OKRs</p><p class="ps-empty">' + (all.length ? 'Nenhum OKR ativo agora.' : 'Ainda sem OKR no Linear.') + '</p></div>';
+        return '<div class="ps-okr"><p class="ps-k">OKRs: objetivos mensuráveis</p>' + now.slice(0, max).map(okrBig).join('') + '</div>';
+      }
+      function msOf(p){
+        var ms = (p.ms || []).filter(function(m){ return m.pct < 100; }).slice(0, 3);
+        if (!ms.length) return '';
+        return '<p class="ps-k">Milestones: entregas internas</p><div class="ps-ms">' + ms.map(function(m){
+          return '<div><span style="order:2"><i style="width:' + m.pct + '%"></i></span><em style="font-style:normal">' + esc(m.name) + (m.target ? ' · meta ' + dm(m.target) : '') + '</em><b>' + m.pct + '%</b></div>';
+        }).join('') + '</div>';
+      }
+      function who(p){ var a = []; if (p.bo) a.push('<b>BO</b> ' + esc(p.bo)); if (p.tl) a.push('<b>TL</b> ' + esc(p.tl)); return a.length ? '<div class="ps-people">' + a.join(' · ') + '</div>' : ''; }
+      function head(p){
+        return '<div class="ps-head"><div><h3>' + esc(p.name) + '</h3><div class="ps-stage">' + esc(p.stage) + '</div></div>' + chip(p.health) + '</div>';
+      }
+      function weekOf(p, short){
+        return '<p class="ps-k">Avanços da semana</p><div class="ps-nums"><div><b>' + p.nums.last + '</b><span>entregas na semana passada</span></div><div><b>' + p.nums.now + '</b><span>nesta semana</span></div><div><b>' + p.nums.doing + '</b><span>em andamento</span></div></div>' +
+          '<p class="ps-text">' + esc(short ? p.now : p.last + ' ' + p.now) + '</p>';
+      }
+      function projectOne(p){
+        return '<div class="ps-slide">' + head(p) + who(p) + '<div class="ps-grid one"><div class="ps-card">' + okrsOf(p.key, 3) + '</div><div class="ps-card">' + weekOf(p, false) + msOf(p) + '</div></div></div>';
+      }
+      function projectTwo(a, b){
+        function col(p){ return '<div class="ps-card boxed">' + head(p) + okrsOf(p.key, 2) + weekOf(p, true) + '</div>'; }
+        return '<div class="ps-slide"><div class="ps-grid two">' + col(a) + (b ? col(b) : '') + '</div></div>';
+      }
+      function cover(){
+        var k = function(v, l){ return '<div class="ps-kpi"><b>' + v + '</b><span>' + l + '</span></div>'; };
+        return '<div class="ps-slide c"><div class="ps-eyebrow">DUX · Cockpit de Projetos · ' + esc(D.weeks.now) + '</div><h2 class="ps-title">O que está em andamento na DUX</h2>' +
+          '<p class="ps-sub">Semana passada (' + esc(D.weeks.last) + ') e esta semana, projeto a projeto: OKRs, avanços e próximas datas.</p>' +
+          '<div class="ps-kpis">' + k(delivered[1], 'entregas na semana passada') + k(delivered[2], 'entregas nesta semana até agora') + k((saldo[1] > 0 ? '+' : '') + saldo[1], 'saldo de tarefas abertas na semana passada') + k(esc(top.name), 'projeto que mais entregou') + '</div>' +
+          '<div class="ps-proj-list">' + D.projects.map(function(p){ return '<div><span>' + esc(p.name) + '</span>' + chip(p.health) + '</div>'; }).join('') + '</div></div>';
+      }
+      function closing(){
+        var mx = Math.max(1, Math.max.apply(null, R.map(function(r){ return r.last; })));
+        return '<div class="ps-slide c"><div class="ps-eyebrow">Fechamento da semana · ' + esc(D.weeks.last) + '</div><h2 class="ps-title">Quem mais andou</h2>' +
+          '<div class="ps-bars">' + R.map(function(r){ return '<div><span style="background:none;height:auto">' + esc(r.name) + '</span><span style="width:' + Math.max(2, r.last / mx * 100) + '%"></span><b>' + r.last + '</b></div>'; }).join('') + '</div>' +
+          '<p class="ps-k" style="margin-top:2vmin">Destaques</p><ul class="ps-list">' + C.highlights.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+      }
+      function nextDates(){
+        var cal = (window.__calData && window.__calData.pjc) || [], items = [];
+        var KL = { ms:'Milestone', okr:'OKR', key:'Data-chave' };
+        cal.forEach(function(p){
+          (p.events || []).forEach(function(e){ if (e.date && e.date >= todayYmd) items.push({ d:e.date, t:e.name, k:KL[e.kind || 'ms'], p:p }); });
+          (p.periods || []).forEach(function(r){ if (r.end >= todayYmd) items.push({ d:r.start < todayYmd ? todayYmd : r.start, t:r.label + ' (até ' + dm(r.end) + ')', k:'Período', p:p }); });
+        });
+        items.sort(function(a, b){ return a.d.localeCompare(b.d); });
+        var list = items.slice(0, 7);
+        return '<div class="ps-slide c"><div class="ps-eyebrow">Calendário dos projetos</div><h2 class="ps-title">Próximas datas</h2>' +
+          (list.length ? '<div class="ps-dates">' + list.map(function(i){ return '<div class="ps-date" style="--cc:' + i.p.cc + '"><b>' + dm(i.d) + (i.d.slice(0, 4) !== todayYmd.slice(0, 4) ? '/' + i.d.slice(2, 4) : '') + '</b><div><small>' + esc(i.p.name) + ' · ' + i.k + '</small>' + esc(i.t) + '</div></div>'; }).join('') + '</div>' : '<p class="ps-empty">Sem datas marcadas daqui para a frente.</p>') + '</div>';
+      }
+      function build(){
+        slides = [cover()];
+        if (per === 2) for (var i = 0; i < D.projects.length; i += 2) slides.push(projectTwo(D.projects[i], D.projects[i + 1]));
+        else D.projects.forEach(function(p){ slides.push(projectOne(p)); });
+        slides.push(closing(), nextDates());
+        if (idx >= slides.length) idx = slides.length - 1;
+      }
+      function show(){
+        $('pnShowStage').innerHTML = slides[idx];
+        $('pnShowCount').textContent = (idx + 1) + ' / ' + slides.length;
+        $('pnShowPrev').disabled = idx === 0; $('pnShowNext').disabled = idx === slides.length - 1;
+      }
+      function go(k){ var n = Math.max(0, Math.min(slides.length - 1, idx + k)); if (n !== idx){ idx = n; show(); } else if (timer && k > 0) { idx = 0; show(); } }
+      function setAuto(on){
+        clearInterval(timer); timer = on ? setInterval(function(){ go(1); }, 20000) : null;
+        $('pnShowAuto').setAttribute('aria-pressed', on ? 'true' : 'false'); $('pnShowAuto').textContent = on ? '❚❚ Pausar' : '▶ Auto 20 s';
+      }
+      function setPer(n){
+        per = n; try { localStorage.setItem('cockpit.show.per', String(n)); } catch(e){}
+        Array.prototype.forEach.call(box.querySelectorAll('[data-per]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-per') === String(n) ? 'true' : 'false'); });
+        var onProject = idx > 0 && idx < slides.length - 2;
+        build(); if (onProject) idx = 1; show();
+      }
+      function open(){
+        readOkr(); idx = 0; build(); setPer(per); box.hidden = false; document.body.classList.add('pshow-lock');
+        try { if (box.requestFullscreen) box.requestFullscreen().catch(function(){}); } catch(e){}
+        $('pnShowNext').focus();
+      }
+      function close(){
+        setAuto(false); box.hidden = true; document.body.classList.remove('pshow-lock');
+        try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){}); } catch(e){}
+        $('pnShowBtn').focus();
+      }
+      $('pnShowBtn').addEventListener('click', open);
+      $('pnShowExit').addEventListener('click', close);
+      $('pnShowPrev').addEventListener('click', function(){ go(-1); });
+      $('pnShowNext').addEventListener('click', function(){ go(1); });
+      $('pnShowAuto').addEventListener('click', function(){ setAuto(!timer); });
+      Array.prototype.forEach.call(box.querySelectorAll('[data-per]'), function(b){ b.addEventListener('click', function(){ setPer(+b.getAttribute('data-per')); }); });
+      document.addEventListener('keydown', function(e){
+        if (box.hidden) return;
+        if (e.key === 'Escape') { close(); }
+        else if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); go(1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+      });
+      // sair da tela cheia pelo navegador (Esc do próprio navegador) também fecha a apresentação
+      document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement && !box.hidden && box.getAttribute('data-fs') === '1') close(); box.setAttribute('data-fs', document.fullscreenElement ? '1' : '0'); });
+      window.__cockpitOpenShow = open;
     })();
 
     // ---- Comentário de sexta (coleção "notes", um documento por semana) ----
@@ -5274,6 +5491,7 @@
       if ((hash === 'projetos' || hash === 'painel') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('atual'); }
       if (hash === 'projetos-novo' && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('atual'); }
       if ((hash === 'projetos-old' || hash === 'painel-old') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('old'); }
+      if ((hash === 'projetos-apresentacao' || hash === 'apresentacao') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('atual'); if (window.__cockpitOpenShow) window.__cockpitOpenShow(); }
       if ((hash === 'projetos-calendario' || hash === 'calendario-de-projetos') && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('cal'); }
       if (hash === 'projetos-metodologia' && window.__cockpitShowPage) { window.__cockpitShowPage('projects'); if (window.__cockpitShowPjSub) window.__cockpitShowPjSub('metodo'); }
       if (hash === 'reportar-ferramenta') openModal('reportToolModalOverlay');
