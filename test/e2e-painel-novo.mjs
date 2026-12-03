@@ -52,24 +52,26 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.equal(await page.locator('#pnRun .pn-card[data-pn="banking"]').count(), 0);
   const sac = page.locator('#pnRun .pn-card[data-pn="sacado"]');
   // OKRs (iniciativas do Linear) antes dos marcos: ativas e concluídas à vista, planejadas recolhidas em "Próximos OKRs"
-  assert.deepEqual(await sac.locator(".pn-k").allInnerTexts().then((a) => a.slice(0, 2).map((t) => t.toUpperCase())), ["OKRS: OBJETIVOS MENSURÁVEIS", "MARCOS: ENTREGAS INTERNAS"]);
-  assert.deepEqual(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-h b").allInnerTexts(), ["Validar as primeiras 10 operações com a Mynd", "Lançar o piloto"]);
-  assert.match(await sac.locator(".pn-okr-it.done").innerText(), /Concluído em 03\/12[\s\S]*Sim/);
-  const sac1 = await sac.locator(".pn-okr > .pn-okr-list .pn-okr-it").first().innerText();
-  assert.match(sac1, /KR-SAC-1\s*Operações validadas na plataforma · Felipe Tiburcio[\s\S]*—\s*de 10 operações/);
-  assert.match(sac1, /KR-SAC-2[\s\S]*meta a definir[\s\S]*KR-SAC-3\s*Volume financeiro operado[\s\S]*Aguardando o 1º update no Linear/);
-  assert.match(await page.locator('#pnRun .pn-card[data-pn="adsense"] .pn-okr > .pn-okr-list').innerText(), /KR-ADS-1[\s\S]*Não\s*meta: sim/);
+  assert.deepEqual(await sac.locator(".pn-k").allInnerTexts().then((a) => a.slice(0, 2).map((t) => t.toUpperCase())), ["OKRS: OBJETIVOS MENSURÁVEIS", "MILESTONES: ENTREGAS INTERNAS"]);
+  assert.equal(await page.locator("#pjPanelNovo").evaluate((el) => /\bmarcos?\b/i.test(el.innerText)), false, "um termo só: milestones");
+  // concluídos em cima, em execução embaixo
+  assert.deepEqual(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-h b").allInnerTexts(), ["Lançar o piloto", "Validar as primeiras 10 operações com a Mynd"]);
+  assert.match(await sac.locator(".pn-okr-it.done").innerText(), /Concluído em 03\/12[\s\S]*Objetivo[\s\S]*Completude\s*Concluído/i);
+  assert.match(await sac.locator(".pn-okr > .pn-okr-list .pn-okr-it").nth(1).innerText(), /Objetivo\s*10 operações validadas na plataforma\s*Completude\s*—[\s\S]*Aguardando o 1º update no Linear · Mais informações/i);
   assert.equal(await sac.locator("details.pn-okr-next").evaluate((d) => d.open), false);
   assert.match(await sac.locator("details.pn-okr-next summary").innerText(), /Próximos OKRs \(2\)/);
+  assert.equal(await sac.locator(".pn-okr").evaluate((e) => getComputedStyle(e).backgroundColor), "rgb(227, 234, 251)", "OKRs em azul claro");
   const dec = page.locator('#pnRun .pn-card[data-pn="decentral"]');
-  assert.match(await dec.locator(".pn-okr-it").innerText(), /Migrar 70% do capital da V2 para a V3[\s\S]*No prazo[\s\S]*KR-DEC-1[\s\S]*0,8%\s*meta 70%[\s\S]*US\$ 24,9 mil de US\$ 3,0 mi[\s\S]*Update de 19\/11/);
-  assert.equal(await dec.locator(".pn-okr-bar s").evaluate((e) => e.style.left), "70%");
+  const decTxt = await dec.locator(".pn-okr-it").innerText();
+  assert.match(decTxt, /Migrar 70% do capital da V2 para a V3[\s\S]*No prazo[\s\S]*Objetivo\s*US\$ 2,1 milhões migrados \(70% dos US\$ 3,0 milhões da V2\)\s*Completude\s*US\$ 24,9 mil\s*1,2% do objetivo[\s\S]*Último update: 19\/11 · Mais informações/i);
+  assert.doesNotMatch(decTxt, /carteiras|KYC/);
+  assert.match(await dec.locator(".pn-okr-ref a").getAttribute("href"), /#initiative-update-95400295$/);
   assert.equal(await dec.locator("details.pn-okr-next").count(), 0);
   assert.match(await page.locator('#pnRun .pn-card[data-pn="cedente"] .pn-okr').innerText(), /Ainda sem OKR/);
   await dec.screenshot({ path: `${out}/painel-okr-decentral.png` });
   await sac.locator("details.pn-okr-next summary").click();
   await sac.locator(".pn-okr").screenshot({ path: `${out}/painel-okr-sacado.png` });
-  // marcos um embaixo do outro, recolhidos; as tarefas só aparecem ao clicar
+  // milestones um embaixo do outro, recolhidos; as tarefas só aparecem ao clicar
   assert.equal(await sac.locator("details.pn-m").count(), 3);
   assert.equal(await page.locator("#pnRun details.pn-m[open]").count(), 0);
   const m0 = sac.locator("details.pn-m").first();
@@ -94,7 +96,7 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.match(await sac.locator(".pn-wk").innerText(), /Semana passada · 23 a 27\/11[\s\S]*Esta semana · 30\/11/i);
   assert.doesNotMatch(await sac.locator(".pn-wk").innerText(), /DUX-\d+/);
   // Cedente sem marcos ainda
-  assert.match(await page.locator('#pnRun .pn-card[data-pn="cedente"]').innerText(), /Ainda sem marcos/);
+  assert.match(await page.locator('#pnRun .pn-card[data-pn="cedente"]').innerText(), /Ainda sem milestones/);
   // fechamento quantitativo
   assert.match(await page.locator("#pnKpis").innerText(), /21\s+entregas na semana passada[\s\S]*semana anterior: 12 · esta semana até agora: 13[\s\S]*-10\s+saldo de tarefas abertas[\s\S]*Decentral\s+projeto que mais entregou/);
   assert.equal(await page.locator("#pnChartDone .pn-bar-row").count(), 4);
