@@ -34,22 +34,21 @@ const over = (page) => page.evaluate(() => [...document.querySelectorAll("#pnSho
   assert.equal(await page.locator("#pnShow").isVisible(), false);
   await page.click("#pnShowBtn");
   assert.equal(await page.locator("#pnShow").isVisible(), true);
-  assert.equal(await page.locator("#pnShowCount").innerText(), "1 / 7");
+  assert.equal(await page.locator("#pnShowCount").innerText(), "1 / 8");
   assert.match(await page.locator("#pnShowStage").innerText(), /O que está em andamento na DUX[\s\S]*21\s*entregas na semana passada/);
-  const shots = ["capa", "decentral-ou-1", "p2", "p3", "p4", "fechamento", "datas"];
-  for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 8; i++) {
     assert.equal(await over(page), false, `slide ${i + 1} cabe na tela`);
     await page.screenshot({ path: `${out}/apresentacao-${i + 1}.png` });
-    if (i < 6) await page.keyboard.press("ArrowRight");
+    if (i < 7) await page.keyboard.press("ArrowRight");
   }
-  assert.equal(await page.locator("#pnShowCount").innerText(), "7 / 7");
+  assert.equal(await page.locator("#pnShowCount").innerText(), "8 / 8");
   assert.match(await page.locator("#pnShowStage").innerText(), /Próximas datas[\s\S]*04\/12[\s\S]*Decentral/i);
-  for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowLeft");
-  assert.equal(await page.locator("#pnShowCount").innerText(), "3 / 7");
+  for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.locator("#pnShowCount").innerText(), "3 / 8");
   assert.match(await page.locator("#pnShowStage").innerText(), /Decentral[\s\S]*Migrar 70% do capital da V2 para a V3[\s\S]*US\$ 1,06 mi[\s\S]*US\$ 1,41 mi[\s\S]*75%[\s\S]*Avanços da semana/i);
   // 2 por tela
   await page.click('#pnShow [data-per="2"]');
-  assert.equal(await page.locator("#pnShowCount").innerText(), "2 / 5");
+  assert.equal(await page.locator("#pnShowCount").innerText(), "2 / 6");
   assert.equal(await page.locator("#pnShowStage .ps-card.boxed").count(), 2);
   assert.equal(await over(page), false, "2 por tela cabe");
   await page.screenshot({ path: `${out}/apresentacao-2por-tela.png` });
@@ -60,7 +59,7 @@ const over = (page) => page.evaluate(() => [...document.querySelectorAll("#pnSho
   await page.click("#pnShowAuto");
   assert.equal(await page.locator("#pnShowAuto").getAttribute("aria-pressed"), "true");
   await page.clock.runFor(20500);
-  assert.equal(await page.locator("#pnShowCount").innerText(), "4 / 5");
+  assert.equal(await page.locator("#pnShowCount").innerText(), "4 / 6");
   await page.keyboard.press("Escape");
   assert.equal(await page.locator("#pnShow").isVisible(), false);
   assert.deepEqual(errors, []);
@@ -70,7 +69,7 @@ const over = (page) => page.evaluate(() => [...document.querySelectorAll("#pnSho
 {
   const { ctx, page, errors } = await open("#projetos-apresentacao", { viewport: { width: 1280, height: 720 }, colorScheme: "dark" });
   await page.waitForSelector("#pnShow:not([hidden])");
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 8; i++) {
     assert.equal(await over(page), false, `1280x720 slide ${i + 1} cabe`);
     if (i === 1) await page.screenshot({ path: `${out}/apresentacao-dark-projeto.png` });
     await page.keyboard.press("ArrowRight");

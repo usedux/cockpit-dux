@@ -43,16 +43,15 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
   assert.equal(await page.locator("#calView .cal-dh").count(), 61);
   assert.equal((await page.locator("#calView .cal-dh.today").innerText()).replace(/\s+/g, " ").trim(), "Q 25");
   assert.deepEqual(await page.$$eval("#calView .cal-name b", (els) => els.map((e) => e.textContent)), ["Risco Sacado", "Decentral", "AdSense"]);
-  assert.equal(await page.locator("#calView .cal-span").count(), 3);
+  assert.equal(await page.locator("#calView .cal-span").count(), 2);
   assert.equal(await page.locator("#calView .cal-span").first().evaluate((e) => getComputedStyle(e).borderTopStyle), "dashed");
-  assert.deepEqual(await page.$$eval("#calView .cal-span", (els) => els.map((e) => e.style.gridColumn)), ["17 / 32", "17 / 38", "2 / 54"]);
-  assert.match(await page.locator("#calView .cal-span").nth(2).innerText(), /^◀ Piloto NWB/); // AdSense começou em 28/10, antes de novembro
+  assert.deepEqual(await page.$$eval("#calView .cal-span", (els) => els.map((e) => e.style.gridColumn)), ["17 / 38", "2 / 54"]);
+  assert.match(await page.locator("#calView .cal-span").nth(1).innerText(), /^◀ Piloto NWB/); // AdSense começou em 28/10, antes de novembro
   // marcos com a saúde em texto e cor; os do mesmo produto que ficam perto vão para faixas diferentes
   const ck = await page.$$eval("#calView .cal-ck", (els) => els.map((e) => e.className.match(/cal-h-(\w+)/)[1] + "|" + e.textContent));
   assert.deepEqual(ck, [
-    "risk|30/11 · Validar as primeiras 20 operações na plataforma · ! Em risco",
     "risk|01/12 · Plano de expansão · ! Em risco",
-    "on|04/12 · Lançamento privado · ✓ No prazo",
+    "done|04/12 · Lançamento privado · ✓ Concluído",
     "on|15/12 · Lançamento público · ✓ No prazo",
     "on|22/12 · Usar a receita do próximo mês da NWB para abater a antecipação vigente · ✓ No prazo",
   ]);
@@ -60,7 +59,7 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
   assert.deepEqual(await page.$$eval("#calBox .cal-status dt", (els) => els.map((e) => e.textContent)), ["✓ No prazo", "! Em risco", "✕ Atrasado", "✓ Concluído"]);
   assert.match(await page.locator("#calBox .cal-status").innerText(), /A data passou e o marco não foi concluído/);
   const rowsOf = await page.$$eval("#calView .cal-ck", (els) => els.map((e) => e.style.gridRow));
-  assert.notEqual(rowsOf[0], rowsOf[1], "30/11 e 01/12 do Sacado não podem dividir a mesma faixa");
+  assert.equal(rowsOf.length, 4);
   const boxes = await page.$$eval("#calView .cal-ck span", (els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.right, r.top, r.bottom]));
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
     const [a, b] = [boxes[i], boxes[j]];
@@ -78,9 +77,9 @@ async function open(opts, hash = "", now = "2026-11-25T12:00:00-03:00") {
   assert.equal(await page.locator("#calTitle").innerText(), "Novembro de 2026");
   assert.equal(await page.locator("#calView .cal-wk").count(), 5);
   assert.equal((await page.locator("#calView .cal-day.today").innerText()).trim(), "25");
-  assert.equal(await page.locator("#calView .cal-bar-ev").count(), 11); // Sacado 3, Decentral 3, AdSense 5 semanas
+  assert.equal(await page.locator("#calView .cal-bar-ev").count(), 8); // Decentral 3, AdSense 5 semanas
   const ev = await page.$$eval("#calView .cal-ev", (els) => els.map((e) => e.className.match(/cal-h-(\w+)/)[1] + ":" + e.textContent));
-  assert.deepEqual(ev.sort(), ["on:✓ No prazoLançamento privado", "risk:! Em riscoPlano de expansão", "risk:! Em riscoValidar as primeiras 20 operações na plataforma"].sort());
+  assert.deepEqual(ev.sort(), ["done:✓ ConcluídoLançamento privado", "risk:! Em riscoPlano de expansão"].sort());
   await page.locator("#rmPanelCalendar").screenshot({ path: `${out}/calendario-mes.png` });
   await page.click("#calNext");
   assert.equal(await page.locator("#calTitle").innerText(), "Dezembro de 2026");

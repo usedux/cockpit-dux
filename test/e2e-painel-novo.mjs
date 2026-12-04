@@ -46,7 +46,7 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.equal(await page.locator("#pjPanelNovo").isVisible(), true);
   assert.equal(await page.locator("#pjPanelAtual").isVisible(), false);
   // em execução: Sacado, Decentral, Cedente e AdSense; Anti Banking só em pausa, recolhido no fim
-  assert.deepEqual(await page.$$eval("#pnRun .pn-card h4", (els) => els.map((e) => e.textContent)), ["Risco Sacado", "Decentral", "Risco Cedente no Portal ANTI", "Antecipação com AdSense"]);
+  assert.deepEqual(await page.$$eval("#pnRun .pn-card h4", (els) => els.map((e) => e.textContent)), ["Risco Sacado", "Decentral", "Risco Cedente no Portal ANTI", "Antecipação com AdSense", "Governança Tech"]);
   assert.equal(await page.locator("#pnPausedBox").evaluate((d) => d.open), false);
   assert.equal(await page.locator('#pnPaused .pn-card[data-pn="banking"]').isVisible(), false);
   assert.equal(await page.locator('#pnRun .pn-card[data-pn="banking"]').count(), 0);
@@ -90,7 +90,7 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.equal(await m0.locator(".pn-tl").isVisible(), false);
   await m0.locator("summary").first().click();
   assert.equal(await m0.locator(".pn-tl").isVisible(), true);
-  assert.match(await m0.locator(".pn-tl").innerText(), /Em andamento \(3\)/);
+  assert.match(await m0.locator(".pn-tl").innerText(), /Em andamento \(2\)/);
   assert.match(await m0.locator(".pn-m-meta").innerText(), /Meta 28\/09 \(já passou\)/);
   // pessoas e áreas como flags (sem contagem)
   assert.ok((await sac.locator(".pn-flag").count()) >= 3);
@@ -102,29 +102,32 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.equal(new Set(areaColors).size, areaColors.length, "cada área com a sua cor");
   // marco com as cores do Painel atual: amarelo DUX na barra e contadores coloridos por status
   assert.equal(await m0.evaluate((d) => getComputedStyle(d.querySelector(".pn-m-bar i")).backgroundColor), "rgb(248, 171, 26)");
-  assert.match(await m0.locator(".pn-m-mini").innerText(), /3\s+em andamento[\s\S]*a fazer[\s\S]*17\s+entregues/);
+  assert.match(await m0.locator(".pn-m-mini").innerText(), /2\s+em andamento[\s\S]*a fazer[\s\S]*18\s+entregues/);
   assert.doesNotMatch(await sac.locator(".pn-flags").innerText(), /·\s*\d/);
   // resumo da semana, sem nível de task
   assert.match(await sac.locator(".pn-wk").innerText(), /Semana passada · 23 a 27\/11[\s\S]*Esta semana · 30\/11/i);
   assert.doesNotMatch(await sac.locator(".pn-wk").innerText(), /DUX-\d+/);
-  // Cedente sem marcos ainda
-  assert.match(await page.locator('#pnRun .pn-card[data-pn="cedente"]').innerText(), /Ainda sem milestones/);
+  // Cedente com o milestone do fluxo self-service (Linear, 04/12)
+  const ced = page.locator('#pnRun .pn-card[data-pn="cedente"]');
+  assert.equal(await ced.locator("details.pn-m").count(), 1);
+  assert.match(await ced.locator("details.pn-m summary").first().innerText(), /Implementar o fluxo self-service do cedente puro[\s\S]*43%/);
+  assert.doesNotMatch(await ced.innerText(), /Ainda sem milestones/);
   // fechamento quantitativo
-  assert.match(await page.locator("#pnKpis").innerText(), /21\s+entregas na semana passada[\s\S]*semana anterior: 12 · esta semana até agora: 13[\s\S]*-10\s+saldo de tarefas abertas[\s\S]*Decentral\s+projeto que mais entregou/);
-  assert.equal(await page.locator("#pnChartDone .pn-bar-row").count(), 4);
+  assert.match(await page.locator("#pnKpis").innerText(), /21\s+entregas na semana passada[\s\S]*semana anterior: 13 · esta semana até agora: 26[\s\S]*-10\s+saldo de tarefas abertas[\s\S]*Decentral\s+projeto que mais entregou/);
+  assert.equal(await page.locator("#pnChartDone .pn-bar-row").count(), 5);
   assert.match(await page.locator("#pnChartDoing").innerText(), /17 tarefas em andamento/);
-  assert.deepEqual(await page.$$eval("#pnBurn tbody tr", (rows) => rows.map((r) => r.innerText.replace(/\s+/g, " ").trim())), ["16 a 20/11 30 12 +18 ▲", "23 a 27/11 11 21 -10 ▼", "30/11 a 04/12 (até 02/12) 18 13 +5 ▲"]);
+  assert.deepEqual(await page.$$eval("#pnBurn tbody tr", (rows) => rows.map((r) => r.innerText.replace(/\s+/g, " ").trim())), ["16 a 20/11 52 13 +39 ▲", "23 a 27/11 11 21 -10 ▼", "30/11 a 04/12 (até 04/12) 25 26 -1 ▼"]);
   // burndown no formato do Painel antigo: total + 4 projetos, semana atual por padrão, setas para o histórico
   const rows = () => page.$$eval("#pnBdTable tbody tr", (rs) => rs.map((r) => r.innerText.replace(/\s+/g, " ").trim()));
-  assert.equal(await page.locator("#pnBdWeek").innerText(), "30/11 a 04/12 · em aberto, até qua 02/12");
-  assert.equal(await page.locator("#pnBdChart svg polyline").count(), 5);
+  assert.equal(await page.locator("#pnBdWeek").innerText(), "30/11 a 04/12 · em aberto, até sex 04/12");
+  assert.equal(await page.locator("#pnBdChart svg polyline").count(), 6);
   assert.equal(await page.locator("#pnBdNext").isDisabled(), true);
-  assert.deepEqual(await page.$$eval("#pnBdChart .pn-bd-legend span", (els) => els.map((e) => e.textContent)), ["Total", "Decentral", "Risco Sacado", "Antecipação com AdSense", "Risco Cedente"]);
+  assert.deepEqual(await page.$$eval("#pnBdChart .pn-bd-legend span", (els) => els.map((e) => e.textContent)), ["Total", "Decentral", "Risco Sacado", "Antecipação com AdSense", "Risco Cedente", "Governança Tech"]);
   assert.match((await rows())[0], /^Decentral mais entregou 27 → 22 5 10 -5 ▼$/);
-  assert.match(await page.locator("#pnBdRead").innerText(), /Decentral concentrou a energia desta semana até agora: 10 de 13 entregas/);
+  assert.match(await page.locator("#pnBdRead").innerText(), /Decentral concentrou a energia desta semana até agora: 10 de 26 entregas/);
   await page.click("#pnBdPrev");
   assert.equal(await page.locator("#pnBdWeek").innerText(), "23 a 27/11");
-  assert.deepEqual((await rows()).slice(0, 1).concat((await rows()).slice(-1)), ["Decentral mais entregou 39 → 27 5 17 -12 ▼", "Total 85 → 75 11 21 -10 ▼"]);
+  assert.deepEqual((await rows()).slice(0, 1).concat((await rows()).slice(-1)), ["Decentral mais entregou 39 → 27 5 17 -12 ▼", "Total 117 → 107 11 21 -10 ▼"]);
   await page.locator("#pnBd").screenshot({ path: `${out}/painel-burndown.png` });
   for (let i = 0; i < 12; i++) if (!(await page.locator("#pnBdPrev").isDisabled())) await page.click("#pnBdPrev");
   assert.equal(await page.locator("#pnBdWeek").innerText(), "21 a 25/09");
@@ -148,10 +151,10 @@ async function open(cookie, hash, opts = { viewport: { width: 1280, height: 900 
   assert.match(page.url(), /#projetos-calendario$/);
   assert.equal(await page.locator("#pjPanelCal").isVisible(), true);
   assert.equal(await page.locator("#pjcTitle").innerText(), "Dezembro e janeiro de 2026–2027");
-  assert.deepEqual(await page.$$eval("#pjcView .cal-name b", (els) => els.map((e) => e.textContent)), ["Decentral", "Risco Sacado", "AdSense", "Risco Cedente"]);
-  assert.equal(await page.locator("#pjcView .cal-ck.cal-ms").count(), 4);
+  assert.deepEqual(await page.$$eval("#pjcView .cal-name b", (els) => els.map((e) => e.textContent)), ["Decentral", "Risco Sacado", "AdSense", "Risco Cedente", "Governança Tech"]);
+  assert.equal(await page.locator("#pjcView .cal-ck.cal-ms").count(), 6);
   assert.equal(await page.locator("#pjcView .cal-ck.cal-okr").count(), 2);
-  assert.equal(await page.locator("#pjcView .cal-ck.cal-key").count(), 4);
+  assert.equal(await page.locator("#pjcView .cal-ck.cal-key").count(), 5);
   assert.match(await page.locator("#pjcView .cal-ck.cal-key", { hasText: "Nova oferta" }).innerText(), /16\/12 · Data-chave Nova oferta \(pool\)/i);
   assert.match(await page.locator("#pjcView .cal-ck.cal-okr").first().innerText(), /31\/01\/27 · OKR Integrar com o CRM da Mynd via API · ✓ No prazo/i);
   assert.match(await page.locator("#pjcView .cal-span").first().innerText(), /Migração V2 → V3/);
