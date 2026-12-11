@@ -48,6 +48,9 @@ const over = (page) => page.evaluate(() => [...document.querySelectorAll("#pnSho
   // report da semana em tópicos: destaques, entregas e próximos passos (sem bloco de texto)
   assert.match(await page.locator("#pnShowStage").innerText(), /Destaques[\s\S]*Entregue na semana[\s\S]*Próximos passos/i);
   assert.equal(await page.locator("#pnShowStage .ps-text").count(), 0);
+  // sem nomes de pessoas na apresentação (nem BO/TL, nem responsáveis nos tópicos)
+  assert.equal(await page.locator("#pnShowStage .ps-people").count(), 0);
+  assert.doesNotMatch(await page.locator("#pnShowStage").innerText(), /Lucas|Felipe|Fred|Hyago|André|Zaidan|Luma|Roberto|Thiago/);
   assert.match(await page.locator("#pnShowStage").innerText(), /Decentral[\s\S]*Migrar 70% do capital da V2 para a V3[\s\S]*US\$ 1,06 mi[\s\S]*US\$ 1,41 mi[\s\S]*75%[\s\S]*Avanços da semana/i);
   // 2 por tela
   await page.click('#pnShow [data-per="2"]');
