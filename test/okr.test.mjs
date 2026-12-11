@@ -46,7 +46,7 @@ test("iniciativas → OKRs por projeto: concluídas, ativas e planejadas; Propos
     ["Integrar com o CRM da Mynd via API", "planned"], ["Ter um segundo parceiro na fila", "planned"]]);
   assert.deepEqual(d.projects.cedente, []);
   const dec = d.projects.decentral[0];
-  assert.deepEqual([dec.cur, dec.total, dec.pct, dec.health, dec.ref, dec.unit], ["US$ 1,06 mi", "US$ 1,41 mi", 75.2, "on", "2026-12-03", ""]);
+  assert.deepEqual([dec.cur, dec.total, dec.pct, dec.health, dec.ref, dec.unit], ["US$ 1,06 mi", "US$ 1,41 mi", 75.2, "on", "2026-12-03", "(70% de US$ 2,01 mi da V2)"]);
   assert.match(dec.url, /#initiative-update-66f4d0ab$/);
   const pil = d.projects.sacado[0];
   assert.deepEqual([pil.cur, pil.total, pil.pct, pil.completedAt, pil.unit], ["1", "1", 100, "2026-12-03", "piloto no ar"]);

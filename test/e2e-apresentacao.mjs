@@ -35,7 +35,7 @@ const over = (page) => page.evaluate(() => [...document.querySelectorAll("#pnSho
   await page.click("#pnShowBtn");
   assert.equal(await page.locator("#pnShow").isVisible(), true);
   assert.equal(await page.locator("#pnShowCount").innerText(), "1 / 8");
-  assert.match(await page.locator("#pnShowStage").innerText(), /O que está em andamento na DUX[\s\S]*21\s*entregas na semana passada/);
+  assert.match(await page.locator("#pnShowStage").innerText(), /O que está em andamento na DUX[\s\S]*24\s*entregas na semana passada[\s\S]*15\s*entregas nesta semana/);
     for (let i = 0; i < 8; i++) {
     assert.equal(await over(page), false, `slide ${i + 1} cabe na tela`);
     await page.screenshot({ path: `${out}/apresentacao-${i + 1}.png` });
@@ -45,6 +45,9 @@ const over = (page) => page.evaluate(() => [...document.querySelectorAll("#pnSho
   assert.match(await page.locator("#pnShowStage").innerText(), /Próximas datas[\s\S]*04\/12[\s\S]*Decentral/i);
   for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowLeft");
   assert.equal(await page.locator("#pnShowCount").innerText(), "3 / 8");
+  // report da semana em tópicos: destaques, entregas e próximos passos (sem bloco de texto)
+  assert.match(await page.locator("#pnShowStage").innerText(), /Destaques[\s\S]*Entregue na semana[\s\S]*Próximos passos/i);
+  assert.equal(await page.locator("#pnShowStage .ps-text").count(), 0);
   assert.match(await page.locator("#pnShowStage").innerText(), /Decentral[\s\S]*Migrar 70% do capital da V2 para a V3[\s\S]*US\$ 1,06 mi[\s\S]*US\$ 1,41 mi[\s\S]*75%[\s\S]*Avanços da semana/i);
   // 2 por tela
   await page.click('#pnShow [data-per="2"]');
